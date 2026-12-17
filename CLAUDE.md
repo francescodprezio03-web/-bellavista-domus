@@ -254,6 +254,13 @@ messaggio di errore invece delle date.
   - La **Galleria** da computer è una griglia a 4 colonne con la prima foto
     grande (2x2): funziona senza buchi con **9 foto**. Da telefono (e
     tablet) Galleria e La Casa si sfogliano in orizzontale.
+  - Le **miniature della Galleria** sono ritagli verticali 3:4. Per le foto
+    scattate in orizzontale esiste anche la **versione intera**
+    (`galleria-01-intera.jpg` ecc.), che il lightbox mostra quando la foto
+    viene aperta: l'abbinamento miniatura → versione intera sta in
+    `CONFIG.images.galleryFull`. Le foto non elencate lì si aprono così come
+    sono. Anche i file `-intera` hanno la loro voce in `VARIANTI_IMMAGINI`.
+    I riquadri di La Casa non si aprono: lì basta il ritaglio verticale.
 - **`public/images/`** — fotografie reali della struttura (non
   placeholder/Unsplash), referenziate da `CONFIG.images` con path assoluti
   tipo `/images/nome.jpg`. `PhotoSlot` mostra un placeholder elegante
