@@ -118,6 +118,17 @@ const CONFIG = {
       "/images/galleria-08.jpg",
       "/images/galleria-05.jpg",
     ],
+    // Le miniature della Galleria sono ritagli verticali 3:4. Per le foto
+    // scattate in orizzontale esiste anche la versione intera, mostrata
+    // quando la foto viene aperta (lightbox). Le foto non elencate qui si
+    // aprono così come sono. Ogni file "-intera" ha la sua voce in
+    // VARIANTI_IMMAGINI, come tutte le altre fotografie.
+    galleryFull: {
+      "/images/galleria-01.jpg": "/images/galleria-01-intera.jpg",
+      "/images/galleria-03.jpg": "/images/galleria-03-intera.jpg",
+      "/images/galleria-04.jpg": "/images/galleria-04-intera.jpg",
+      "/images/galleria-06.jpg": "/images/galleria-06-intera.jpg",
+    },
     location: "/images/posizione-mare.jpg",
     explore: {
       torreamare: "/images/puglia-torre-a-mare.jpg",
@@ -1719,17 +1730,21 @@ function Reveal({ as: Tag = "div", delay, className = "", children, ...rest }) {
    questo elenco va rigenerato, altrimenti il browser chiede file inesistenti. */
 const VARIANTI_IMMAGINI = {
   "casa-bagno": { w: 1100, h: 1467, v: [480, 900, 1100] },
-  "casa-camera": { w: 1200, h: 1600, v: [480, 900, 1200] },
-  "casa-cucina": { w: 1100, h: 1467, v: [480, 900, 1100] },
+  "casa-camera": { w: 1080, h: 1440, v: [480, 900, 1080] },
+  "casa-cucina": { w: 1080, h: 1440, v: [480, 900, 1080] },
   "casa-parcheggio": { w: 1200, h: 1600, v: [480, 900, 1200] },
-  "casa-soggiorno": { w: 1200, h: 1600, v: [480, 900, 1200] },
+  "casa-soggiorno": { w: 1080, h: 1440, v: [480, 900, 1080] },
   "casa-spazi-esterni": { w: 1900, h: 2533, v: [480, 900, 1400, 1900] },
   "galleria-01": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-01-intera": { w: 1856, h: 1512, v: [480, 900, 1400, 1856] },
   "galleria-02": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-03": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-03-intera": { w: 1816, h: 1512, v: [480, 900, 1400, 1816] },
   "galleria-04": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-04-intera": { w: 1861, h: 1496, v: [480, 900, 1400, 1861] },
   "galleria-05": { w: 1600, h: 2133, v: [480, 900, 1400, 1600] },
   "galleria-06": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-06-intera": { w: 1812, h: 1512, v: [480, 900, 1400, 1812] },
   "galleria-07": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-08": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-09": { w: 1000, h: 1333, v: [480, 900, 1000] },
@@ -2333,7 +2348,10 @@ function Gallery({ t }) {
           <button className="bd-lightbox__nav bd-lightbox__nav--prev" onClick={prev} aria-label="Previous">‹</button>
           <figure className="bd-lightbox__figure" onClick={(e) => e.stopPropagation()}>
             <div className="bd-lightbox__imgwrap">
-              <PhotoSlot src={images[lightbox]} alt="" placeholderText={t.photoPlaceholder} sizes="100vw" />
+              {/* Aperta, la foto si mostra intera: per quelle orizzontali c'è
+                  una versione a parte (CONFIG.images.galleryFull), perché la
+                  miniatura è un ritaglio verticale. */}
+              <PhotoSlot src={CONFIG.images.galleryFull[images[lightbox]] || images[lightbox]} alt="" placeholderText={t.photoPlaceholder} sizes="100vw" />
             </div>
             <figcaption>{CONFIG.property.name} — {String(lightbox + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</figcaption>
           </figure>
