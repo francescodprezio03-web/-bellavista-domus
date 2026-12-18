@@ -56,8 +56,8 @@ const CONFIG = {
   property: {
     name: "Bellavista Domus",
     locationLine: "Torre a Mare, Bari, Puglia",
-    guests: 7,
-    bedrooms: 3,
+    guests: 9,
+    bedrooms: 4,
     bathrooms: 2,
     /* Due codici distinti, rilasciati da enti diversi. Nessuno dei due si
        ricava dall'altro: vanno copiati dai documenti originali.
@@ -118,6 +118,17 @@ const CONFIG = {
       "/images/galleria-08.jpg",
       "/images/galleria-05.jpg",
     ],
+    // Le miniature della Galleria sono ritagli verticali 3:4. Per le foto
+    // scattate in orizzontale esiste anche la versione intera, mostrata
+    // quando la foto viene aperta (lightbox). Le foto non elencate qui si
+    // aprono così come sono. Ogni file "-intera" ha la sua voce in
+    // VARIANTI_IMMAGINI, come tutte le altre fotografie.
+    galleryFull: {
+      "/images/galleria-01.jpg": "/images/galleria-01-intera.jpg",
+      "/images/galleria-03.jpg": "/images/galleria-03-intera.jpg",
+      "/images/galleria-04.jpg": "/images/galleria-04-intera.jpg",
+      "/images/galleria-06.jpg": "/images/galleria-06-intera.jpg",
+    },
     location: "/images/posizione-mare.jpg",
     explore: {
       torreamare: "/images/puglia-torre-a-mare.jpg",
@@ -137,12 +148,12 @@ const CONFIG = {
     it: {
       title: "Bellavista Domus — Casa vacanze sul mare a Torre a Mare, Bari",
       description:
-        "Casa vacanze premium a 10 metri dal mare a Torre a Mare (Bari), Puglia. Fino a 7 ospiti, 3 camere, 2 bagni. Ideale per famiglie e gruppi.",
+        "Casa vacanze premium a 10 metri dal mare a Torre a Mare (Bari), Puglia. Fino a 9 ospiti, 4 camere, 2 bagni. Ideale per famiglie e gruppi.",
     },
     en: {
       title: "Bellavista Domus — Seafront Holiday Home in Torre a Mare, Bari",
       description:
-        "Premium holiday home 10 metres from the sea in Torre a Mare (Bari), Puglia. Up to 7 guests, 3 bedrooms, 2 bathrooms. Ideal for families and groups.",
+        "Premium holiday home 10 metres from the sea in Torre a Mare (Bari), Puglia. Up to 9 guests, 4 bedrooms, 2 bathrooms. Ideal for families and groups.",
     },
   },
 };
@@ -203,6 +214,22 @@ const translations = {
       translationLabel: "Leggi la traduzione in italiano",
       note: "Recensioni reali di ospiti che hanno soggiornato qui, riportate per intero dalle piattaforme su cui hanno prenotato. Ognuna rimanda alla pagina della casa su Airbnb o Booking.com, dove si può leggere l'originale.",
       reviews: [
+        { platform: "airbnb", author: "Rosa", when: "ottobre 2026", iso: "2026-10", stars: 5, rating: "Valutazione 5 su 5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: "Casa molto piacevole per il nostro gruppo di 6 persone.\nAccoglienza molto calorosa da parte di Francesco, molto reattivo nel rispondere alle nostre richieste. La consiglio vivamente.",
+          source: "Leggi su Airbnb" },
+        { platform: "airbnb", author: "Joro", when: "ottobre 2026", iso: "2026-10", stars: 5, rating: "Valutazione 5 su 5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "Il posto è tranquillo e silenzioso. Posizione top. Lo consiglio vivamente. Nessun appunto.",
+          source: "Leggi su Airbnb" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "ottobre 2026", iso: "2026-10", stars: 5, rating: "Valutazione 5 su 5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: "Abbiamo tardato a cercare una prenotazione a Bari e non trovavamo un posto per 5 persone con due bagni e garage vicino al centro storico, e così abbiamo visto l'annuncio di Francesco, che si trova a circa 8 km dal centro di Bari, una decina di minuti in auto. Eravamo incerti perché aveva solo 5 recensioni, ma una volta arrivati nella casa abbiamo sciolto i nostri dubbi. Francesco e Simona sono stati molto attenti al nostro arrivo e alla nostra partenza. Dato che la casa è grande, penso che sia per questo che il check-in si fa di persona, con le indicazioni che dà Francesco. Siamo stati 4 giorni e abbiamo usato Torre a Mare come base per visitare Bari, Alberobello e altri paesi dei dintorni, e il posto è stato ideale per entrare e uscire facilmente. Sì, bisogna avere l'auto per arrivare alla casa: c'è una linea di autobus che passa vicino, ma la frequenza è bassa (noi non abbiamo usato i mezzi pubblici). La casa di Francesco era adatta al nostro gruppo familiare. Le camere sono al piano di sopra e tutte hanno l'uscita sul balcone.",
+          source: "Leggi su Airbnb" },
+        { platform: "airbnb", author: "Neil", when: "settembre 2026", iso: "2026-09", stars: 5, rating: "Valutazione 5 su 5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: "Abbiamo soggiornato cinque notti da Francesco. È stato un ottimo host: ci ha contattato prima dell'arrivo con indicazioni e consigli ed era lì ad accoglierci al nostro arrivo. La casa è grande e spaziosa, con tutto ciò che serve, compresa una macchina del caffè. Francesco si è informato su come stavamo con messaggi regolari ed è stato un piacere parlare con lui. Nel complesso, un ottimo soggiorno.",
+          source: "Leggi su Airbnb" },
         { platform: "airbnb", author: "Renáta", when: "settembre 2026", iso: "2026-09", stars: 5, rating: "Valutazione 5 su 5", title: null, lang: "en",
           quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
           translation: "Un posto meraviglioso in cui soggiornare: tutto era perfetto! Le camere sono enormi e spaziose, con un'ampia zona comune che crea un'atmosfera davvero calda e accogliente. La casa ha anche un bel giardino e un grande terrazzo, perfetto per rilassarsi e godersi i dintorni.\nLa cucina è completamente attrezzata e tutta la casa è pulitissima e ha un'atmosfera davvero piacevole. È un'incantevole casa sul mare.\nAll'arrivo siamo stati accolti anche con un bel pacchetto di benvenuto, un pensiero davvero gentile.\nFrancesco è stato incredibilmente gentile, disponibile e attento, e abbiamo sempre potuto contare su di lui per qualsiasi necessità.\nAbbiamo trascorso un soggiorno fantastico e consigliamo con tutto il cuore questo posto bellissimo! ❤️",
@@ -230,6 +257,7 @@ const translations = {
         { room: "Camera 1", detail: "Letto matrimoniale", places: "2 posti" },
         { room: "Camera 2", detail: "Letto matrimoniale", places: "2 posti" },
         { room: "Camera 3", detail: "Letto a una piazza e mezza e letto a castello", places: "3 posti" },
+        { room: "Camera 4", detail: "Divano letto matrimoniale", places: "2 posti" },
       ],
       groups: [
         {
@@ -238,11 +266,11 @@ const translations = {
         },
         {
           title: "Clima",
-          items: ["Aria condizionata caldo/freddo in tutte e tre le camere", "Aria condizionata caldo/freddo in salotto"],
+          items: ["Aria condizionata caldo/freddo in tutte e quattro le camere", "Aria condizionata caldo/freddo in salotto"],
         },
         {
           title: "Bagni e biancheria",
-          items: ["Due bagni, entrambi con doccia", "Lenzuola e asciugamani inclusi", "Lavatrice", "Stendibiancheria", "Asciugacapelli", "Sapone"],
+          items: ["Due bagni, entrambi con doccia", "Lenzuola e asciugamani inclusi", "Lavatrice", "Lavasciuga", "Stendibiancheria", "Asciugacapelli", "Sapone"],
         },
         {
           title: "Connettività",
@@ -307,12 +335,12 @@ const translations = {
       title: "Le risposte alle domande più comuni",
       text: "Se non trovi quello che cerchi, scrivici: rispondiamo di solito entro poche ore.",
       items: [
-        { q: "Conviene prenotare direttamente?",
-          a: "Sì: se prenoti direttamente con noi, via email, WhatsApp o con il modulo del sito, hai fino al 25% di sconto rispetto alle tariffe di Booking.com e Airbnb per le stesse date, perché non paghi le commissioni delle piattaforme. La percentuale esatta dipende dalle date: te la confermiamo nel preventivo." },
+        { q: "Posso prenotare direttamente con voi?",
+          a: "Sì: scrivici via email, WhatsApp o con il modulo del sito. Ti rispondiamo noi, senza intermediari, con disponibilità e prezzo per le tue date." },
         { q: "Quante persone può ospitare la casa?",
-          a: "Fino a 7 ospiti in 3 camere da letto: due camere con letto matrimoniale e una terza con un letto a una piazza e mezza più un letto a castello. I bagni sono due, entrambi con doccia." },
+          a: "Fino a 9 ospiti in 4 camere da letto: due camere con letto matrimoniale, una terza con un letto a una piazza e mezza più un letto a castello e una quarta, al piano terra, con un divano letto matrimoniale. I bagni sono due, entrambi con doccia." },
         { q: "Quanto dista davvero il mare?",
-          a: "Dieci metri, con una conca sabbiosa proprio davanti alla casa. Si attraversa la strada e si è sulla spiaggia libera, dove sabbia e scogli si alternano. Il mare si vede da due delle tre camere da letto, e si sente la sera con le finestre aperte." },
+          a: "Dieci metri, con una conca sabbiosa proprio davanti alla casa. Si attraversa la strada e si è sulla spiaggia libera, dove sabbia e scogli si alternano. Il mare si vede da due delle quattro camere da letto, e si sente la sera con le finestre aperte." },
         { q: "Qual è il soggiorno minimo?",
           a: "Due notti in bassa stagione e quattro notti in alta stagione." },
         { q: "A che ora sono il check-in e il check-out?",
@@ -322,7 +350,7 @@ const translations = {
         { q: "Si paga la tassa di soggiorno?",
           a: "Sì, si versa in struttura ed è dovuta al Comune di Bari, non a noi. Il regolamento comunale prevede esenzioni — per i minori e oltre un certo numero di notti consecutive — quindi l'importo esatto te lo confermiamo al momento della prenotazione, in base a quanti siete e quanto vi fermate." },
         { q: "Lenzuola e asciugamani sono inclusi?",
-          a: "Sì, lenzuola e asciugamani sono inclusi e già pronti al tuo arrivo. In casa trovi anche sapone, asciugacapelli, lavatrice e stendibiancheria." },
+          a: "Sì, lenzuola e asciugamani sono inclusi e già pronti al tuo arrivo. In casa trovi anche sapone, asciugacapelli, lavatrice, lavasciuga e stendibiancheria." },
         { q: "C'è il parcheggio?",
           a: "Sì, due posti auto privati e gratuiti all'interno della proprietà, con spazio anche per scooter e biciclette. Fuori dalla struttura il parcheggio è libero e gratuito." },
         { q: "Sono ammessi gli animali?",
@@ -330,7 +358,7 @@ const translations = {
         { q: "Si può fumare?",
           a: "Solo all'esterno. Il giardino e gli spazi all'aperto sono a disposizione; all'interno della casa non si fuma." },
         { q: "C'è l'aria condizionata?",
-          a: "Sì, in tutte e tre le camere da letto e in salotto, con funzione sia di raffrescamento sia di riscaldamento. La casa è quindi confortevole anche fuori stagione." },
+          a: "Sì, in tutte e quattro le camere da letto e in salotto, con funzione sia di raffrescamento sia di riscaldamento. La casa è quindi confortevole anche fuori stagione." },
         { q: "Com'è la connessione internet?",
           a: "Wi-Fi in fibra fino a 500 Mbps in tutta la casa. È una connessione adatta anche a chi deve lavorare o fare videochiamate durante il soggiorno." },
         { q: "Avete attrezzature per bambini piccoli?",
@@ -347,15 +375,13 @@ const translations = {
     booking: {
       eyebrow: "Prenota",
       title: "Pronto a svegliarti con il mare davanti?",
-      /* La ragione dello sconto è scritta, non promessa: prenotando qui non
-         c'è la commissione della piattaforma. È una frase da mantenere
-         davvero — se il prezzo diretto non è più basso, è pubblicità
-         ingannevole (vedi il commento su "promo"). Prezzi diversi sul sito
-         si possono fare: in Italia le clausole di parity rate sono nulle per
-         legge dal 2017 (L. 124/2017, art. 1 c. 166), e nell'UE il Digital
-         Markets Act vieta a Booking.com di impedirli o di penalizzarli nel
-         posizionamento. */
-      text: "Prenota direttamente con noi via email, WhatsApp o con il modulo: rispetto alle tariffe di Booking.com e Airbnb per le stesse date hai fino al 25% di sconto, perché non paghi le commissioni delle piattaforme.",
+      /* Da dicembre 2026 nessuna promessa di prezzo: il testo invita solo a
+         prenotare diretto (vedi il commento su "promo"). Prezzi diversi sul
+         sito restano possibili: in Italia le clausole di parity rate sono
+         nulle per legge dal 2017 (L. 124/2017, art. 1 c. 166), e nell'UE il
+         Digital Markets Act vieta a Booking.com di impedirli o di
+         penalizzarli nel posizionamento. */
+      text: "Prenota direttamente con noi via email, WhatsApp o con il modulo: ti rispondiamo noi, senza intermediari, con disponibilità e prezzo per le tue date.",
       direct: "Scrivici e prenota diretto",
       alt: "Oppure prenota dove preferisci",
       booking: "Booking.com",
@@ -382,7 +408,7 @@ const translations = {
          sono entrambi i recapiti, non solo l'email. */
       error: "Non è stato possibile inviare la richiesta. Scrivici direttamente a " + CONFIG.property.email + " oppure su WhatsApp al " + CONFIG.property.phone + ".",
       doneTitle: "Richiesta ricevuta",
-      doneText: "Grazie! Ti rispondiamo al più presto con disponibilità e prezzo diretto, fino al 25% in meno rispetto a Booking.com e Airbnb. Per una risposta ancora più rapida, mandaci anche un messaggio su WhatsApp: il testo è già pronto.",
+      doneText: "Grazie! Ti rispondiamo al più presto con disponibilità e prezzo diretto. Per una risposta ancora più rapida, mandaci anche un messaggio su WhatsApp: il testo è già pronto.",
       honeypot: "Non compilare questo campo",
     },
     /* Sezione della home che porta alla pagina per chi ha già prenotato
@@ -434,47 +460,38 @@ const translations = {
        reader vivono qui e non nel componente: un ospite inglese che tocca il
        pulsante non deve ritrovarsi a scrivere in italiano. */
     whatsapp: {
-      aria: "Scrivici su WhatsApp: fino al 25% di sconto prenotando diretto",
-      message: "Ciao! Vorrei prenotare direttamente Bellavista Domus con lo sconto fino al 25%. Mi dici disponibilità e prezzo per queste date: ",
+      aria: "Scrivici su WhatsApp per prenotare direttamente",
+      message: "Ciao! Vorrei prenotare direttamente Bellavista Domus. Mi dici disponibilità e prezzo per queste date: ",
     },
-    /* Promozione della prenotazione diretta (settembre 2026). Francesco l'ha
-       voluta deliberatamente insistente: compare in molti punti della home e
-       in tutte le guide. Due regole da non perdere:
-       1. "Fino al" deve restare vero: in alcune date lo sconto rispetto alle
-          tariffe di Booking.com e Airbnb arriva davvero al 25%. Se non è più
-          così, la cifra si abbassa qui, nelle FAQ (anche nel JSON-LD delle due
-          home), nelle meta description e nelle 18 guide. Un vantaggio di
-          prezzo annunciato e non reale è pubblicità ingannevole (Codice del
-          Consumo, art. 21 c. 1 lett. d).
+    /* Prenotazione diretta. Da settembre a dicembre 2026 qui c'era la
+       promozione "fino al 25% di sconto", ripetuta in molti punti (striscia
+       in cima, riquadro nell'apertura, etichette −25%): a dicembre 2026
+       Francesco ha tolto ogni sconto. Restano solo inviti a prenotare
+       diretto, senza percentuali né confronti di prezzo con Booking.com e
+       Airbnb. Due regole da non perdere:
+       1. Se in futuro torna uno sconto, deve essere reale: un vantaggio di
+          prezzo annunciato e non vero è pubblicità ingannevole (Codice del
+          Consumo, art. 21 c. 1 lett. d). Va scritto qui, nelle FAQ (anche
+          nel JSON-LD delle cinque home), nelle meta description e nelle
+          guide, sempre uguale.
        2. Nessun testo invita a mandare dati di pagamento o documenti via
           email o WhatsApp. */
     promo: {
-      cifra: "−25%",
-      chip: "fino a −25%",
-      barraLunga: "Fino al 25% di sconto se prenoti direttamente, via email o WhatsApp, rispetto alle tariffe di Booking.com e Airbnb",
-      barraMedia: "Fino al 25% di sconto prenotando diretto rispetto a Booking.com e Airbnb",
-      barraBreve: "prenotando diretto",
-      hero: "Fino al 25% di sconto se prenoti direttamente, rispetto alle tariffe di Booking.com e Airbnb.",
-      heroCta: "Scrivici su WhatsApp",
-      fino: "Fino al",
-      percento: "25%",
-      sconto: "di sconto",
-      fasciaAlto: "Fino al 25% di sconto se prenoti direttamente con noi, rispetto alle tariffe di Booking.com e Airbnb.",
-      fasciaRecensioni: "Vuoi essere il prossimo ospite? Prenota diretto e paghi fino al 25% in meno rispetto a Booking.com e Airbnb.",
+      fasciaAria: "Prenota direttamente con noi",
+      fasciaAlto: "Prenota direttamente con noi: ti rispondiamo noi, senza intermediari, con disponibilità e prezzo per le tue date.",
+      fasciaRecensioni: "Vuoi essere il prossimo ospite? Scrivici: rispondiamo di solito entro poche ore.",
       modulo: "Richiedi un preventivo",
-      moduloTesto: "Fino al 25% di sconto rispetto a Booking.com e Airbnb. Preferisci scriverci subito?",
-      nota: "La percentuale esatta dipende dalle date: te la confermiamo nel preventivo.",
-      calendario: "Prenotando diretto paghi fino al 25% in meno rispetto a Booking.com e Airbnb.",
-      footer: "Prenota diretto: fino al 25% di sconto rispetto a Booking.com e Airbnb.",
+      moduloTesto: "Preferisci scriverci subito? Rispondiamo di solito entro poche ore.",
+      footer: "Prenota direttamente con noi, senza intermediari.",
       whatsapp: "WhatsApp",
       email: "Email",
       emailOggetto: "Prenotazione diretta Bellavista Domus",
-      emailTesto: "Ciao, vorrei prenotare direttamente Bellavista Domus con lo sconto fino al 25%.\n\nArrivo:\nPartenza:\nNumero di ospiti:\n",
+      emailTesto: "Ciao, vorrei prenotare direttamente Bellavista Domus.\n\nArrivo:\nPartenza:\nNumero di ospiti:\n",
       /* Dopo l'invio del modulo: il messaggio WhatsApp arriva già scritto,
          con il nome e le date appena inseriti, così Francesco lo collega
          subito alla richiesta. */
       dopoModulo: "Continua su WhatsApp",
-      dopoModuloMessaggio: "Ciao, sono {nome}. Ho appena inviato una richiesta dal sito{date} (ospiti: {ospiti}). Vorrei prenotare diretto con lo sconto: mi confermi disponibilità e prezzo?",
+      dopoModuloMessaggio: "Ciao, sono {nome}. Ho appena inviato una richiesta dal sito{date} (ospiti: {ospiti}). Vorrei prenotare diretto: mi confermi disponibilità e prezzo?",
       dopoModuloDate: ", dal {arrivo} al {partenza}",
     },
     photoPlaceholder: "Fotografia in arrivo",
@@ -526,13 +543,30 @@ const translations = {
     },
     gallery: { eyebrow: "Photographs", title: "Gallery" },
     /* Stesse recensioni della versione italiana, nella lingua in cui le
-       hanno scritte gli ospiti: quella di Gaetana resta in italiano con la
-       traduzione sotto. Tradurla e basta la farebbe sembrare scritta da noi. */
+       hanno scritte gli ospiti: quelle di Gaetana (italiano), Rosa
+       (francese), Joro (bulgaro scritto in alfabeto latino) e Carlos
+       Alberto (spagnolo) restano nella loro lingua con la traduzione sotto. Tradurla e basta la farebbe sembrare scritta da noi. */
     testimonial: {
       title: "What our guests say",
       translationLabel: "Read the English translation",
       note: "Genuine reviews from guests who stayed here, reproduced in full from the platforms they booked on. Each one links to the house's page on Airbnb or Booking.com, where the original can be read.",
       reviews: [
+        { platform: "airbnb", author: "Rosa", when: "October 2026", iso: "2026-10", stars: 5, rating: "Rated 5 out of 5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: "A very pleasant house for our group of 6.\nA very warm welcome from Francesco, who was very quick to respond to our requests. I highly recommend it.",
+          source: "Read on Airbnb" },
+        { platform: "airbnb", author: "Joro", when: "October 2026", iso: "2026-10", stars: 5, rating: "Rated 5 out of 5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "The place is quiet and peaceful. Top location. I highly recommend it. No complaints.",
+          source: "Read on Airbnb" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "October 2026", iso: "2026-10", stars: 5, rating: "Rated 5 out of 5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: "We left it late to look for somewhere in Bari and couldn't find a place for 5 people with two bathrooms and a garage near the old town, which is how we came across Francesco's listing, about 8 km from the centre of Bari, some 10 minutes by car. We were unsure because it only had 5 reviews, but once we were at the house our doubts were cleared. Francesco and Simona were very attentive when we arrived and when we left. Since the house is large, I think that is why check-in has to be done in person, following Francesco's instructions. We stayed 4 days and used Torre a Mare as a base to visit Bari, Alberobello and other nearby towns, and the location was ideal for getting in and out easily. Yes, you need a car to get to the house: there is a bus route that passes nearby, but it is not very frequent (we didn't use public transport). Francesco's house was well suited to our family group. The bedrooms are upstairs and all of them open onto the balcony.",
+          source: "Read on Airbnb" },
+        { platform: "airbnb", author: "Neil", when: "September 2026", iso: "2026-09", stars: 5, rating: "Rated 5 out of 5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: null,
+          source: "Read on Airbnb" },
         { platform: "airbnb", author: "Renáta", when: "September 2026", iso: "2026-09", stars: 5, rating: "Rated 5 out of 5", title: null, lang: "en",
           quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
           translation: null,
@@ -558,6 +592,7 @@ const translations = {
         { room: "Bedroom 1", detail: "Double bed", places: "2 guests" },
         { room: "Bedroom 2", detail: "Double bed", places: "2 guests" },
         { room: "Bedroom 3", detail: "Small double bed and bunk bed", places: "3 guests" },
+        { room: "Bedroom 4", detail: "Double sofa bed", places: "2 guests" },
       ],
       groups: [
         {
@@ -566,11 +601,11 @@ const translations = {
         },
         {
           title: "Climate",
-          items: ["Air conditioning with heating in all three bedrooms", "Air conditioning with heating in the living room"],
+          items: ["Air conditioning with heating in all four bedrooms", "Air conditioning with heating in the living room"],
         },
         {
           title: "Bathrooms and linen",
-          items: ["Two bathrooms, both with a shower", "Bed linen and towels included", "Washing machine", "Clothes airer", "Hairdryer", "Soap"],
+          items: ["Two bathrooms, both with a shower", "Bed linen and towels included", "Washing machine", "Washer-dryer", "Clothes airer", "Hairdryer", "Soap"],
         },
         {
           title: "Connectivity",
@@ -631,12 +666,12 @@ const translations = {
       title: "Answers to the most common questions",
       text: "If you cannot find what you are looking for, write to us: we usually reply within a few hours.",
       items: [
-        { q: "Is it cheaper to book direct?",
-          a: "Yes: if you book directly with us, by email, WhatsApp or the form on this site, you get up to 25% off the Booking.com and Airbnb rates for the same dates, because you pay no platform commission. The exact percentage depends on your dates: we confirm it in your quote." },
+        { q: "Can I book directly with you?",
+          a: "Yes: message us by email, WhatsApp or the form on this site. We reply personally, with no middlemen, with availability and the price for your dates." },
         { q: "How many guests can the house sleep?",
-          a: "Up to 7 guests in 3 bedrooms: two bedrooms with a double bed, and a third with a small double bed plus a bunk bed. There are two bathrooms, both with a shower." },
+          a: "Up to 9 guests in 4 bedrooms: two bedrooms with a double bed, a third with a small double bed plus a bunk bed, and a fourth, on the ground floor, with a double sofa bed. There are two bathrooms, both with a shower." },
         { q: "How far is the sea, really?",
-          a: "Ten metres, with a sandy cove right in front of the house. You cross the road and you are on the free public beach, where sand alternates with rocks. The sea is visible from two of the three bedrooms, and you can hear it in the evening with the windows open." },
+          a: "Ten metres, with a sandy cove right in front of the house. You cross the road and you are on the free public beach, where sand alternates with rocks. The sea is visible from two of the four bedrooms, and you can hear it in the evening with the windows open." },
         { q: "What is the minimum stay?",
           a: "Two nights in low season and four nights in high season." },
         { q: "What are the check-in and check-out times?",
@@ -646,7 +681,7 @@ const translations = {
         { q: "Is there a tourist tax?",
           a: "Yes. It is paid at the property and is owed to the Municipality of Bari, not to us. The municipal regulation provides exemptions — for children and beyond a certain number of consecutive nights — so we confirm the exact amount when you book, based on how many you are and how long you stay." },
         { q: "Are bed linen and towels included?",
-          a: "Yes, bed linen and towels are included and ready when you arrive. You will also find soap, a hairdryer, a washing machine and a clothes airer." },
+          a: "Yes, bed linen and towels are included and ready when you arrive. You will also find soap, a hairdryer, a washing machine, a washer-dryer and a clothes airer." },
         { q: "Is there parking?",
           a: "Yes, two free private parking spaces within the property, with room for scooters and bicycles too. Outside the property, on-street parking is free and unrestricted." },
         { q: "Are pets allowed?",
@@ -654,7 +689,7 @@ const translations = {
         { q: "Is smoking allowed?",
           a: "Outdoors only. The garden and outdoor spaces are at your disposal; there is no smoking inside the house." },
         { q: "Is there air conditioning?",
-          a: "Yes, in all three bedrooms and in the living room, with both cooling and heating. The house is therefore comfortable outside the summer season too." },
+          a: "Yes, in all four bedrooms and in the living room, with both cooling and heating. The house is therefore comfortable outside the summer season too." },
         { q: "What is the internet connection like?",
           a: "Fibre Wi-Fi up to 500 Mbps throughout the house. It is fast enough for working and video calls during your stay." },
         { q: "Do you have equipment for small children?",
@@ -671,7 +706,7 @@ const translations = {
     booking: {
       eyebrow: "Book",
       title: "Ready to wake up by the sea?",
-      text: "Book directly with us by email, WhatsApp or the form: compared with the Booking.com and Airbnb rates for the same dates you get up to 25% off, because you pay no platform commission.",
+      text: "Book directly with us by email, WhatsApp or the form: we reply personally, with no middlemen, with availability and the price for your dates.",
       direct: "Write to us and book direct",
       alt: "Or book wherever you prefer",
       booking: "Booking.com",
@@ -693,7 +728,7 @@ const translations = {
       sending: "Sending…",
       error: "We could not send your enquiry. Please write to us directly at " + CONFIG.property.email + " or on WhatsApp at " + CONFIG.property.phone + ".",
       doneTitle: "Enquiry received",
-      doneText: "Thank you! We will get back to you shortly with availability and your direct price, up to 25% less than on Booking.com and Airbnb. For an even faster reply, send us a WhatsApp message too: the text is ready to go.",
+      doneText: "Thank you! We will get back to you shortly with availability and your direct price. For an even faster reply, send us a WhatsApp message too: the text is ready to go.",
       honeypot: "Do not fill in this field",
     },
     ospitiSezione: {
@@ -737,33 +772,22 @@ const translations = {
     },
     stickyCta: "Check availability",
     whatsapp: {
-      aria: "Message us on WhatsApp: up to 25% off when you book direct",
-      message: "Hello! I would like to book Bellavista Domus directly with the discount of up to 25%. Could you tell me availability and price for these dates: ",
+      aria: "Message us on WhatsApp to book directly",
+      message: "Hello! I would like to book Bellavista Domus directly. Could you tell me availability and price for these dates: ",
     },
     promo: {
-      cifra: "−25%",
-      chip: "up to −25%",
-      barraLunga: "Up to 25% off when you book direct, by email or WhatsApp, compared with Booking.com and Airbnb rates",
-      barraMedia: "Up to 25% off when you book direct, compared with Booking.com and Airbnb",
-      barraBreve: "when you book direct",
-      hero: "Up to 25% off when you book direct, compared with Booking.com and Airbnb rates.",
-      heroCta: "Message us on WhatsApp",
-      fino: "Up to",
-      percento: "25%",
-      sconto: "off",
-      fasciaAlto: "Up to 25% off when you book directly with us, compared with Booking.com and Airbnb rates.",
-      fasciaRecensioni: "Want to be our next guest? Book direct and pay up to 25% less than on Booking.com and Airbnb.",
+      fasciaAria: "Book directly with us",
+      fasciaAlto: "Book directly with us: we reply personally, with no middlemen, with availability and the price for your dates.",
+      fasciaRecensioni: "Want to be our next guest? Write to us: we usually reply within a few hours.",
       modulo: "Request a quote",
-      moduloTesto: "Up to 25% off compared with Booking.com and Airbnb. Prefer to message us right away?",
-      nota: "The exact percentage depends on your dates: we confirm it in your quote.",
-      calendario: "Book direct and pay up to 25% less than on Booking.com and Airbnb.",
-      footer: "Book direct: up to 25% off compared with Booking.com and Airbnb.",
+      moduloTesto: "Prefer to message us right away? We usually reply within a few hours.",
+      footer: "Book directly with us, with no middlemen.",
       whatsapp: "WhatsApp",
       email: "Email",
       emailOggetto: "Direct booking Bellavista Domus",
-      emailTesto: "Hello, I would like to book Bellavista Domus directly with the discount of up to 25%.\n\nArrival:\nDeparture:\nNumber of guests:\n",
+      emailTesto: "Hello, I would like to book Bellavista Domus directly.\n\nArrival:\nDeparture:\nNumber of guests:\n",
       dopoModulo: "Continue on WhatsApp",
-      dopoModuloMessaggio: "Hello, I am {nome}. I have just sent an enquiry from the website{date} (guests: {ospiti}). I would like to book direct with the discount: could you confirm availability and price?",
+      dopoModuloMessaggio: "Hello, I am {nome}. I have just sent an enquiry from the website{date} (guests: {ospiti}). I would like to book direct: could you confirm availability and price?",
       dopoModuloDate: ", from {arrivo} to {partenza}",
     },
     photoPlaceholder: "Photo coming soon",
@@ -776,7 +800,7 @@ const translations = {
     },
   },
   /* Francese e tedesco (settembre 2026): stessa struttura a chiavi di it/en.
-     Nel testo "25 %" porta uno spazio che non va a capo ( ), come vuole
+     Fra un numero e "%" va uno spazio che non va a capo ( ), come vuole
      la tipografia francese e tedesca. Le recensioni restano nella lingua
      originale, con la traduzione sotto. */
   fr: {
@@ -824,6 +848,22 @@ const translations = {
       translationLabel: "Lire la traduction en français",
       note: "Avis authentiques de voyageurs qui ont séjourné ici, reproduits intégralement depuis les plateformes sur lesquelles ils ont réservé. Chacun renvoie à la page de la maison sur Airbnb ou Booking.com, où l'on peut lire l'original.",
       reviews: [
+        { platform: "airbnb", author: "Rosa", when: "octobre 2026", iso: "2026-10", stars: 5, rating: "Note de 5 sur 5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: null,
+          source: "Lire sur Airbnb" },
+        { platform: "airbnb", author: "Joro", when: "octobre 2026", iso: "2026-10", stars: 5, rating: "Note de 5 sur 5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "L'endroit est calme et paisible. Emplacement top. Je le recommande vivement. Rien à redire.",
+          source: "Lire sur Airbnb" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "octobre 2026", iso: "2026-10", stars: 5, rating: "Note de 5 sur 5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: "Nous avons tardé à chercher un logement à Bari et ne trouvions rien pour 5 personnes avec deux salles de bains et un garage près du centre historique ; c'est ainsi que nous avons vu l'annonce de Francesco, à environ 8 km du centre de Bari, une dizaine de minutes en voiture. Nous étions hésitants car elle n'avait que 5 avis, mais une fois sur place nos doutes se sont dissipés. Francesco et Simona ont été très attentionnés à notre arrivée et à notre départ. Comme la maison est grande, je pense que c'est pour cela que l'arrivée se fait en personne, selon les indications de Francesco. Nous sommes restés 4 jours et avons pris Torre a Mare comme base pour visiter Bari, Alberobello et d'autres villages des environs, et l'endroit était idéal pour entrer et sortir facilement. Oui, il faut une voiture pour arriver à la maison : une ligne de bus passe à proximité, mais elle est peu fréquente (nous n'avons pas utilisé les transports en commun). La maison de Francesco convenait bien à notre groupe familial. Les chambres sont à l'étage et toutes donnent sur le balcon.",
+          source: "Lire sur Airbnb" },
+        { platform: "airbnb", author: "Neil", when: "septembre 2026", iso: "2026-09", stars: 5, rating: "Note de 5 sur 5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: "Nous avons séjourné cinq nuits chez Francesco. C'était un hôte formidable : il nous a contactés avant l'arrivée avec des indications et des recommandations, et il était là pour nous accueillir à notre arrivée. La maison est grande et spacieuse, avec tout le nécessaire, y compris une machine à café. Francesco a pris de nos nouvelles par des messages réguliers et c'était un plaisir de discuter avec lui. Dans l'ensemble, un excellent séjour.",
+          source: "Lire sur Airbnb" },
         { platform: "airbnb", author: "Renáta", when: "septembre 2026", iso: "2026-09", stars: 5, rating: "Note de 5 sur 5", title: null, lang: "en",
           quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
           translation: "Un endroit merveilleux où séjourner : tout était parfait ! Les chambres sont immenses et spacieuses, avec un grand espace commun qui crée une atmosphère vraiment chaleureuse et accueillante. La maison a aussi un beau jardin et une grande terrasse, parfaite pour se détendre et profiter des environs.\nLa cuisine est entièrement équipée, toute la maison est d'une propreté impeccable et l'ambiance y est très agréable. C'est une charmante maison au bord de la mer.\nÀ notre arrivée, nous avons aussi été accueillis avec un joli panier de bienvenue, une attention vraiment délicate.\nFrancesco a été incroyablement gentil, serviable et attentionné, et nous avons toujours pu compter sur lui en cas de besoin.\nNous avons passé un séjour fantastique et recommandons de tout cœur ce magnifique endroit ! ❤️",
@@ -849,6 +889,7 @@ const translations = {
         { room: "Chambre 1", detail: "Lit double", places: "2 places" },
         { room: "Chambre 2", detail: "Lit double", places: "2 places" },
         { room: "Chambre 3", detail: "Petit lit double et lits superposés", places: "3 places" },
+        { room: "Chambre 4", detail: "Canapé-lit double", places: "2 places" },
       ],
       groups: [
         {
@@ -857,11 +898,11 @@ const translations = {
         },
         {
           title: "Climatisation",
-          items: ["Climatisation réversible (chaud/froid) dans les trois chambres", "Climatisation réversible (chaud/froid) dans le salon"],
+          items: ["Climatisation réversible (chaud/froid) dans les quatre chambres", "Climatisation réversible (chaud/froid) dans le salon"],
         },
         {
           title: "Salles de bains et linge",
-          items: ["Deux salles de bains, toutes deux avec douche", "Draps et serviettes inclus", "Lave-linge", "Étendoir", "Sèche-cheveux", "Savon"],
+          items: ["Deux salles de bains, toutes deux avec douche", "Draps et serviettes inclus", "Lave-linge", "Lave-linge séchant", "Étendoir", "Sèche-cheveux", "Savon"],
         },
         {
           title: "Connexion",
@@ -922,12 +963,12 @@ const translations = {
       title: "Les réponses aux questions les plus courantes",
       text: "Si vous ne trouvez pas ce que vous cherchez, écrivez-nous : nous répondons généralement en quelques heures.",
       items: [
-        { q: "Est-il plus avantageux de réserver en direct ?",
-          a: "Oui : si vous réservez directement auprès de nous, par e-mail, WhatsApp ou avec le formulaire du site, vous avez jusqu'à 25 % de réduction par rapport aux tarifs de Booking.com et Airbnb pour les mêmes dates, car vous ne payez pas les commissions des plateformes. Le pourcentage exact dépend des dates : nous vous le confirmons dans le devis." },
+        { q: "Puis-je réserver directement auprès de vous ?",
+          a: "Oui : écrivez-nous par e-mail, WhatsApp ou avec le formulaire du site. Nous vous répondons nous-mêmes, sans intermédiaire, avec les disponibilités et le prix pour vos dates." },
         { q: "Combien de personnes la maison peut-elle accueillir ?",
-          a: "Jusqu'à 7 personnes dans 3 chambres : deux chambres avec lit double et une troisième avec un petit lit double et des lits superposés. Il y a deux salles de bains, toutes deux avec douche." },
+          a: "Jusqu'à 9 personnes dans 4 chambres : deux chambres avec lit double, une troisième avec un petit lit double et des lits superposés, et une quatrième, au rez-de-chaussée, avec un canapé-lit double. Il y a deux salles de bains, toutes deux avec douche." },
         { q: "À quelle distance se trouve vraiment la mer ?",
-          a: "Dix mètres, avec une petite anse de sable juste devant la maison. On traverse la route et on est sur la plage publique, où sable et rochers alternent. La mer se voit depuis deux des trois chambres, et on l'entend le soir, fenêtres ouvertes." },
+          a: "Dix mètres, avec une petite anse de sable juste devant la maison. On traverse la route et on est sur la plage publique, où sable et rochers alternent. La mer se voit depuis deux des quatre chambres, et on l'entend le soir, fenêtres ouvertes." },
         { q: "Quelle est la durée minimale du séjour ?",
           a: "Deux nuits en basse saison et quatre nuits en haute saison." },
         { q: "À quelle heure se font l'arrivée et le départ ?",
@@ -937,7 +978,7 @@ const translations = {
         { q: "Faut-il payer la taxe de séjour ?",
           a: "Oui, elle se paie sur place et elle est due à la commune de Bari, pas à nous. Le règlement municipal prévoit des exonérations — pour les mineurs et au-delà d'un certain nombre de nuits consécutives — nous vous confirmons donc le montant exact au moment de la réservation, selon le nombre de personnes et la durée du séjour." },
         { q: "Les draps et les serviettes sont-ils fournis ?",
-          a: "Oui, les draps et les serviettes sont inclus et prêts à votre arrivée. Vous trouverez aussi sur place du savon, un sèche-cheveux, un lave-linge et un étendoir." },
+          a: "Oui, les draps et les serviettes sont inclus et prêts à votre arrivée. Vous trouverez aussi sur place du savon, un sèche-cheveux, un lave-linge, un lave-linge séchant et un étendoir." },
         { q: "Y a-t-il un parking ?",
           a: "Oui, deux places de parking privées et gratuites à l'intérieur de la propriété, avec de la place aussi pour les scooters et les vélos. À l'extérieur, le stationnement est libre et gratuit." },
         { q: "Les animaux sont-ils acceptés ?",
@@ -945,7 +986,7 @@ const translations = {
         { q: "Peut-on fumer ?",
           a: "Uniquement à l'extérieur. Le jardin et les espaces extérieurs sont à votre disposition ; on ne fume pas à l'intérieur de la maison." },
         { q: "Y a-t-il la climatisation ?",
-          a: "Oui, dans les trois chambres et au salon, avec une fonction rafraîchissement et chauffage. La maison est donc confortable aussi hors saison." },
+          a: "Oui, dans les quatre chambres et au salon, avec une fonction rafraîchissement et chauffage. La maison est donc confortable aussi hors saison." },
         { q: "Comment est la connexion internet ?",
           a: "Wi-Fi fibre jusqu'à 500 Mbit/s dans toute la maison. La connexion convient aussi à ceux qui doivent travailler ou faire des visioconférences pendant le séjour." },
         { q: "Avez-vous des équipements pour les jeunes enfants ?",
@@ -962,7 +1003,7 @@ const translations = {
     booking: {
       eyebrow: "Réserver",
       title: "Prêt à vous réveiller face à la mer ?",
-      text: "Réservez directement auprès de nous par e-mail, WhatsApp ou avec le formulaire : par rapport aux tarifs de Booking.com et Airbnb pour les mêmes dates, vous avez jusqu'à 25 % de réduction, car vous ne payez pas les commissions des plateformes.",
+      text: "Réservez directement auprès de nous par e-mail, WhatsApp ou avec le formulaire : nous vous répondons nous-mêmes, sans intermédiaire, avec les disponibilités et le prix pour vos dates.",
       direct: "Écrivez-nous et réservez en direct",
       alt: "Ou réservez où vous préférez",
       booking: "Booking.com",
@@ -984,7 +1025,7 @@ const translations = {
       sending: "Envoi en cours…",
       error: "Impossible d'envoyer la demande. Écrivez-nous directement à " + CONFIG.property.email + " ou sur WhatsApp au " + CONFIG.property.phone + ".",
       doneTitle: "Demande reçue",
-      doneText: "Merci ! Nous vous répondons au plus vite avec les disponibilités et le prix direct, jusqu'à 25 % moins cher que sur Booking.com et Airbnb. Pour une réponse encore plus rapide, envoyez-nous aussi un message sur WhatsApp : le texte est déjà prêt.",
+      doneText: "Merci ! Nous vous répondons au plus vite avec les disponibilités et le prix direct. Pour une réponse encore plus rapide, envoyez-nous aussi un message sur WhatsApp : le texte est déjà prêt.",
       honeypot: "Ne pas remplir ce champ",
     },
     ospitiSezione: {
@@ -1028,33 +1069,22 @@ const translations = {
     },
     stickyCta: "Vérifier les disponibilités",
     whatsapp: {
-      aria: "Écrivez-nous sur WhatsApp : jusqu'à 25 % de réduction en réservant en direct",
-      message: "Bonjour ! Je souhaite réserver Bellavista Domus en direct avec la réduction allant jusqu'à 25 %. Pourriez-vous m'indiquer les disponibilités et le prix pour ces dates : ",
+      aria: "Écrivez-nous sur WhatsApp pour réserver en direct",
+      message: "Bonjour ! Je souhaite réserver Bellavista Domus en direct. Pourriez-vous m'indiquer les disponibilités et le prix pour ces dates : ",
     },
     promo: {
-      cifra: "−25%",
-      chip: "jusqu'à −25%",
-      barraLunga: "Jusqu'à 25 % de réduction si vous réservez en direct, par e-mail ou WhatsApp, par rapport aux tarifs de Booking.com et Airbnb",
-      barraMedia: "Jusqu'à 25 % de réduction en réservant en direct, par rapport à Booking.com et Airbnb",
-      barraBreve: "en réservant en direct",
-      hero: "Jusqu'à 25 % de réduction si vous réservez en direct, par rapport aux tarifs de Booking.com et Airbnb.",
-      heroCta: "Écrivez-nous sur WhatsApp",
-      fino: "Jusqu'à",
-      percento: "25 %",
-      sconto: "de réduction",
-      fasciaAlto: "Jusqu'à 25 % de réduction si vous réservez directement auprès de nous, par rapport aux tarifs de Booking.com et Airbnb.",
-      fasciaRecensioni: "Envie d'être nos prochains voyageurs ? Réservez en direct et payez jusqu'à 25 % de moins que sur Booking.com et Airbnb.",
+      fasciaAria: "Réservez directement auprès de nous",
+      fasciaAlto: "Réservez directement auprès de nous : nous vous répondons nous-mêmes, sans intermédiaire, avec les disponibilités et le prix pour vos dates.",
+      fasciaRecensioni: "Envie d'être nos prochains voyageurs ? Écrivez-nous : nous répondons généralement en quelques heures.",
       modulo: "Demander un devis",
-      moduloTesto: "Jusqu'à 25 % de réduction par rapport à Booking.com et Airbnb. Vous préférez nous écrire tout de suite ?",
-      nota: "Le pourcentage exact dépend des dates : nous vous le confirmons dans le devis.",
-      calendario: "En réservant en direct, vous payez jusqu'à 25 % de moins que sur Booking.com et Airbnb.",
-      footer: "Réservez en direct : jusqu'à 25 % de réduction par rapport à Booking.com et Airbnb.",
+      moduloTesto: "Vous préférez nous écrire tout de suite ? Nous répondons généralement en quelques heures.",
+      footer: "Réservez directement auprès de nous, sans intermédiaire.",
       whatsapp: "WhatsApp",
       email: "E-mail",
       emailOggetto: "Réservation directe Bellavista Domus",
-      emailTesto: "Bonjour, je souhaite réserver Bellavista Domus en direct avec la réduction allant jusqu'à 25 %.\n\nArrivée :\nDépart :\nNombre de personnes :\n",
+      emailTesto: "Bonjour, je souhaite réserver Bellavista Domus en direct.\n\nArrivée :\nDépart :\nNombre de personnes :\n",
       dopoModulo: "Continuer sur WhatsApp",
-      dopoModuloMessaggio: "Bonjour, je suis {nome}. Je viens d'envoyer une demande depuis le site{date} (personnes : {ospiti}). Je souhaite réserver en direct avec la réduction : pourriez-vous me confirmer les disponibilités et le prix ?",
+      dopoModuloMessaggio: "Bonjour, je suis {nome}. Je viens d'envoyer une demande depuis le site{date} (personnes : {ospiti}). Je souhaite réserver en direct : pourriez-vous me confirmer les disponibilités et le prix ?",
       dopoModuloDate: ", du {arrivo} au {partenza}",
     },
     photoPlaceholder: "Photo à venir",
@@ -1111,6 +1141,22 @@ const translations = {
       translationLabel: "Deutsche Übersetzung lesen",
       note: "Echte Bewertungen von Gästen, die hier übernachtet haben, vollständig von den Plattformen übernommen, auf denen sie gebucht haben. Jede verweist auf die Seite des Hauses bei Airbnb oder Booking.com, wo das Original zu lesen ist.",
       reviews: [
+        { platform: "airbnb", author: "Rosa", when: "Oktober 2026", iso: "2026-10", stars: 5, rating: "Bewertung 5 von 5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: "Sehr angenehmes Haus für unsere Gruppe von 6 Personen.\nSehr herzlicher Empfang durch Francesco, der auf unsere Anfragen sehr schnell reagiert hat. Ich kann es nur empfehlen.",
+          source: "Auf Airbnb lesen" },
+        { platform: "airbnb", author: "Joro", when: "Oktober 2026", iso: "2026-10", stars: 5, rating: "Bewertung 5 von 5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "Die Unterkunft ist ruhig und friedlich. Top-Lage. Sehr zu empfehlen. Nichts zu beanstanden.",
+          source: "Auf Airbnb lesen" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "Oktober 2026", iso: "2026-10", stars: 5, rating: "Bewertung 5 von 5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: "Wir haben spät nach einer Unterkunft in Bari gesucht und nichts für 5 Personen mit zwei Bädern und Garage in der Nähe der Altstadt gefunden; so sind wir auf das Inserat von Francesco gestoßen, etwa 8 km vom Zentrum von Bari entfernt, rund 10 Minuten mit dem Auto. Wir waren unsicher, weil es nur 5 Bewertungen hatte, aber vor Ort waren unsere Zweifel ausgeräumt. Francesco und Simona waren bei unserer Ankunft und Abreise sehr aufmerksam. Da das Haus groß ist, erfolgt der Check-in wohl deshalb persönlich, nach den Anweisungen von Francesco. Wir waren 4 Tage dort und haben Torre a Mare als Ausgangspunkt genutzt, um Bari, Alberobello und andere Orte in der Umgebung zu besuchen, und die Lage war ideal, um bequem hin und her zu fahren. Ja, man braucht ein Auto, um zum Haus zu kommen: In der Nähe fährt eine Buslinie, aber nur selten (wir haben keine öffentlichen Verkehrsmittel genutzt). Francescos Haus war für unsere Familiengruppe gut geeignet. Die Schlafzimmer liegen im Obergeschoss und haben alle Zugang zum Balkon.",
+          source: "Auf Airbnb lesen" },
+        { platform: "airbnb", author: "Neil", when: "September 2026", iso: "2026-09", stars: 5, rating: "Bewertung 5 von 5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: "Wir haben fünf Nächte bei Francesco verbracht. Er war ein toller Gastgeber, hat uns vor der Anreise mit Wegbeschreibung und Empfehlungen kontaktiert und war bei unserer Ankunft da, um uns zu begrüßen. Das Haus ist groß und geräumig und hat alles, was man braucht, einschließlich einer Kaffeemaschine. Francesco hat sich regelmäßig per Nachricht nach uns erkundigt, und es war ein Vergnügen, mit ihm zu sprechen. Alles in allem ein toller Aufenthalt.",
+          source: "Auf Airbnb lesen" },
         { platform: "airbnb", author: "Renáta", when: "September 2026", iso: "2026-09", stars: 5, rating: "Bewertung 5 von 5", title: null, lang: "en",
           quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
           translation: "Ein wunderbarer Ort für einen Aufenthalt – alles war perfekt! Die Zimmer sind riesig und geräumig, mit einem großen Gemeinschaftsbereich, der eine wirklich warme und einladende Atmosphäre schafft. Das Haus hat außerdem einen schönen Garten und eine große Terrasse, perfekt zum Entspannen und um die Umgebung zu genießen.\nDie Küche ist voll ausgestattet, das ganze Haus ist blitzsauber und hat eine sehr angenehme Atmosphäre. Ein charmantes Haus am Meer.\nBei der Ankunft wurden wir außerdem mit einem schönen Willkommenspaket empfangen – eine wirklich aufmerksame Geste.\nFrancesco war unglaublich freundlich, hilfsbereit und aufmerksam, und wir konnten uns jederzeit auf ihn verlassen, wenn wir etwas brauchten.\nWir hatten einen fantastischen Aufenthalt und können diesen wunderschönen Ort von Herzen empfehlen! ❤️",
@@ -1136,6 +1182,7 @@ const translations = {
         { room: "Schlafzimmer 1", detail: "Doppelbett", places: "2 Personen" },
         { room: "Schlafzimmer 2", detail: "Doppelbett", places: "2 Personen" },
         { room: "Schlafzimmer 3", detail: "Kleines Doppelbett und Etagenbett", places: "3 Personen" },
+        { room: "Schlafzimmer 4", detail: "Doppel-Schlafsofa", places: "2 Personen" },
       ],
       groups: [
         {
@@ -1144,11 +1191,11 @@ const translations = {
         },
         {
           title: "Klima",
-          items: ["Klimaanlage mit Heizfunktion in allen drei Schlafzimmern", "Klimaanlage mit Heizfunktion im Wohnzimmer"],
+          items: ["Klimaanlage mit Heizfunktion in allen vier Schlafzimmern", "Klimaanlage mit Heizfunktion im Wohnzimmer"],
         },
         {
           title: "Bäder und Wäsche",
-          items: ["Zwei Badezimmer, beide mit Dusche", "Bettwäsche und Handtücher inklusive", "Waschmaschine", "Wäscheständer", "Haartrockner", "Seife"],
+          items: ["Zwei Badezimmer, beide mit Dusche", "Bettwäsche und Handtücher inklusive", "Waschmaschine", "Waschtrockner", "Wäscheständer", "Haartrockner", "Seife"],
         },
         {
           title: "Internet",
@@ -1209,12 +1256,12 @@ const translations = {
       title: "Antworten auf die häufigsten Fragen",
       text: "Wenn Sie nicht finden, was Sie suchen, schreiben Sie uns: Wir antworten meist innerhalb weniger Stunden.",
       items: [
-        { q: "Lohnt es sich, direkt zu buchen?",
-          a: "Ja: Wenn Sie direkt bei uns buchen, per E-Mail, WhatsApp oder über das Formular auf der Website, erhalten Sie bis zu 25 % Rabatt gegenüber den Preisen von Booking.com und Airbnb für dieselben Daten, weil Sie keine Provisionen der Plattformen zahlen. Der genaue Prozentsatz hängt von den Daten ab: Wir bestätigen ihn Ihnen im Angebot." },
+        { q: "Kann ich direkt bei Ihnen buchen?",
+          a: "Ja: Schreiben Sie uns per E-Mail, WhatsApp oder über das Formular auf der Website. Wir antworten Ihnen persönlich, ohne Vermittler, mit Verfügbarkeit und Preis für Ihre Daten." },
         { q: "Wie viele Personen finden im Haus Platz?",
-          a: "Bis zu 7 Gäste in 3 Schlafzimmern: zwei Schlafzimmer mit Doppelbett und ein drittes mit einem kleinen Doppelbett und einem Etagenbett. Es gibt zwei Badezimmer, beide mit Dusche." },
+          a: "Bis zu 9 Gäste in 4 Schlafzimmern: zwei Schlafzimmer mit Doppelbett, ein drittes mit einem kleinen Doppelbett und einem Etagenbett und ein viertes im Erdgeschoss mit einem Doppel-Schlafsofa. Es gibt zwei Badezimmer, beide mit Dusche." },
         { q: "Wie weit ist das Meer wirklich entfernt?",
-          a: "Zehn Meter, mit einer kleinen Sandbucht direkt vor dem Haus. Man überquert die Straße und ist am freien Strand, wo sich Sand und Felsen abwechseln. Das Meer sieht man von zwei der drei Schlafzimmer aus, und abends hört man es bei offenem Fenster." },
+          a: "Zehn Meter, mit einer kleinen Sandbucht direkt vor dem Haus. Man überquert die Straße und ist am freien Strand, wo sich Sand und Felsen abwechseln. Das Meer sieht man von zwei der vier Schlafzimmer aus, und abends hört man es bei offenem Fenster." },
         { q: "Wie lange ist der Mindestaufenthalt?",
           a: "Zwei Nächte in der Nebensaison und vier Nächte in der Hochsaison." },
         { q: "Wann sind Check-in und Check-out?",
@@ -1224,7 +1271,7 @@ const translations = {
         { q: "Muss man Kurtaxe zahlen?",
           a: "Ja, sie wird vor Ort bezahlt und steht der Gemeinde Bari zu, nicht uns. Die städtische Satzung sieht Befreiungen vor – für Minderjährige und ab einer bestimmten Zahl aufeinanderfolgender Nächte –, daher bestätigen wir Ihnen den genauen Betrag bei der Buchung, je nachdem, wie viele Sie sind und wie lange Sie bleiben." },
         { q: "Sind Bettwäsche und Handtücher inklusive?",
-          a: "Ja, Bettwäsche und Handtücher sind inklusive und liegen bei Ihrer Ankunft bereit. Im Haus finden Sie außerdem Seife, einen Haartrockner, eine Waschmaschine und einen Wäscheständer." },
+          a: "Ja, Bettwäsche und Handtücher sind inklusive und liegen bei Ihrer Ankunft bereit. Im Haus finden Sie außerdem Seife, einen Haartrockner, eine Waschmaschine, einen Waschtrockner und einen Wäscheständer." },
         { q: "Gibt es einen Parkplatz?",
           a: "Ja, zwei kostenlose Privatparkplätze auf dem Grundstück, mit Platz auch für Roller und Fahrräder. Außerhalb des Grundstücks ist das Parken frei und kostenlos." },
         { q: "Sind Haustiere erlaubt?",
@@ -1232,7 +1279,7 @@ const translations = {
         { q: "Darf man rauchen?",
           a: "Nur im Freien. Der Garten und die Außenbereiche stehen Ihnen zur Verfügung; im Haus wird nicht geraucht." },
         { q: "Gibt es eine Klimaanlage?",
-          a: "Ja, in allen drei Schlafzimmern und im Wohnzimmer, mit Kühl- und Heizfunktion. Das Haus ist daher auch außerhalb der Saison angenehm." },
+          a: "Ja, in allen vier Schlafzimmern und im Wohnzimmer, mit Kühl- und Heizfunktion. Das Haus ist daher auch außerhalb der Saison angenehm." },
         { q: "Wie ist die Internetverbindung?",
           a: "Glasfaser-WLAN mit bis zu 500 Mbit/s im ganzen Haus. Die Verbindung eignet sich auch, wenn Sie während des Aufenthalts arbeiten oder Videokonferenzen führen müssen." },
         { q: "Gibt es Ausstattung für kleine Kinder?",
@@ -1249,7 +1296,7 @@ const translations = {
     booking: {
       eyebrow: "Buchen",
       title: "Bereit, mit Blick aufs Meer aufzuwachen?",
-      text: "Buchen Sie direkt bei uns per E-Mail, WhatsApp oder über das Formular: Gegenüber den Preisen von Booking.com und Airbnb für dieselben Daten erhalten Sie bis zu 25 % Rabatt, weil Sie keine Provisionen der Plattformen zahlen.",
+      text: "Buchen Sie direkt bei uns per E-Mail, WhatsApp oder über das Formular: Wir antworten Ihnen persönlich, ohne Vermittler, mit Verfügbarkeit und Preis für Ihre Daten.",
       direct: "Schreiben Sie uns und buchen Sie direkt",
       alt: "Oder buchen Sie, wo Sie möchten",
       booking: "Booking.com",
@@ -1271,7 +1318,7 @@ const translations = {
       sending: "Wird gesendet…",
       error: "Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns bitte direkt an " + CONFIG.property.email + " oder per WhatsApp an " + CONFIG.property.phone + ".",
       doneTitle: "Anfrage erhalten",
-      doneText: "Vielen Dank! Wir melden uns so schnell wie möglich mit Verfügbarkeit und Direktpreis, bis zu 25 % günstiger als bei Booking.com und Airbnb. Für eine noch schnellere Antwort schicken Sie uns auch eine WhatsApp-Nachricht: Der Text ist schon vorbereitet.",
+      doneText: "Vielen Dank! Wir melden uns so schnell wie möglich mit Verfügbarkeit und Direktpreis. Für eine noch schnellere Antwort schicken Sie uns auch eine WhatsApp-Nachricht: Der Text ist schon vorbereitet.",
       honeypot: "Dieses Feld nicht ausfüllen",
     },
     ospitiSezione: {
@@ -1317,33 +1364,22 @@ const translations = {
     },
     stickyCta: "Verfügbarkeit prüfen",
     whatsapp: {
-      aria: "Schreiben Sie uns auf WhatsApp: bis zu 25 % Rabatt bei Direktbuchung",
-      message: "Hallo! Ich möchte Bellavista Domus direkt mit dem Rabatt von bis zu 25 % buchen. Können Sie mir Verfügbarkeit und Preis für diese Daten nennen: ",
+      aria: "Schreiben Sie uns auf WhatsApp für eine Direktbuchung",
+      message: "Hallo! Ich möchte Bellavista Domus direkt buchen. Können Sie mir Verfügbarkeit und Preis für diese Daten nennen: ",
     },
     promo: {
-      cifra: "−25%",
-      chip: "bis zu −25%",
-      barraLunga: "Bis zu 25 % Rabatt bei Direktbuchung per E-Mail oder WhatsApp, gegenüber den Preisen von Booking.com und Airbnb",
-      barraMedia: "Bis zu 25 % Rabatt bei Direktbuchung gegenüber Booking.com und Airbnb",
-      barraBreve: "bei Direktbuchung",
-      hero: "Bis zu 25 % Rabatt, wenn Sie direkt buchen, gegenüber den Preisen von Booking.com und Airbnb.",
-      heroCta: "Schreiben Sie uns auf WhatsApp",
-      fino: "Bis zu",
-      percento: "25 %",
-      sconto: "Rabatt",
-      fasciaAlto: "Bis zu 25 % Rabatt, wenn Sie direkt bei uns buchen, gegenüber den Preisen von Booking.com und Airbnb.",
-      fasciaRecensioni: "Möchten Sie unsere nächsten Gäste sein? Buchen Sie direkt und zahlen Sie bis zu 25 % weniger als bei Booking.com und Airbnb.",
+      fasciaAria: "Direkt bei uns buchen",
+      fasciaAlto: "Buchen Sie direkt bei uns: Wir antworten Ihnen persönlich, ohne Vermittler, mit Verfügbarkeit und Preis für Ihre Daten.",
+      fasciaRecensioni: "Möchten Sie unsere nächsten Gäste sein? Schreiben Sie uns: Wir antworten meist innerhalb weniger Stunden.",
       modulo: "Angebot anfragen",
-      moduloTesto: "Bis zu 25 % Rabatt gegenüber Booking.com und Airbnb. Möchten Sie uns lieber gleich schreiben?",
-      nota: "Der genaue Prozentsatz hängt von den Daten ab: Wir bestätigen ihn Ihnen im Angebot.",
-      calendario: "Bei Direktbuchung zahlen Sie bis zu 25 % weniger als bei Booking.com und Airbnb.",
-      footer: "Direkt buchen: bis zu 25 % Rabatt gegenüber Booking.com und Airbnb.",
+      moduloTesto: "Möchten Sie uns lieber gleich schreiben? Wir antworten meist innerhalb weniger Stunden.",
+      footer: "Buchen Sie direkt bei uns, ohne Vermittler.",
       whatsapp: "WhatsApp",
       email: "E-Mail",
       emailOggetto: "Direktbuchung Bellavista Domus",
-      emailTesto: "Hallo, ich möchte Bellavista Domus direkt mit dem Rabatt von bis zu 25 % buchen.\n\nAnreise:\nAbreise:\nAnzahl der Gäste:\n",
+      emailTesto: "Hallo, ich möchte Bellavista Domus direkt buchen.\n\nAnreise:\nAbreise:\nAnzahl der Gäste:\n",
       dopoModulo: "Weiter auf WhatsApp",
-      dopoModuloMessaggio: "Hallo, ich bin {nome}. Ich habe gerade über die Website eine Anfrage gesendet{date} (Gäste: {ospiti}). Ich möchte direkt mit dem Rabatt buchen: Können Sie mir Verfügbarkeit und Preis bestätigen?",
+      dopoModuloMessaggio: "Hallo, ich bin {nome}. Ich habe gerade über die Website eine Anfrage gesendet{date} (Gäste: {ospiti}). Ich möchte direkt buchen: Können Sie mir Verfügbarkeit und Preis bestätigen?",
       dopoModuloDate: ", vom {arrivo} bis {partenza}",
       separatoreData: ".",
     },
@@ -1358,7 +1394,7 @@ const translations = {
   },
   /* Spagnolo (ottobre 2026): spagnolo di Spagna, con il "tú" come
      l'italiano usa il "tu". Stessa struttura a chiavi delle altre lingue,
-     testi tradotti dall'italiano. "25 %" ha lo spazio che non va a capo
+     testi tradotti dall'italiano. Fra un numero e "%" va lo spazio che non va a capo
      ( ), come in francese e tedesco: è la norma della RAE. */
   es: {
     luogo: "Torre a Mare, Bari, Apulia",
@@ -1405,6 +1441,22 @@ const translations = {
       translationLabel: "Leer la traducción al español",
       note: "Reseñas reales de huéspedes que se han alojado aquí, reproducidas íntegramente desde las plataformas en las que reservaron. Cada una enlaza a la página de la casa en Airbnb o Booking.com, donde se puede leer el original.",
       reviews: [
+        { platform: "airbnb", author: "Rosa", when: "octubre de 2026", iso: "2026-10", stars: 5, rating: "Valoración: 5 de 5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: "Casa muy agradable para nuestro grupo de 6 personas.\nAcogida muy cálida por parte de Francesco, muy rápido en responder a nuestras peticiones. La recomiendo encarecidamente.",
+          source: "Leer en Airbnb" },
+        { platform: "airbnb", author: "Joro", when: "octubre de 2026", iso: "2026-10", stars: 5, rating: "Valoración: 5 de 5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "El lugar es tranquilo y apacible. Ubicación top. Lo recomiendo muchísimo. Sin pegas.",
+          source: "Leer en Airbnb" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "octubre de 2026", iso: "2026-10", stars: 5, rating: "Valoración: 5 de 5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: null,
+          source: "Leer en Airbnb" },
+        { platform: "airbnb", author: "Neil", when: "septiembre de 2026", iso: "2026-09", stars: 5, rating: "Valoración: 5 de 5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: "Pasamos cinco noches en casa de Francesco. Fue un anfitrión estupendo: nos escribió antes de la llegada con indicaciones y recomendaciones y estaba allí para recibirnos cuando llegamos. La casa es grande y espaciosa, con todo lo necesario, incluida una cafetera. Francesco se interesó por nosotros con mensajes regulares y fue un placer hablar con él. En resumen, una estancia estupenda.",
+          source: "Leer en Airbnb" },
         { platform: "airbnb", author: "Renáta", when: "septiembre de 2026", iso: "2026-09", stars: 5, rating: "Valoración: 5 de 5", title: null, lang: "en",
           quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
           translation: "Un lugar maravilloso para alojarse: ¡todo fue perfecto! Las habitaciones son enormes y espaciosas, con una amplia zona común que crea un ambiente realmente cálido y acogedor. La casa tiene además un precioso jardín y una gran terraza, perfecta para relajarse y disfrutar del entorno.\nLa cocina está totalmente equipada, toda la casa está impecable y tiene un ambiente muy agradable. Es una encantadora casa junto al mar.\nA nuestra llegada también nos recibieron con un bonito detalle de bienvenida, un gesto muy atento.\nFrancesco fue increíblemente amable, servicial y atento, y siempre pudimos contar con él para cualquier cosa que necesitáramos.\nPasamos una estancia fantástica y recomendamos de todo corazón este lugar precioso. ❤️",
@@ -1430,6 +1482,7 @@ const translations = {
         { room: "Dormitorio 1", detail: "Cama de matrimonio", places: "2 plazas" },
         { room: "Dormitorio 2", detail: "Cama de matrimonio", places: "2 plazas" },
         { room: "Dormitorio 3", detail: "Cama doble pequeña y litera", places: "3 plazas" },
+        { room: "Dormitorio 4", detail: "Sofá cama de matrimonio", places: "2 plazas" },
       ],
       groups: [
         {
@@ -1438,11 +1491,11 @@ const translations = {
         },
         {
           title: "Climatización",
-          items: ["Aire acondicionado frío/calor en los tres dormitorios", "Aire acondicionado frío/calor en el salón"],
+          items: ["Aire acondicionado frío/calor en los cuatro dormitorios", "Aire acondicionado frío/calor en el salón"],
         },
         {
           title: "Baños y ropa de casa",
-          items: ["Dos baños, ambos con ducha", "Sábanas y toallas incluidas", "Lavadora", "Tendedero", "Secador de pelo", "Jabón"],
+          items: ["Dos baños, ambos con ducha", "Sábanas y toallas incluidas", "Lavadora", "Lavadora-secadora", "Tendedero", "Secador de pelo", "Jabón"],
         },
         {
           title: "Conectividad",
@@ -1503,12 +1556,12 @@ const translations = {
       title: "Respuestas a las preguntas más habituales",
       text: "Si no encuentras lo que buscas, escríbenos: solemos responder en pocas horas.",
       items: [
-        { q: "¿Sale más barato reservar directamente?",
-          a: "Sí: si reservas directamente con nosotros, por email, WhatsApp o con el formulario de la web, tienes hasta un 25 % de descuento respecto a las tarifas de Booking.com y Airbnb para las mismas fechas, porque no pagas las comisiones de las plataformas. El porcentaje exacto depende de las fechas: te lo confirmamos en el presupuesto." },
+        { q: "¿Puedo reservar directamente con vosotros?",
+          a: "Sí: escríbenos por email, WhatsApp o con el formulario de la web. Te respondemos nosotros, sin intermediarios, con la disponibilidad y el precio para tus fechas." },
         { q: "¿Cuántas personas caben en la casa?",
-          a: "Hasta 7 huéspedes en 3 dormitorios: dos con cama de matrimonio y un tercero con una cama doble pequeña y una litera. Hay dos baños, ambos con ducha." },
+          a: "Hasta 9 huéspedes en 4 dormitorios: dos con cama de matrimonio, un tercero con una cama doble pequeña y una litera, y un cuarto, en la planta baja, con un sofá cama de matrimonio. Hay dos baños, ambos con ducha." },
         { q: "¿A qué distancia está realmente el mar?",
-          a: "A diez metros, con una pequeña cala de arena justo delante de la casa. Se cruza la calle y ya estás en la playa pública, donde se alternan arena y rocas. El mar se ve desde dos de los tres dormitorios, y por la noche se oye con las ventanas abiertas." },
+          a: "A diez metros, con una pequeña cala de arena justo delante de la casa. Se cruza la calle y ya estás en la playa pública, donde se alternan arena y rocas. El mar se ve desde dos de los cuatro dormitorios, y por la noche se oye con las ventanas abiertas." },
         { q: "¿Cuál es la estancia mínima?",
           a: "Dos noches en temporada baja y cuatro noches en temporada alta." },
         { q: "¿A qué hora son el check-in y el check-out?",
@@ -1518,7 +1571,7 @@ const translations = {
         { q: "¿Hay que pagar la tasa turística?",
           a: "Sí, se paga en el alojamiento y corresponde al Ayuntamiento de Bari, no a nosotros. El reglamento municipal prevé exenciones —para los menores y a partir de cierto número de noches seguidas—, así que te confirmamos el importe exacto al reservar, según cuántos seáis y cuántas noches os quedéis." },
         { q: "¿Están incluidas las sábanas y las toallas?",
-          a: "Sí, las sábanas y las toallas están incluidas y listas a tu llegada. En la casa también encontrarás jabón, secador de pelo, lavadora y tendedero." },
+          a: "Sí, las sábanas y las toallas están incluidas y listas a tu llegada. En la casa también encontrarás jabón, secador de pelo, lavadora, lavadora-secadora y tendedero." },
         { q: "¿Hay aparcamiento?",
           a: "Sí, dos plazas de aparcamiento privadas y gratuitas dentro de la propiedad, con espacio también para motos y bicicletas. Fuera, en la calle, el aparcamiento es libre y gratuito." },
         { q: "¿Se admiten mascotas?",
@@ -1526,7 +1579,7 @@ const translations = {
         { q: "¿Se puede fumar?",
           a: "Solo en el exterior. El jardín y los espacios al aire libre están a tu disposición; dentro de la casa no se fuma." },
         { q: "¿Hay aire acondicionado?",
-          a: "Sí, en los tres dormitorios y en el salón, con función de frío y de calor. Por eso la casa es cómoda también fuera de temporada." },
+          a: "Sí, en los cuatro dormitorios y en el salón, con función de frío y de calor. Por eso la casa es cómoda también fuera de temporada." },
         { q: "¿Cómo es la conexión a internet?",
           a: "Wi-Fi de fibra hasta 500 Mbps en toda la casa. Es una conexión adecuada también para quien tenga que trabajar o hacer videollamadas durante la estancia." },
         { q: "¿Tenéis equipamiento para niños pequeños?",
@@ -1543,7 +1596,7 @@ const translations = {
     booking: {
       eyebrow: "Reservar",
       title: "¿Listo para despertarte con el mar delante?",
-      text: "Reserva directamente con nosotros por email, WhatsApp o con el formulario: respecto a las tarifas de Booking.com y Airbnb para las mismas fechas tienes hasta un 25 % de descuento, porque no pagas las comisiones de las plataformas.",
+      text: "Reserva directamente con nosotros por email, WhatsApp o con el formulario: te respondemos nosotros, sin intermediarios, con la disponibilidad y el precio para tus fechas.",
       direct: "Escríbenos y reserva directamente",
       alt: "O reserva donde prefieras",
       booking: "Booking.com",
@@ -1565,7 +1618,7 @@ const translations = {
       sending: "Enviando…",
       error: "No se ha podido enviar la solicitud. Escríbenos directamente a " + CONFIG.property.email + " o por WhatsApp al " + CONFIG.property.phone + ".",
       doneTitle: "Solicitud recibida",
-      doneText: "¡Gracias! Te responderemos lo antes posible con la disponibilidad y el precio directo, hasta un 25 % más barato que en Booking.com y Airbnb. Para una respuesta aún más rápida, envíanos también un mensaje por WhatsApp: el texto ya está escrito.",
+      doneText: "¡Gracias! Te responderemos lo antes posible con la disponibilidad y el precio directo. Para una respuesta aún más rápida, envíanos también un mensaje por WhatsApp: el texto ya está escrito.",
       honeypot: "No rellenes este campo",
     },
     ospitiSezione: {
@@ -1612,33 +1665,22 @@ const translations = {
     },
     stickyCta: "Comprobar disponibilidad",
     whatsapp: {
-      aria: "Escríbenos por WhatsApp: hasta un 25 % de descuento reservando directamente",
-      message: "¡Hola! Me gustaría reservar Bellavista Domus directamente con el descuento de hasta el 25 %. Quisiera saber la disponibilidad y el precio para estas fechas: ",
+      aria: "Escríbenos por WhatsApp para reservar directamente",
+      message: "¡Hola! Me gustaría reservar Bellavista Domus directamente. Quisiera saber la disponibilidad y el precio para estas fechas: ",
     },
     promo: {
-      cifra: "−25%",
-      chip: "hasta −25%",
-      barraLunga: "Hasta un 25 % de descuento si reservas directamente, por email o WhatsApp, respecto a las tarifas de Booking.com y Airbnb",
-      barraMedia: "Hasta un 25 % de descuento reservando directamente, respecto a Booking.com y Airbnb",
-      barraBreve: "reservando directamente",
-      hero: "Hasta un 25 % de descuento si reservas directamente, respecto a las tarifas de Booking.com y Airbnb.",
-      heroCta: "Escríbenos por WhatsApp",
-      fino: "Hasta un",
-      percento: "25 %",
-      sconto: "de descuento",
-      fasciaAlto: "Hasta un 25 % de descuento si reservas directamente con nosotros, respecto a las tarifas de Booking.com y Airbnb.",
-      fasciaRecensioni: "¿Quieres ser nuestro próximo huésped? Reserva directamente y paga hasta un 25 % menos que en Booking.com y Airbnb.",
+      fasciaAria: "Reserva directamente con nosotros",
+      fasciaAlto: "Reserva directamente con nosotros: te respondemos nosotros, sin intermediarios, con la disponibilidad y el precio para tus fechas.",
+      fasciaRecensioni: "¿Quieres ser nuestro próximo huésped? Escríbenos: solemos responder en pocas horas.",
       modulo: "Pedir presupuesto",
-      moduloTesto: "Hasta un 25 % de descuento respecto a Booking.com y Airbnb. ¿Prefieres escribirnos ya?",
-      nota: "El porcentaje exacto depende de las fechas: te lo confirmamos en el presupuesto.",
-      calendario: "Reservando directamente pagas hasta un 25 % menos que en Booking.com y Airbnb.",
-      footer: "Reserva directamente: hasta un 25 % de descuento respecto a Booking.com y Airbnb.",
+      moduloTesto: "¿Prefieres escribirnos ya? Solemos responder en pocas horas.",
+      footer: "Reserva directamente con nosotros, sin intermediarios.",
       whatsapp: "WhatsApp",
       email: "Email",
       emailOggetto: "Reserva directa Bellavista Domus",
-      emailTesto: "Hola, me gustaría reservar Bellavista Domus directamente con el descuento de hasta el 25 %.\n\nLlegada:\nSalida:\nNúmero de huéspedes:\n",
+      emailTesto: "Hola, me gustaría reservar Bellavista Domus directamente.\n\nLlegada:\nSalida:\nNúmero de huéspedes:\n",
       dopoModulo: "Seguir en WhatsApp",
-      dopoModuloMessaggio: "Hola, soy {nome}. Acabo de enviar una solicitud desde la web{date} (huéspedes: {ospiti}). Me gustaría reservar directamente con el descuento: ¿me confirmas la disponibilidad y el precio?",
+      dopoModuloMessaggio: "Hola, soy {nome}. Acabo de enviar una solicitud desde la web{date} (huéspedes: {ospiti}). Me gustaría reservar directamente: ¿me confirmas la disponibilidad y el precio?",
       dopoModuloDate: ", del {arrivo} al {partenza}",
     },
     photoPlaceholder: "Fotografía próximamente",
@@ -1719,17 +1761,21 @@ function Reveal({ as: Tag = "div", delay, className = "", children, ...rest }) {
    questo elenco va rigenerato, altrimenti il browser chiede file inesistenti. */
 const VARIANTI_IMMAGINI = {
   "casa-bagno": { w: 1100, h: 1467, v: [480, 900, 1100] },
-  "casa-camera": { w: 1200, h: 1600, v: [480, 900, 1200] },
-  "casa-cucina": { w: 1100, h: 1467, v: [480, 900, 1100] },
+  "casa-camera": { w: 1080, h: 1440, v: [480, 900, 1080] },
+  "casa-cucina": { w: 1080, h: 1440, v: [480, 900, 1080] },
   "casa-parcheggio": { w: 1200, h: 1600, v: [480, 900, 1200] },
-  "casa-soggiorno": { w: 1200, h: 1600, v: [480, 900, 1200] },
+  "casa-soggiorno": { w: 1080, h: 1440, v: [480, 900, 1080] },
   "casa-spazi-esterni": { w: 1900, h: 2533, v: [480, 900, 1400, 1900] },
   "galleria-01": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-01-intera": { w: 1856, h: 1512, v: [480, 900, 1400, 1856] },
   "galleria-02": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-03": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-03-intera": { w: 1816, h: 1512, v: [480, 900, 1400, 1816] },
   "galleria-04": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-04-intera": { w: 1861, h: 1496, v: [480, 900, 1400, 1861] },
   "galleria-05": { w: 1600, h: 2133, v: [480, 900, 1400, 1600] },
   "galleria-06": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "galleria-06-intera": { w: 1812, h: 1512, v: [480, 900, 1400, 1812] },
   "galleria-07": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-08": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-09": { w: 1000, h: 1333, v: [480, 900, 1000] },
@@ -1982,51 +2028,13 @@ function PromoAzioni({ t, go, posizione, modulo = true }) {
   );
 }
 
-/* Striscia in cima alla pagina, dentro l'intestazione fissa: resta sempre
-   visibile. Sostituisce la vecchia barra contatti blu (tolta a settembre
-   2026) ma con un compito diverso: vendere la prenotazione diretta. Tre
-   lunghezze di testo, una sola visibile per volta a seconda dello schermo. */
-function PromoBarra({ t }) {
-  const p = t.promo;
-  return (
-    <div className="bd-promobar">
-      <p className="bd-promobar__testo">
-        <span className="bd-chip">{p.cifra}</span>
-        <span className="bd-promobar__lunga">{p.barraLunga}</span>
-        <span className="bd-promobar__media">{p.barraMedia}</span>
-        <span className="bd-promobar__breve">{p.barraBreve}</span>
-      </p>
-      <span className="bd-promobar__link">
-        <a
-          href={linkWhatsApp(t.whatsapp.message)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => traccia("contatto", { metodo: "whatsapp_barra" })}
-        >
-          <IconaWhatsApp size={15} /> {p.whatsapp}
-        </a>
-        <a
-          className="bd-promobar__email"
-          href={linkEmail(p)}
-          onClick={() => traccia("contatto", { metodo: "email_barra" })}
-        >
-          <IconaEmail size={15} /> {p.email}
-        </a>
-      </span>
-    </div>
-  );
-}
-
 /* Fascia a tutta larghezza fra una sezione e l'altra. */
 function PromoFascia({ t, go, testo, posizione }) {
   const p = t.promo;
   return (
-    <aside className="bd-promofascia" aria-label={p.hero}>
+    <aside className="bd-promofascia" aria-label={p.fasciaAria}>
       <div className="bd-promofascia__inner">
-        <p className="bd-promofascia__testo">
-          <span className="bd-promofascia__cifra">{p.cifra}</span>
-          <span>{testo}</span>
-        </p>
+        <p className="bd-promofascia__testo">{testo}</p>
         <PromoAzioni t={t} go={go} posizione={posizione} />
       </div>
     </aside>
@@ -2079,7 +2087,6 @@ function Header({ lang, t, go }) {
 
   return (
     <header className={`bd-header ${scrolled ? "bd-header--solid" : ""}`}>
-      <PromoBarra t={t} />
       <div className="bd-header__inner">
         <a href="#home" className="bd-logo" onClick={(e) => { e.preventDefault(); handleGo("#home"); }}>
           {/* Due versioni dello stesso marchio: finché l'intestazione è
@@ -2141,7 +2148,7 @@ function Header({ lang, t, go }) {
             className="bd-btn bd-btn--primary bd-btn--sm bd-nav--desktop-only"
             onClick={(e) => { e.preventDefault(); handleGo("#contact"); }}
           >
-            {t.nav.book} <span className="bd-chip">{t.promo.cifra}</span>
+            {t.nav.book}
           </a>
           <button className="bd-burger" aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}>
             <span className={menuOpen ? "is-open" : ""} />
@@ -2152,7 +2159,7 @@ function Header({ lang, t, go }) {
       <div className={`bd-mobilemenu ${menuOpen ? "is-open" : ""}`}>
         {navItems.map(voceMenu)}
         <a href="#contact" className="bd-btn bd-btn--primary" onClick={(e) => { e.preventDefault(); handleGo("#contact"); }}>
-          {t.nav.book} <span className="bd-chip">{t.promo.cifra}</span>
+          {t.nav.book}
         </a>
       </div>
     </header>
@@ -2190,21 +2197,6 @@ function Hero({ t, go }) {
             {t.hero.ctaSecondary}
           </a>
         </div>
-        {/* Il pulsante pieno porta al modulo; questo riquadro offre la
-            strada più rapida, WhatsApp, e dice subito perché conviene. */}
-        <a
-          className="bd-hero__promo"
-          href={linkWhatsApp(t.whatsapp.message)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => traccia("contatto", { metodo: "whatsapp_hero" })}
-        >
-          <span className="bd-hero__promo-cifra">{t.promo.cifra}</span>
-          <span className="bd-hero__promo-testo">
-            {t.promo.hero}
-            <span className="bd-hero__promo-cta"><IconaWhatsApp size={15} /> {t.promo.heroCta}</span>
-          </span>
-        </a>
       </div>
       <button className="bd-hero__scrolldown" onClick={() => go("#intro")} aria-label={t.hero.scroll}>
         <span className="bd-hero__scrolldown-line" />
@@ -2333,7 +2325,10 @@ function Gallery({ t }) {
           <button className="bd-lightbox__nav bd-lightbox__nav--prev" onClick={prev} aria-label="Previous">‹</button>
           <figure className="bd-lightbox__figure" onClick={(e) => e.stopPropagation()}>
             <div className="bd-lightbox__imgwrap">
-              <PhotoSlot src={images[lightbox]} alt="" placeholderText={t.photoPlaceholder} sizes="100vw" />
+              {/* Aperta, la foto si mostra intera: per quelle orizzontali c'è
+                  una versione a parte (CONFIG.images.galleryFull), perché la
+                  miniatura è un ritaglio verticale. */}
+              <PhotoSlot src={CONFIG.images.galleryFull[images[lightbox]] || images[lightbox]} alt="" placeholderText={t.photoPlaceholder} sizes="100vw" />
             </div>
             <figcaption>{CONFIG.property.name} — {String(lightbox + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</figcaption>
           </figure>
@@ -2856,7 +2851,6 @@ function Calendario({ t, go, onScegli }) {
                   <p className="bd-cal__riepilogo">
                     {`${v.dal} ${formatta(arrivo)} ${v.al} ${formatta(partenza)}, ${contaNotti(arrivo, partenza)} ${contaNotti(arrivo, partenza) === 1 ? v.notte : v.notti}`}
                   </p>
-                  <p className="bd-cal__promo"><span className="bd-chip">{t.promo.cifra}</span> {t.promo.calendario}</p>
                   <div className="bd-cal__azioni">
                     <button type="button" className="bd-btn bd-btn--send" onClick={() => go("#contact")}>{v.richiedi}</button>
                     <button type="button" className="bd-cal__annulla" onClick={azzera}>{v.annulla}</button>
@@ -2964,7 +2958,7 @@ function ContactForm({ t, dateScelte }) {
         </div>
 
         <div className="bd-form__promo">
-          <p><span className="bd-chip">{t.promo.cifra}</span> {t.promo.moduloTesto}</p>
+          <p>{t.promo.moduloTesto}</p>
           <PromoAzioni t={t} posizione="modulo" modulo={false} />
         </div>
 
@@ -3056,11 +3050,6 @@ function Booking({ t, go }) {
       <div className="bd-booking__glow" />
       <Reveal className="bd-booking__inner">
         <h2 className="bd-h2 bd-h2--light">{t.booking.title}</h2>
-        <p className="bd-booking__offerta">
-          <span className="bd-booking__fino">{t.promo.fino}</span>
-          <span className="bd-booking__cifra">{t.promo.percento}</span>
-          <span className="bd-booking__fino">{t.promo.sconto}</span>
-        </p>
         <p className="bd-body bd-body--light">{t.booking.text}</p>
         <div className="bd-booking__ctas">
           <a
@@ -3072,7 +3061,6 @@ function Booking({ t, go }) {
           </a>
           <PromoAzioni t={t} go={go} posizione="prenota" modulo={false} />
         </div>
-        <p className="bd-booking__nota">{t.promo.nota}</p>
         <p className="bd-booking__alt">{t.booking.alt}</p>
         <div className="bd-booking__ota">
           <a href={CONFIG.links.booking} target="_blank" rel="noopener noreferrer" className="bd-booking__otalink" onClick={() => traccia("click_ota", { piattaforma: "booking" })}>
@@ -3103,7 +3091,7 @@ function Footer({ t, go }) {
         />
         <p className="bd-footer__tagline">{t.footer.tagline}. {t.luogo || CONFIG.property.locationLine}</p>
         <p className="bd-footer__promo">
-          <span className="bd-chip">{t.promo.cifra}</span> {t.promo.footer}
+          {t.promo.footer}
           <span className="bd-footer__promolink">
             <a href={linkWhatsApp(t.whatsapp.message)} target="_blank" rel="noopener noreferrer" onClick={() => traccia("contatto", { metodo: "whatsapp_footer" })}><IconaWhatsApp size={15} /> {t.promo.whatsapp}</a>
             <a href={linkEmail(t.promo)} onClick={() => traccia("contatto", { metodo: "email_footer" })}><IconaEmail size={15} /> {t.promo.email}</a>
@@ -3185,10 +3173,14 @@ function CookieBanner({ t }) {
 /* ------------------------------- WHATSAPP -------------------------------- */
 
 function WhatsAppButton({ t }) {
-  /* Sul telefono, finché si è nell'apertura, il pulsante coprirebbe il
-     riquadro promo, che porta già a WhatsApp: si fa da parte e ricompare
-     appena si scorre, insieme alla barra "Verifica disponibilità". Lo stato
-     parte da false, così l'HTML prerenderizzato mostra sempre il pulsante. */
+  /* Sul telefono, finché si è nell'apertura, il pulsante si fa da parte e
+     ricompare appena si scorre, insieme alla barra "Verifica
+     disponibilità". È nato per non coprire il riquadro dello sconto (tolto
+     a dicembre 2026) ed è rimasto per non coprire i pulsanti
+     dell'apertura: per averlo subito visibile basta togliere questo stato e
+     la regola .bd-whatsapp--apertura, dopo averlo provato su un telefono.
+     Lo stato parte da false, così l'HTML prerenderizzato mostra sempre il
+     pulsante. */
   const [inApertura, setInApertura] = useState(false);
   useEffect(() => {
     const onScroll = () => setInApertura(window.scrollY < window.innerHeight * 0.6);
@@ -3206,9 +3198,6 @@ function WhatsAppButton({ t }) {
       onClick={() => traccia("contatto", { metodo: "whatsapp" })}
     >
       <IconaWhatsApp size={26} />
-      {/* L'etichetta ripete lo sconto sul pulsante che resta sempre a
-          vista. È decorativa: l'aria-label dice già tutto. */}
-      <span className="bd-whatsapp__badge" aria-hidden="true">{t.promo.cifra}</span>
     </a>
   );
 }
@@ -3227,7 +3216,7 @@ function StickyCta({ t, go }) {
       {/* Porta al modulo, non alla sezione Prenota: su telefono questo è il
           pulsante più cliccato di tutto il sito. */}
       <button onClick={() => go("#contact")}>
-        {t.stickyCta} <span className="bd-chip">{t.promo.chip}</span>
+        {t.stickyCta}
       </button>
     </div>
   );
@@ -3480,7 +3469,7 @@ const STYLES = `
 }
 @keyframes bd-fadeup{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
 @media (prefers-reduced-motion: reduce){
-  .bd-hero__img, .bd-hero__kicker, .bd-hero__title, .bd-hero__subtitle, .bd-hero__info, .bd-hero__ctas, .bd-hero__promo{animation:none;}
+  .bd-hero__img, .bd-hero__kicker, .bd-hero__title, .bd-hero__subtitle, .bd-hero__info, .bd-hero__ctas{animation:none;}
 }
 .bd-hero__scrolldown{
   position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;
@@ -4098,80 +4087,25 @@ const STYLES = `
   .bd-whatsapp.bd-whatsapp--apertura{opacity:0;pointer-events:none;transform:scale(0.8);}
 }
 
-/* ---------------- Promozione prenotazione diretta (settembre 2026) ----------------
-   Voluta insistente da Francesco: striscia in cima, riquadro nell'apertura,
-   due fasce a metà pagina, sezione Prenota, modulo, calendario, footer,
-   barra mobile e pulsante WhatsApp. Colore guida: la sabbia del marchio,
-   con testo blu scuro (contrasto 7,5:1). Il verde di WhatsApp porta testo
-   blu scuro, non bianco: il bianco su quel verde non si legge (2:1). */
-.bd-chip{
-  display:inline-block;padding:3px 7px;border-radius:2px;
-  background:var(--sand);color:var(--sea-deep);
-  font-weight:700;font-size:0.92em;letter-spacing:0.01em;line-height:1.2;
-  text-transform:none;white-space:nowrap;vertical-align:1px;
-}
-.bd-btn .bd-chip{margin-left:2px;}
-/* Le ancore dei menu non devono finire sotto l'intestazione, ora più alta. */
-.bd-root section[id]{scroll-margin-top:34px;}
+/* ---------------- Prenotazione diretta ----------------
+   Da settembre a dicembre 2026 qui c'era anche la promozione sul prezzo
+   (striscia in cima, riquadro nell'apertura, etichette nel menu, nel
+   calendario, nella barra mobile e sul pulsante WhatsApp): tolta a dicembre
+   2026. Restano le due fasce a metà pagina, la sezione Prenota, il riquadro
+   del modulo e il footer. Colore guida: la sabbia del marchio, con testo
+   blu scuro (contrasto 7,5:1). Il verde di WhatsApp porta testo blu scuro,
+   non bianco: il bianco su quel verde non si legge (2:1). */
 
-/* Striscia in cima (dentro l'intestazione fissa) */
-.bd-promobar{
-  position:relative;z-index:2;
-  display:flex;align-items:center;justify-content:center;gap:8px 22px;
-  padding:8px 22px;background:var(--sand);color:var(--sea-deep);
-  font-size:13px;line-height:1.35;text-align:center;
-}
-.bd-promobar__testo{margin:0;display:flex;align-items:center;gap:10px;font-weight:500;}
-.bd-promobar .bd-chip{background:var(--sea-deep);color:var(--ivory);}
-.bd-promobar__link{display:flex;align-items:center;gap:16px;flex:none;}
-.bd-root .bd-promobar__link a{
-  display:inline-flex;align-items:center;gap:5px;font-weight:700;
-  text-decoration:underline;text-underline-offset:3px;color:var(--sea-deep);
-}
-.bd-root .bd-promobar__link a:hover{opacity:0.75;}
-.bd-promobar__media,.bd-promobar__breve{display:none;}
-@media (max-width:1180px){
-  .bd-promobar__lunga{display:none;}
-  .bd-promobar__media{display:inline;}
-}
-@media (max-width:640px){
-  .bd-promobar{padding:7px 14px;gap:12px;font-size:12.5px;}
-  .bd-promobar__media{display:none;}
-  .bd-promobar__breve{display:inline;}
-  .bd-root .bd-promobar__link .bd-promobar__email{display:none;}
-}
-
-/* Riquadro nell'apertura */
-.bd-root .bd-hero__promo{
-  display:inline-flex;align-items:center;gap:16px;margin-top:30px;max-width:540px;
-  padding:12px 20px 12px 12px;border-radius:2px;
-  background:rgba(16,40,56,0.62);border:1px solid rgba(205,179,136,0.7);color:var(--white);
-  backdrop-filter:blur(6px);
-  animation:bd-fadeup 1s cubic-bezier(.16,.8,.24,1) 1.15s both;
-  transition:background .3s ease;
-}
-.bd-root .bd-hero__promo:hover{background:rgba(16,40,56,0.78);}
-.bd-hero__promo-cifra{
-  flex:none;font-family:'Fraunces',serif;font-weight:500;font-size:34px;line-height:1;
-  padding:10px 12px;border-radius:2px;background:var(--sand);color:var(--sea-deep);letter-spacing:-0.01em;
-}
-.bd-hero__promo-testo{font-size:14.5px;line-height:1.45;}
-.bd-hero__promo-cta{
-  display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;color:var(--sand);
-  text-decoration:underline;text-underline-offset:3px;
-}
+/* Apertura compatta sul telefono: niente invito a scorrere e spazi più
+   stretti. Nata con il riquadro promozionale (tolto a dicembre 2026) e
+   lasciata com'è perché già collaudata. */
 @media (max-width:760px){
-  /* Sul telefono il riquadro promo prende il posto dell'invito a scorrere,
-     che finirebbe sopra al riquadro. */
   .bd-hero__scrolldown{display:none;}
   .bd-hero__content{padding-bottom:40px;}
   .bd-hero__subtitle{margin-bottom:20px;}
   .bd-hero__info{padding-top:18px;}
   .bd-hero__info{margin-bottom:28px;}
   .bd-hero__ctas{gap:18px 28px;}
-  .bd-root .bd-hero__promo{margin-top:22px;gap:12px;padding:10px 14px 10px 10px;}
-  .bd-hero__promo-cifra{font-size:26px;padding:8px 9px;}
-  .bd-hero__promo-testo{font-size:13.5px;}
 }
 
 /* Pulsanti dei tre canali */
@@ -4202,22 +4136,14 @@ const STYLES = `
   margin:0;display:flex;align-items:center;gap:20px;max-width:660px;
   font-family:'Fraunces',serif;font-weight:400;font-size:clamp(19px,2.1vw,25px);line-height:1.3;
 }
-.bd-promofascia__cifra{flex:none;font-size:clamp(44px,5.4vw,66px);font-weight:500;line-height:1;letter-spacing:-0.02em;}
 @media (max-width:640px){
   .bd-promofascia{padding:32px 22px;}
   .bd-promofascia__testo{gap:14px;}
 }
 
 /* Sezione Prenota */
-.bd-booking__offerta{margin:8px 0 26px;display:flex;flex-direction:column;align-items:center;gap:8px;}
-.bd-booking__fino{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:rgba(255,255,255,0.86);}
-.bd-booking__cifra{
-  font-family:'Fraunces',serif;font-weight:400;font-size:clamp(88px,15vw,160px);
-  line-height:0.9;letter-spacing:-0.03em;color:var(--sand);
-}
 .bd-booking__ctas .bd-promo__azioni{justify-content:center;}
 .bd-booking .bd-promo__btn--email{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.65);}
-.bd-booking__nota{margin:22px auto 0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:46ch;}
 
 /* Modulo */
 .bd-form__promo{
@@ -4227,9 +4153,6 @@ const STYLES = `
 }
 .bd-form__promo p{margin:0;font-size:15px;line-height:1.55;color:var(--sea-deep);max-width:34ch;}
 
-/* Calendario */
-.bd-cal__promo{margin:-6px 0 16px;font-size:14.5px;line-height:1.55;color:var(--sea-deep);}
-
 /* Footer */
 .bd-footer__promo{margin:16px 0 0;font-size:14px;line-height:1.7;color:var(--sea-deep);}
 .bd-footer__promolink{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px;}
@@ -4238,8 +4161,7 @@ const STYLES = `
 .bd-root .bd-footer__contatto:hover{color:var(--sea-deep);}
 
 /* Fra tablet e computer piccolo lo spazio dell'intestazione è poco: il menu
-   resta su una riga e l'etichetta del pulsante cede il posto (lo sconto è
-   comunque scritto nella striscia subito sopra). */
+   resta su una riga e le distanze fra le voci si stringono. */
 .bd-nav--desktop a{white-space:nowrap;}
 .bd-logo{flex:none;}
 @media (max-width:1440px){
@@ -4247,7 +4169,6 @@ const STYLES = `
 }
 @media (max-width:1280px){
   .bd-nav--desktop{gap:20px;}
-  .bd-header__right .bd-chip{display:none;}
 }
 /* Con la voce "Ospiti" le voci sono sette: sotto i 1180px (tablet e
    portatili piccoli) non stanno più accanto a marchio, lingue e pulsante
@@ -4279,15 +4200,6 @@ const STYLES = `
 @media (max-width:640px){
   .bd-ospiti{padding:56px 22px;}
   .bd-ospiti__btn{width:100%;}
-}
-
-/* Barra mobile e pulsante WhatsApp */
-.bd-stickycta .bd-chip{margin-left:6px;}
-.bd-whatsapp__badge{
-  position:absolute;top:-7px;right:-14px;
-  padding:3px 6px;border-radius:10px;background:var(--sand);color:var(--sea-deep);
-  font-size:11px;font-weight:700;line-height:1;white-space:nowrap;
-  box-shadow:0 2px 6px rgba(16,40,56,0.25);
 }
 
 /* Cookie banner */
@@ -4338,9 +4250,9 @@ export default function BellavistaDomus({ lang = "it" }) {
       <Hero t={t} go={go} />
       <Intro t={t} />
       <Features t={t} />
-      {/* Promozione della prenotazione diretta: prima fascia appena finiti
-          i punti forti, seconda dopo le recensioni (vedi "promo" nelle
-          traduzioni per le regole sulla cifra). */}
+      {/* Inviti a prenotare diretto, senza sconti: prima fascia appena
+          finiti i punti forti, seconda dopo le recensioni (vedi "promo"
+          nelle traduzioni per le regole). */}
       <PromoFascia t={t} go={go} testo={t.promo.fasciaAlto} posizione="fascia_alto" />
       <House t={t} />
       <Gallery t={t} />

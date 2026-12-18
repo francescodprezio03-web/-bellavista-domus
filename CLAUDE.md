@@ -48,12 +48,12 @@ messaggio di errore invece delle date.
   pagina ospiti, gli hreflang di **tutte** le pagine esistenti e la sitemap.
   Francese e tedesco (settembre 2026) sono stati generati con script:
   i testi sono traduzioni fatte a mano, la struttura è copiata
-  dall'inglese. Nel testo francese e tedesco "25 %" ha uno spazio che non va
-  a capo (`\u00a0` in `App.jsx`, `&nbsp;` nelle pagine statiche).
+  dall'inglese. In francese e tedesco fra un numero e "%" va uno spazio che
+  non va a capo (`\u00a0` in `App.jsx`, `&nbsp;` nelle pagine statiche).
   Lo **spagnolo** (ottobre 2026) segue lo stesso schema: spagnolo di
   Spagna, con il "tú" come l'italiano usa il "tu", testi tradotti
-  dall'italiano. Anche in spagnolo "25 %" ha lo spazio che non va a capo
-  (norma della RAE), e le date si scrivono "12 de junio de 2027" grazie alla
+  dall'italiano. Anche in spagnolo fra un numero e "%" va lo spazio che non
+  va a capo (norma della RAE), e le date si scrivono "12 de junio de 2027" grazie alla
   chiave facoltativa `calendario.preposizioneData`. Le guide spagnole sono
   state generate copiando struttura, CSS e immagini dalla versione inglese.
 - **`src/App.jsx`** — un unico file che contiene tutto il sito:
@@ -96,51 +96,56 @@ messaggio di errore invece delle date.
     con pubblicità a pagamento mandare quel traffico a un'OTA significa
     pagare due volte lo stesso ospite. Nel sorgente **non deve esistere
     nessun link a `#booking`**: la sezione conserva l'`id` solo per chi ci
-    arriva scorrendo. La frase di `booking.text` promette un prezzo più
-    basso di quello delle piattaforme — è una promessa da mantenere davvero,
-    e in Italia è lecita perché le clausole di parity rate sono nulle per
-    legge dal 2017 (L. 124/2017, art. 1 c. 166); nell'UE il Digital Markets
-    Act vieta inoltre a Booking.com di impedire o penalizzare prezzi diretti
-    più bassi (scheda della Commissione, settembre 2026). Accanto al modulo,
-    dal settembre 2026 WhatsApp ed email sono **canali diretti di pari
-    rango**: compaiono come pulsanti nei riquadri della promozione (vedi
+    arriva scorrendo. Prezzi diretti diversi da quelli delle piattaforme sono
+    leciti: in Italia le clausole di parity rate sono nulle per legge dal
+    2017 (L. 124/2017, art. 1 c. 166); nell'UE il Digital Markets Act vieta
+    inoltre a Booking.com di impedire o penalizzare prezzi diretti più bassi
+    (scheda della Commissione, settembre 2026). Accanto al modulo, dal
+    settembre 2026 WhatsApp ed email sono **canali diretti di pari rango**:
+    compaiono come pulsanti nei riquadri della prenotazione diretta (vedi
     sotto). Le due OTA restano comunque solo link testuali.
-  - **Promozione "fino al 25%" della prenotazione diretta (settembre
-    2026).** Voluta da Francesco deliberatamente insistente. Testi in
-    `translations.<lang>.promo`; componenti `PromoBarra` (striscia color
-    sabbia in cima, dentro l'intestazione fissa), `PromoFascia` (due fasce a
-    metà pagina: dopo `Features` e dopo `Testimonial`), `PromoAzioni` (i
-    pulsanti WhatsApp / Email / modulo), più il riquadro nell'apertura,
-    l'etichetta "−25%" su "Prenota ora", la cifra grande nella sezione
-    `Booking`, la striscia sopra il modulo, la riga nel calendario quando si
-    scelgono le date, la riga nel footer, l'etichetta sulla barra mobile e
-    sul pulsante WhatsApp, la prima domanda delle FAQ. Dopo l'invio del
-    modulo la conferma propone "Continua su WhatsApp" con nome e date già
-    scritti nel messaggio (WhatsApp è il canale che converte di più).
+  - **Prenotazione diretta, senza sconti (dicembre 2026).** Da settembre a
+    dicembre 2026 il sito ripeteva ovunque "fino al 25% di sconto" rispetto a
+    Booking.com e Airbnb (striscia in cima, riquadro nell'apertura,
+    etichette "−25%" su "Prenota ora", nel calendario, sulla barra mobile e
+    sul pulsante WhatsApp, cifra grande nella sezione `Booking`). A dicembre
+    2026 **Francesco ha tolto ogni sconto**: restano solo inviti a prenotare
+    direttamente, senza percentuali né confronti di prezzo. Testi in
+    `translations.<lang>.promo`; componenti `PromoFascia` (due fasce a metà
+    pagina: dopo `Features` e dopo `Testimonial`) e `PromoAzioni` (i pulsanti
+    WhatsApp / Email / modulo), più il riquadro sopra il modulo, la riga nel
+    footer e la prima domanda delle FAQ ("Posso prenotare direttamente con
+    voi?"). Dopo l'invio del modulo la conferma propone "Continua su
+    WhatsApp" con nome e date già scritti nel messaggio (WhatsApp è il
+    canale che converte di più). `PromoBarra`, il riquadro nell'apertura e
+    la classe `bd-chip` non esistono più.
     Regole:
-    1. **"Fino al" deve restare vero**: in alcune date lo sconto rispetto
-       alle tariffe di Booking.com e Airbnb deve arrivare davvero al 25%.
-       Un vantaggio di prezzo annunciato e non reale è pubblicità
-       ingannevole (Codice del Consumo, art. 21 c. 1 lett. d). Se la cifra
-       cambia, va cambiata **ovunque insieme**: `translations.*.promo`,
+    1. **Nessuno sconto annunciato che non sia reale.** Se Francesco ne
+       vuole uno di nuovo, deve essere vero in tutte le date in cui lo si
+       promette: un vantaggio di prezzo annunciato e non reale è pubblicità
+       ingannevole (Codice del Consumo, art. 21 c. 1 lett. d). Va scritto
+       **ovunque insieme e identico**: `translations.*.promo`,
        `booking.text`, `form.doneText`, `whatsapp.message`/`aria`, la FAQ in
        pagina **e** nel JSON-LD delle cinque home, le meta/og/twitter
-       description delle cinque home, le 45 guide e le 5 pagine ospiti (barra, riquadri,
-       pulsante WhatsApp: cercare "25%", e in francese, tedesco e spagnolo anche
-       "25&nbsp;%" e "25\u00a0%").
+       description delle cinque home, le 45 guide e le 5 pagine ospiti
+       (riquadri, messaggi precompilati, pulsante WhatsApp). Per verificare
+       che non ne sia rimasta traccia: cercare "25%", "25&nbsp;%",
+       "25\u00a0%", "%2025" (nei link precompilati), "−25", "sconto",
+       "discount", "réduction", "Rabatt", "descuento".
     2. Nessun testo invita a mandare dati di pagamento o documenti via
        email o WhatsApp.
     3. I link WhatsApp (`linkWhatsApp`) ed email (`linkEmail`) sono link
        normali con il testo già scritto: non caricano nulla da terzi, non
        richiedono consenso né modifiche alla CSP.
     4. Niente finestre che coprono la pagina (pop-up a tutto schermo):
-       Google penalizza gli interstitial invadenti; le strisce e i riquadri
-       sì (https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials).
+       Google penalizza gli interstitial invadenti; fasce e riquadri sì
+       (https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials).
     5. Niente animazioni lampeggianti: l'unico movimento resta l'entrata
-       dell'apertura, di cui il riquadro promo fa parte.
+       dell'apertura.
     Sul telefono, finché si è nell'apertura, il pulsante WhatsApp fisso si
-    nasconde (coprirebbe il riquadro promo, che porta già a WhatsApp) e
-    l'invito "Scorri" non compare.
+    nasconde e l'invito "Scorri" non compare (nati con il riquadro dello
+    sconto, rimasti per non coprire i pulsanti dell'apertura: vedi il
+    commento in `WhatsAppButton`).
   - **Modulo: date facoltative.** `arrivo` e `partenza` non hanno `required`
     e non devono riacquistarlo. Chi cerca a gennaio per agosto non ha date
     certe, e un campo obbligatorio che non si può compilare fa chiudere la
@@ -218,10 +223,12 @@ messaggio di errore invece delle date.
     blocchi pubblicitari), così il sito non può rompersi per il tracciamento.
     Eventi attivi: `contatto` (metodo), `click_ota` (piattaforma),
     `apre_mappa`, `apre_galleria`, `apre_guida` (meta), `richiesta_inviata`,
-    `scroll_75`. I pulsanti della promozione inviano `contatto` con metodo
-    `<canale>_<posizione>` (es. `whatsapp_hero`, `email_barra`,
-    `modulo_fascia_alto`, `whatsapp_dopo_modulo`, `telefono_footer`):
-    così si vede quale banner porta davvero contatti. Le guide non hanno
+    `scroll_75`. I pulsanti della prenotazione diretta inviano `contatto`
+    con metodo `<canale>_<posizione>` (es. `whatsapp_fascia_alto`,
+    `email_prenota`, `modulo_fascia_recensioni`, `whatsapp_dopo_modulo`,
+    `email_footer`): così si vede quale punto porta davvero contatti. I
+    metodi `whatsapp_hero` ed `email_barra` esistevano fino a dicembre 2026
+    (riquadro nell'apertura e striscia in cima, tolti). Le guide non hanno
     Analytics.
   - **Le schede di "Scopri la Puglia" sono link per intero.** In `Location`
     ogni scheda è un `Reveal as="a"` che avvolge fotografia, titolo,
@@ -245,15 +252,21 @@ messaggio di errore invece delle date.
     sezione (le vecchie classi `bd-eyebrow` e `bd-hairline` non esistono
     più), niente puntini separatori "A · B · C" nei testi, niente freccia
     "→" aggiunta ai link (resta solo come icona dei pulsanti del
-    calendario), niente barra contatti blu sopra il menu (la striscia color
-    sabbia che oggi sta lì è la promozione della prenotazione diretta,
-    voluta esplicitamente da Francesco a fine settembre 2026: non è un
-    ritorno della vecchia barra). `Reveal` non anima
+    calendario), niente barra contatti blu sopra il menu (da settembre a
+    dicembre 2026 lì c'era la striscia color sabbia dello sconto, tolta a
+    dicembre 2026: sopra il menu oggi non c'è nulla). `Reveal` non anima
     più nulla: l'unico movimento automatico è l'entrata dell'apertura (hero).
     Sono dettagli tipici dei modelli pronti e tolgono l'aria "premium".
   - La **Galleria** da computer è una griglia a 4 colonne con la prima foto
     grande (2x2): funziona senza buchi con **9 foto**. Da telefono (e
     tablet) Galleria e La Casa si sfogliano in orizzontale.
+  - Le **miniature della Galleria** sono ritagli verticali 3:4. Per le foto
+    scattate in orizzontale esiste anche la **versione intera**
+    (`galleria-01-intera.jpg` ecc.), che il lightbox mostra quando la foto
+    viene aperta: l'abbinamento miniatura → versione intera sta in
+    `CONFIG.images.galleryFull`. Le foto non elencate lì si aprono così come
+    sono. Anche i file `-intera` hanno la loro voce in `VARIANTI_IMMAGINI`.
+    I riquadri di La Casa non si aprono: lì basta il ritaglio verticale.
 - **`public/images/`** — fotografie reali della struttura (non
   placeholder/Unsplash), referenziate da `CONFIG.images` con path assoluti
   tipo `/images/nome.jpg`. `PhotoSlot` mostra un placeholder elegante
@@ -390,11 +403,14 @@ messaggio di errore invece delle date.
   otto guide sulle mete, `#faq` per `come-arrivare`, che si raggiunge dalle
   domande frequenti e non dalle schede. Senza l'ancora la homepage si
   ricarica dall'inizio e l'ospite perde il punto in cui era.
-  **Promozione nelle guide (settembre 2026).** Ogni guida ha la striscia
-  `.promo-barra` in cima, un riquadro `.promo` subito dopo l'introduzione
-  (`.lede`) e un secondo subito dopo il riquadro `.cta`, il pulsante
-  WhatsApp fisso `.wa-float` con l'etichetta "−25%", e CIN e CIS nel
-  footer. Il pulsante "Richiedi un preventivo" porta a `/#contact` nelle
+  **Prenotazione diretta nelle guide.** Ogni guida ha un riquadro
+  `.promo` subito dopo l'introduzione (`.lede`) e un secondo subito dopo il
+  riquadro `.cta`, il pulsante WhatsApp fisso `.wa-float`, e CIN e CIS nel
+  footer. Il secondo riquadro ripete la capienza ("fino a 9 ospiti in 4
+  camere"): se cambia, va cambiata anche lì. Da settembre a dicembre 2026
+  c'erano anche la striscia `.promo-barra`, la cifra `.promo__cifra`, la
+  nota `.promo__nota` e l'etichetta "−25%" sul pulsante WhatsApp: tolte
+  con lo sconto. Il pulsante "Richiedi un preventivo" porta a `/#contact` nelle
   guide italiane e a `/en/#contact` in quelle inglesi (stessa regola sugli
   incroci di lingua). Messaggio WhatsApp, oggetto e testo dell'email sono
   gli stessi della home, nella lingua della pagina.
@@ -449,8 +465,9 @@ messaggio di errore invece delle date.
   (check-in/out, parcheggio, fumo, feste, imposta di soggiorno; la cauzione
   non si chiede più, da settembre 2026),
   contatti (WhatsApp con un messaggio "sono un ospite", telefono, email), le
-  9 guide nella stessa lingua, e la promozione della prenotazione diretta
-  (voluta da Francesco anche qui). È collegata dal footer della home e delle
+  9 guide nella stessa lingua, e gli inviti a prenotare direttamente (senza
+  sconti dal dicembre 2026: tolti anche barra in cima, invito sulla foto e
+  scheda "−25%" fra le guide, che ora sono 9 schede). È collegata dal footer della home e delle
   guide, ha un selettore di lingua ed è in sitemap. **Mai dati privati**:
   niente password del Wi-Fi, codici di porte o cassette, indirizzo non
   pubblicato — il repository è pubblico e la pagina è online per tutti.
@@ -507,7 +524,13 @@ messaggio di errore invece delle date.
 
 - Nome: Bellavista Domus
 - Località: Torre a Mare, Bari, Puglia — a ~10 metri dal mare
-- Capienza: fino a 7 ospiti, 3 camere da letto, 2 bagni
+- Capienza: fino a 9 ospiti, 4 camere da letto (la quarta, al piano terra,
+  con divano letto matrimoniale), 2 bagni. Da dicembre 2026 (prima 7 ospiti
+  in 3 camere). Compare in `CONFIG.property` (`guests`, `bedrooms`), nei
+  letti e nelle FAQ delle cinque lingue, nel JSON-LD (`numberOfRooms`,
+  `numberOfBedrooms`, `occupancy`), nelle meta description delle cinque
+  home e nel secondo riquadro di prenotazione di guide e pagine ospiti.
+  Lavatrice **e** lavasciuga, entrambe (dicembre 2026).
 - **CIS** (Regione Puglia, L.R. 57/2018): `BA07200691000078417`
 - **CIN** (Banca Dati Strutture Ricettive, Ministero del Turismo):
   `IT072006C200127710`
