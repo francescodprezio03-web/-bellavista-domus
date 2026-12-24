@@ -91,17 +91,18 @@ const CONFIG = {
   images: {
     // Ogni percorso punta a un file reale in /public/images. Per sostituire
     // una foto, cambia il file (stesso nome) oppure aggiorna il percorso qui.
-    hero: "/images/hero.jpg",
+    hero: "/images/hero-luce.jpg",
     intro: "/images/intro.jpg",
+    // (la disposizione di ogni foto sta nel CSS, alla voce House)
     // ordine: living, bedroom, kitchen, bathroom, balcony, outdoor
     house: [
-      { key: "living", url: "/images/casa-soggiorno.jpg", span: 7, aspect: "4/5" },
-      { key: "bedroom", url: "/images/casa-camera.jpg", span: 5, aspect: "4/5" },
-      { key: "kitchen", url: "/images/casa-cucina.jpg", span: 4, aspect: "1/1" },
-      { key: "bathroom", url: "/images/casa-bagno.jpg", span: 4, aspect: "1/1" },
-      { key: "balcony", url: "/images/terrazzo-migliorata.jpg", span: 4, aspect: "1/1" },
-      { key: "outdoor", url: "/images/casa-spazi-esterni.jpg", span: 6, aspect: "4/3" },
-      { key: "parking", url: "/images/casa-parcheggio.jpg", span: 6, aspect: "4/3" },
+      { key: "living", url: "/images/casa-soggiorno.jpg" },
+      { key: "bedroom", url: "/images/casa-camera.jpg" },
+      { key: "kitchen", url: "/images/casa-cucina.jpg" },
+      { key: "bathroom", url: "/images/casa-bagno.jpg" },
+      { key: "balcony", url: "/images/hero-luce.jpg", position: "85% center" },
+      { key: "outdoor", url: "/images/casa-spazi-esterni.jpg" },
+      { key: "parking", url: "/images/casa-parcheggio.jpg" },
     ],
     // 9 foto: da computer la prima è grande (2 colonne x 2 righe) e le altre
     // riempiono la griglia a 4 colonne senza buchi (2 + 2 accanto alla grande,
@@ -129,7 +130,7 @@ const CONFIG = {
       "/images/galleria-04.jpg": "/images/galleria-04-intera.jpg",
       "/images/galleria-06.jpg": "/images/galleria-06-intera.jpg",
     },
-    location: "/images/posizione-mare.jpg",
+    location: "/images/terrazzo-migliorata.jpg",
     explore: {
       torreamare: "/images/puglia-torre-a-mare.jpg",
       bari: "/images/puglia-bari-scheda.jpg",
@@ -182,7 +183,7 @@ const translations = {
       { title: `Fino a ${CONFIG.property.guests} ospiti`, desc: "Spazi pensati per famiglie e gruppi numerosi." },
       { title: `${CONFIG.property.bedrooms} camere da letto`, desc: "Ambienti privati e confortevoli per tutti." },
       { title: `${CONFIG.property.bathrooms} bagni`, desc: "Comfort e praticità per l'intero gruppo." },
-      { title: "Parcheggio privato", desc: "Un posto auto riservato, senza pensieri." },
+      { title: "Parcheggio privato", desc: "Due posti auto riservati, senza pensieri." },
       { title: "Spazi esterni", desc: "Balconi e area barbecue per vivere l'aperto." },
     ],
     house: {
@@ -290,7 +291,7 @@ const translations = {
       rulesTitle: "Informazioni pratiche",
       rules: [
         { label: "Soggiorno minimo", value: "2 notti in bassa stagione, 4 in alta stagione" },
-        { label: "Pulizie finali", value: "99 €, da aggiungere al soggiorno" },
+        { label: "Pulizie finali", value: "149 €, da aggiungere al soggiorno" },
         { label: "Check-in", value: "dalle 15:00" },
         { label: "Check-out", value: "entro le 11:00" },
         { label: "Fumo", value: "consentito solo all'esterno" },
@@ -346,7 +347,7 @@ const translations = {
         { q: "A che ora sono il check-in e il check-out?",
           a: "Il check-in è dalle 15:00, il check-out entro le 11:00. Se hai un volo o un treno con orari difficili, scrivici: cerchiamo di venirti incontro quando il calendario lo permette." },
         { q: "Le pulizie finali sono incluse?",
-          a: "No, si aggiungono al costo del soggiorno e costano 99 €. È un importo unico, indipendente dalla durata del soggiorno e dal numero di ospiti." },
+          a: "No, si aggiungono al costo del soggiorno e costano 149 €. È un importo unico, indipendente dalla durata del soggiorno e dal numero di ospiti." },
         { q: "Si paga la tassa di soggiorno?",
           a: "Sì, si versa in struttura ed è dovuta al Comune di Bari, non a noi. Il regolamento comunale prevede esenzioni — per i minori e oltre un certo numero di notti consecutive — quindi l'importo esatto te lo confermiamo al momento della prenotazione, in base a quanti siete e quanto vi fermate." },
         { q: "Lenzuola e asciugamani sono inclusi?",
@@ -524,7 +525,7 @@ const translations = {
       { title: `Up to ${CONFIG.property.guests} guests`, desc: "Space designed for families and larger groups." },
       { title: `${CONFIG.property.bedrooms} bedrooms`, desc: "Private, comfortable rooms for everyone." },
       { title: `${CONFIG.property.bathrooms} bathrooms`, desc: "Comfort and practicality for the whole group." },
-      { title: "Private parking", desc: "A reserved parking space, no stress." },
+      { title: "Private parking", desc: "Two reserved parking spaces, no stress." },
       { title: "Outdoor spaces", desc: "Balconies and a barbecue area for outdoor living." },
     ],
     house: {
@@ -625,7 +626,7 @@ const translations = {
       rulesTitle: "Practical information",
       rules: [
         { label: "Minimum stay", value: "2 nights in low season, 4 in high season" },
-        { label: "Final cleaning", value: "€99, added to the stay" },
+        { label: "Final cleaning", value: "€149, added to the stay" },
         { label: "Check-in", value: "from 3:00 pm" },
         { label: "Check-out", value: "by 11:00 am" },
         { label: "Smoking", value: "outdoors only" },
@@ -677,7 +678,7 @@ const translations = {
         { q: "What are the check-in and check-out times?",
           a: "Check-in is from 3:00 pm and check-out by 11:00 am. If your flight or train times are awkward, do write to us: we try to accommodate you whenever the calendar allows." },
         { q: "Is the final cleaning included?",
-          a: "No, it is added to the cost of the stay and comes to €99. It is a single charge, regardless of how long you stay or how many of you there are." },
+          a: "No, it is added to the cost of the stay and comes to €149. It is a single charge, regardless of how long you stay or how many of you there are." },
         { q: "Is there a tourist tax?",
           a: "Yes. It is paid at the property and is owed to the Municipality of Bari, not to us. The municipal regulation provides exemptions — for children and beyond a certain number of consecutive nights — so we confirm the exact amount when you book, based on how many you are and how long you stay." },
         { q: "Are bed linen and towels included?",
@@ -825,7 +826,7 @@ const translations = {
       { title: `Jusqu'à ${CONFIG.property.guests} personnes`, desc: "Des espaces pensés pour les familles et les groupes." },
       { title: `${CONFIG.property.bedrooms} chambres`, desc: "Des pièces privées et confortables pour chacun." },
       { title: `${CONFIG.property.bathrooms} salles de bains`, desc: "Confort et praticité pour tout le groupe." },
-      { title: "Parking privé", desc: "Une place réservée, sans souci." },
+      { title: "Parking privé", desc: "Deux places réservées, sans souci." },
       { title: "Espaces extérieurs", desc: "Balcons et coin barbecue pour vivre dehors." },
     ],
     house: {
@@ -922,7 +923,7 @@ const translations = {
       rulesTitle: "Informations pratiques",
       rules: [
         { label: "Séjour minimum", value: "2 nuits en basse saison, 4 en haute saison" },
-        { label: "Ménage de fin de séjour", value: "99 €, en supplément du séjour" },
+        { label: "Ménage de fin de séjour", value: "149 €, en supplément du séjour" },
         { label: "Arrivée", value: "à partir de 15h00" },
         { label: "Départ", value: "avant 11h00" },
         { label: "Tabac", value: "uniquement à l'extérieur" },
@@ -974,7 +975,7 @@ const translations = {
         { q: "À quelle heure se font l'arrivée et le départ ?",
           a: "L'arrivée se fait à partir de 15h00, le départ avant 11h00. Si votre vol ou votre train a des horaires compliqués, écrivez-nous : nous essayons de nous adapter quand le calendrier le permet." },
         { q: "Le ménage de fin de séjour est-il inclus ?",
-          a: "Non, il s'ajoute au prix du séjour et coûte 99 €. C'est un montant unique, qui ne dépend ni de la durée du séjour ni du nombre de personnes." },
+          a: "Non, il s'ajoute au prix du séjour et coûte 149 €. C'est un montant unique, qui ne dépend ni de la durée du séjour ni du nombre de personnes." },
         { q: "Faut-il payer la taxe de séjour ?",
           a: "Oui, elle se paie sur place et elle est due à la commune de Bari, pas à nous. Le règlement municipal prévoit des exonérations — pour les mineurs et au-delà d'un certain nombre de nuits consécutives — nous vous confirmons donc le montant exact au moment de la réservation, selon le nombre de personnes et la durée du séjour." },
         { q: "Les draps et les serviettes sont-ils fournis ?",
@@ -1118,7 +1119,7 @@ const translations = {
       { title: `Bis zu ${CONFIG.property.guests} Gäste`, desc: "Platz für Familien und größere Gruppen." },
       { title: `${CONFIG.property.bedrooms} Schlafzimmer`, desc: "Private, komfortable Zimmer für alle." },
       { title: `${CONFIG.property.bathrooms} Badezimmer`, desc: "Bequem und praktisch für die ganze Gruppe." },
-      { title: "Privatparkplatz", desc: "Ein reservierter Stellplatz, ganz ohne Sorgen." },
+      { title: "Privatparkplatz", desc: "Zwei reservierte Stellplätze, ganz ohne Sorgen." },
       { title: "Außenbereiche", desc: "Balkone und Grillplatz für das Leben im Freien." },
     ],
     house: {
@@ -1215,7 +1216,7 @@ const translations = {
       rulesTitle: "Praktische Informationen",
       rules: [
         { label: "Mindestaufenthalt", value: "2 Nächte in der Nebensaison, 4 in der Hochsaison" },
-        { label: "Endreinigung", value: "99 €, zusätzlich zum Aufenthalt" },
+        { label: "Endreinigung", value: "149 €, zusätzlich zum Aufenthalt" },
         { label: "Check-in", value: "ab 15:00 Uhr" },
         { label: "Check-out", value: "bis 11:00 Uhr" },
         { label: "Rauchen", value: "nur im Freien" },
@@ -1267,7 +1268,7 @@ const translations = {
         { q: "Wann sind Check-in und Check-out?",
           a: "Check-in ist ab 15:00 Uhr, Check-out bis 11:00 Uhr. Wenn Ihr Flug oder Zug zu ungünstigen Zeiten geht, schreiben Sie uns: Wir versuchen, Ihnen entgegenzukommen, wenn der Kalender es erlaubt." },
         { q: "Ist die Endreinigung inbegriffen?",
-          a: "Nein, sie kommt zum Preis des Aufenthalts hinzu und kostet 99 €. Es ist ein einmaliger Betrag, unabhängig von der Dauer des Aufenthalts und der Zahl der Gäste." },
+          a: "Nein, sie kommt zum Preis des Aufenthalts hinzu und kostet 149 €. Es ist ein einmaliger Betrag, unabhängig von der Dauer des Aufenthalts und der Zahl der Gäste." },
         { q: "Muss man Kurtaxe zahlen?",
           a: "Ja, sie wird vor Ort bezahlt und steht der Gemeinde Bari zu, nicht uns. Die städtische Satzung sieht Befreiungen vor – für Minderjährige und ab einer bestimmten Zahl aufeinanderfolgender Nächte –, daher bestätigen wir Ihnen den genauen Betrag bei der Buchung, je nachdem, wie viele Sie sind und wie lange Sie bleiben." },
         { q: "Sind Bettwäsche und Handtücher inklusive?",
@@ -1418,7 +1419,7 @@ const translations = {
       { title: `Hasta ${CONFIG.property.guests} huéspedes`, desc: "Espacios pensados para familias y grupos grandes." },
       { title: `${CONFIG.property.bedrooms} dormitorios`, desc: "Habitaciones privadas y cómodas para todos." },
       { title: `${CONFIG.property.bathrooms} baños`, desc: "Comodidad y practicidad para todo el grupo." },
-      { title: "Aparcamiento privado", desc: "Una plaza reservada, sin preocupaciones." },
+      { title: "Aparcamiento privado", desc: "Dos plazas reservadas, sin preocupaciones." },
       { title: "Espacios exteriores", desc: "Balcones y zona de barbacoa para vivir al aire libre." },
     ],
     house: {
@@ -1515,7 +1516,7 @@ const translations = {
       rulesTitle: "Información práctica",
       rules: [
         { label: "Estancia mínima", value: "2 noches en temporada baja, 4 en temporada alta" },
-        { label: "Limpieza final", value: "99 €, aparte del precio de la estancia" },
+        { label: "Limpieza final", value: "149 €, aparte del precio de la estancia" },
         { label: "Check-in", value: "a partir de las 15:00" },
         { label: "Check-out", value: "antes de las 11:00" },
         { label: "Fumar", value: "solo en el exterior" },
@@ -1567,7 +1568,7 @@ const translations = {
         { q: "¿A qué hora son el check-in y el check-out?",
           a: "El check-in es a partir de las 15:00 y el check-out antes de las 11:00. Si tienes un vuelo o un tren con horarios complicados, escríbenos: intentamos adaptarnos cuando el calendario lo permite." },
         { q: "¿Está incluida la limpieza final?",
-          a: "No, se suma al precio de la estancia y cuesta 99 €. Es un importe único, que no depende de la duración de la estancia ni del número de huéspedes." },
+          a: "No, se suma al precio de la estancia y cuesta 149 €. Es un importe único, que no depende de la duración de la estancia ni del número de huéspedes." },
         { q: "¿Hay que pagar la tasa turística?",
           a: "Sí, se paga en el alojamiento y corresponde al Ayuntamiento de Bari, no a nosotros. El reglamento municipal prevé exenciones —para los menores y a partir de cierto número de noches seguidas—, así que te confirmamos el importe exacto al reservar, según cuántos seáis y cuántas noches os quedéis." },
         { q: "¿Están incluidas las sábanas y las toallas?",
@@ -1779,6 +1780,7 @@ const VARIANTI_IMMAGINI = {
   "galleria-07": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-08": { w: 1000, h: 1333, v: [480, 900, 1000] },
   "galleria-09": { w: 1000, h: 1333, v: [480, 900, 1000] },
+  "hero-luce": { w: 1900, h: 1190, v: [480, 900, 1400, 1900] },
   "hero": { w: 1900, h: 2533, v: [480, 900, 1400, 1900] },
   "intro": { w: 1600, h: 2133, v: [480, 900, 1400, 1600] },
   "posizione-mare": { w: 1900, h: 2533, v: [480, 900, 1400, 1900] },
@@ -2086,7 +2088,7 @@ function Header({ lang, t, go }) {
   };
 
   return (
-    <header className={`bd-header ${scrolled ? "bd-header--solid" : ""}`}>
+    <header className={`bd-header ${scrolled || menuOpen ? "bd-header--solid" : ""}`}>
       <div className="bd-header__inner">
         <a href="#home" className="bd-logo" onClick={(e) => { e.preventDefault(); handleGo("#home"); }}>
           {/* Due versioni dello stesso marchio: finché l'intestazione è
@@ -2095,18 +2097,18 @@ function Header({ lang, t, go }) {
               diventa piena si torna a quella a colori. Solo una delle due
               porta il testo alternativo: sono la stessa cosa. */}
           <img
-            src="/branding/logo-header-chiaro.png"
+            src="/branding/logo-chiaro.svg"
             alt=""
             aria-hidden="true"
-            width="300"
-            height="106"
+            width="524"
+            height="132"
             className="bd-logo__img bd-logo__img--chiaro"
           />
           <img
-            src="/branding/logo-header.png"
+            src="/branding/logo-scuro.svg"
             alt={CONFIG.property.name}
-            width="300"
-            height="106"
+            width="524"
+            height="132"
             className="bd-logo__img bd-logo__img--scuro"
           />
           <span className="bd-logo__text">{CONFIG.property.name}</span>
@@ -2166,28 +2168,35 @@ function Header({ lang, t, go }) {
   );
 }
 
+/* ----------------------------------- ONDE E SEGNI ------------------------------------ */
+/* Le due onde del logo, usate per passare da una sezione all'altra. Il colore
+   e' quello della sezione che segue: l'onda la "versa" su quella sopra. */
+function Onde({ className = "" }) {
+  return (
+    <svg className={`bd-onde ${className}`} viewBox="0 -10 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M0 68C180 20 330 20 520 62S900 116 1100 84S1350 44 1440 52V111H0Z" />
+      <path fill="none" stroke="currentColor" strokeWidth="9" d="M0 38C180 -10 330 -10 520 32S900 86 1100 54S1350 14 1440 22" />
+    </svg>
+  );
+}
+
 /* ----------------------------------- HERO ------------------------------------ */
 
 function Hero({ t, go }) {
-  const [offset, setOffset] = useState(0);
-  useEffect(() => {
-    const onScroll = () => setOffset(window.scrollY * 0.22);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <section id="home" className="bd-hero">
       <div className="bd-hero__imgwrap">
-        <div className="bd-hero__img" style={{ transform: `translateY(${offset}px)` }}>
-          <PhotoSlot src={CONFIG.images.hero} alt={CONFIG.property.name} dark position="center 52%" placeholderText={t.photoPlaceholder} priority sizes="100vw" />
+        <div className="bd-hero__img">
+          <PhotoSlot src={CONFIG.images.hero} alt={CONFIG.property.name} dark position="68% center" placeholderText={t.photoPlaceholder} priority sizes="(max-width: 760px) 200vw, 100vw" />
         </div>
       </div>
       <div className="bd-hero__scrim" />
+      <Onde className="bd-hero__onde" />
       <div className="bd-hero__content">
-        <p className="bd-hero__kicker">{t.luogo || CONFIG.property.locationLine}</p>
-        <h1 className="bd-hero__title">{t.hero.title}</h1>
-        <p className="bd-hero__subtitle">{t.hero.subtitle}</p>
+        <h1 className="bd-hero__title">
+          <span className="bd-hero__nome">{t.hero.title}, {t.luogo || CONFIG.property.locationLine}</span>
+          <span className="bd-hero__frase">{t.hero.subtitle}</span>
+        </h1>
         <p className="bd-hero__info">{t.hero.info}</p>
         <div className="bd-hero__ctas">
           <a href="#contact" className="bd-btn bd-btn--primary" onClick={(e) => { e.preventDefault(); go("#contact"); }}>
@@ -2198,10 +2207,6 @@ function Hero({ t, go }) {
           </a>
         </div>
       </div>
-      <button className="bd-hero__scrolldown" onClick={() => go("#intro")} aria-label={t.hero.scroll}>
-        <span className="bd-hero__scrolldown-line" />
-        <span className="bd-hero__scrolldown-label">{t.hero.scroll}</span>
-      </button>
     </section>
   );
 }
@@ -2257,11 +2262,10 @@ function House({ t }) {
           <Reveal
             key={item.key}
             delay={(i % 3) * 70}
-            className="bd-house__card"
-            style={{ gridColumn: `span ${item.span}` }}
+            className={`bd-house__card bd-house__card--${item.key}`}
           >
-            <div className="bd-house__frame" style={{ aspectRatio: item.aspect }}>
-              <PhotoSlot src={item.url} alt={t.house.items[item.key]} placeholderText={t.photoPlaceholder} sizes="(max-width: 900px) 100vw, 45vw" />
+            <div className="bd-house__frame">
+              <PhotoSlot src={item.url} position={item.position} alt={t.house.items[item.key]} placeholderText={t.photoPlaceholder} sizes="(max-width: 900px) 100vw, 45vw" />
             </div>
             <p className="bd-house__caption">{t.house.items[item.key]}</p>
           </Reveal>
@@ -2300,7 +2304,8 @@ function Gallery({ t }) {
 
   return (
     <section id="gallery" className="bd-gallery">
-      <Reveal className="bd-section-head">
+      <Onde className="bd-onde--sopra" />
+      <Reveal className="bd-section-head bd-gallery__testa">
         <h2 className="bd-h2">{t.gallery.title}</h2>
       </Reveal>
 
@@ -2353,7 +2358,7 @@ function Testimonial({ t }) {
     <section className="bd-quote" aria-labelledby="recensioni-titolo">
       <Reveal className="bd-rec">
         <div className="bd-section-head">
-          <h2 className="bd-h3" id="recensioni-titolo">{v.title}</h2>
+          <h2 className="bd-h2" id="recensioni-titolo">{v.title}</h2>
         </div>
         <div className="bd-rec__lista" tabIndex={0} role="region" aria-label={v.title}>
           {v.reviews.map((r) => {
@@ -2412,13 +2417,13 @@ function Location({ t }) {
   return (
     <section id="location" className="bd-location">
       <div className="bd-location__hero">
-        <PhotoSlot src={CONFIG.images.location} alt={t.location.title} dark position="center 40%" placeholderText={t.photoPlaceholder} sizes="100vw" />
-        <div className="bd-location__hero-content">
-          <Reveal>
-            <h2 className="bd-h2 bd-h2--light">{t.location.title}</h2>
-            <p className="bd-body bd-body--light bd-body--narrow">{t.location.text}</p>
-          </Reveal>
+        <div className="bd-location__foto">
+          <PhotoSlot src={CONFIG.images.location} alt={t.location.title} position="center 36%" placeholderText={t.photoPlaceholder} sizes="(max-width: 900px) 100vw, 55vw" />
         </div>
+        <Reveal className="bd-location__testo">
+          <h2 className="bd-h2">{t.location.title}</h2>
+          <p className="bd-body">{t.location.text}</p>
+        </Reveal>
       </div>
 
       <Reveal>
@@ -2429,7 +2434,7 @@ function Location({ t }) {
           guide sarebbe raggiungibile solo scorrendo fin dentro "Posizione". */}
       <div className="bd-explore" id="explore">
         <Reveal className="bd-section-head">
-          <h3 className="bd-h3">{t.location.exploreTitle}</h3>
+          <h3 className="bd-h2">{t.location.exploreTitle}</h3>
         </Reveal>
         <div className="bd-explore__grid">
           {/* La scheda intera è il link, fotografia compresa: è dove la gente
@@ -2472,7 +2477,6 @@ function OspitiSezione({ t }) {
     <section id="ospiti" className="bd-ospiti">
       <div className="bd-ospiti__inner">
         <div>
-          <p className="bd-ospiti__label">{t.nav.ospiti}</p>
           <h2 className="bd-h3">{o.title}</h2>
           <p className="bd-body">{o.text}</p>
         </div>
@@ -2481,7 +2485,7 @@ function OspitiSezione({ t }) {
           href={t.footer.ospitiUrl}
           onClick={() => traccia("apre_pagina_ospiti", { posizione: "sezione_home" })}
         >
-          {o.cta} <span aria-hidden="true">→</span>
+          {o.cta}
         </a>
       </div>
     </section>
@@ -2754,7 +2758,7 @@ function Calendario({ t, go, onScegli }) {
     <section id="calendario" className="bd-cal">
       <Reveal className="bd-cal__inner">
         <div className="bd-section-head">
-          <h2 className="bd-h3">{v.title}</h2>
+          <h2 className="bd-h2">{v.title}</h2>
           <p className="bd-body bd-body--narrow">{v.text}</p>
         </div>
 
@@ -3047,7 +3051,7 @@ function ContactForm({ t, dateScelte }) {
 function Booking({ t, go }) {
   return (
     <section id="booking" className="bd-booking">
-      <div className="bd-booking__glow" />
+      <Onde className="bd-onde--sopra" />
       <Reveal className="bd-booking__inner">
         <h2 className="bd-h2 bd-h2--light">{t.booking.title}</h2>
         <p className="bd-body bd-body--light">{t.booking.text}</p>
@@ -3083,10 +3087,10 @@ function Footer({ t, go }) {
     <footer className="bd-footer">
       <div className="bd-footer__top">
         <img
-          src="/branding/logo-orizzontale.png"
+          src="/branding/logo-chiaro.svg"
           alt={CONFIG.property.name}
-          width="1024"
-          height="363"
+          width="524"
+          height="132"
           className="bd-logo--footer"
         />
         <p className="bd-footer__tagline">{t.footer.tagline}. {t.luogo || CONFIG.property.locationLine}</p>
@@ -3228,18 +3232,22 @@ const STYLES = `
 @import url('/fonts/fonts.css');
 
 :root{
-  --ivory:#FAF7F1;
-  --ivory-2:#F1EBDF;
-  --sea-deep:#102838;
-  --sea:#38667C;
-  --sand:#CDB388;
-  --stone:#69624F;
+  --ivory:#FBF7EF;       /* fondo del logo */
+  --ivory-2:#E9F0F4;     /* spuma: azzurro chiarissimo */
+  --sea-deep:#0A2850;    /* blu del logo */
+  --sea:#2B5C86;
+  --sand:#D9BC84;        /* oro chiaro del logo, su fondo blu */
+  --oro:#C19F64;         /* oro del logo, su fondo chiaro */
+  --stone:#46536A;
   --white:#FFFFFF;
-  --line: rgba(16,40,56,0.13);
+  /* La curva della B: lato sinistro dritto, lato destro a semicerchio. */
+  --curva:2px 999px 999px 2px;
+  --line: rgba(10,40,80,0.13);
   --line-light: rgba(255,255,255,0.30);
   font-family: 'Inter', -apple-system, sans-serif;
 }
 *{box-sizing:border-box;}
+body{margin:0;background:var(--ivory);}
 .bd-root{
   background:var(--ivory);
   color:var(--sea-deep);
@@ -3267,61 +3275,42 @@ const STYLES = `
   background:linear-gradient(160deg, #16394C 0%, #2C5871 62%, #7C97A0 100%);
   color:rgba(255,255,255,0.78);
 }
-.bd-photo__mark{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:0.02em;opacity:0.62;}
+.bd-photo__mark{font-family:'Marcellus',serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:0.02em;opacity:0.62;}
 .bd-photo__hair{width:26px;height:1px;background:currentColor;opacity:0.4;}
 .bd-photo__text{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.62;max-width:22ch;line-height:1.5;}
 .bd-photo__placeholder--compact .bd-photo__mark{font-size:15px;}
 .bd-photo__placeholder--compact .bd-photo__hair{width:16px;}
 
-/* Type */
+/* Type — Marcellus e' il carattere del logo: ha un solo peso, quindi mai
+   grassetto ne' corsivo sui titoli (il browser li simulerebbe male). */
 .bd-h2{
-  font-family:'Fraunces',serif;
-  font-weight:340;
-  font-size:clamp(32px,4.6vw,58px);
-  line-height:1.08;
-  margin:0 0 22px;
-  letter-spacing:-0.015em;
+  font-family:'Marcellus',serif;font-weight:400;
+  font-size:clamp(34px,4.8vw,64px);line-height:1.08;
+  margin:0 0 20px;letter-spacing:-0.01em;text-wrap:balance;
 }
 .bd-h2--light{color:var(--white);}
-.bd-h3{
-  font-family:'Fraunces',serif;
-  font-weight:400;
-  font-size:clamp(23px,3vw,32px);
-  margin:0 0 10px;
-}
-.bd-body{
-  font-size:16.5px;
-  line-height:1.8;
-  color:var(--stone);
-  font-weight:300;
-  max-width:50ch;
-}
-.bd-body--light{color:rgba(255,255,255,0.82);}
-.bd-body--narrow{max-width:44ch;}
-.bd-section-head{max-width:640px;margin:0 auto 64px;text-align:center;}
-.bd-section-head .bd-body{margin-left:auto;margin-right:auto;}
+.bd-h3{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 10px;}
+.bd-body{font-size:17px;line-height:1.7;color:var(--stone);font-weight:400;max-width:52ch;margin:0;}
+.bd-body--light{color:rgba(255,255,255,0.86);}
+.bd-body--narrow{max-width:46ch;}
+.bd-section-head{max-width:760px;margin:0 0 clamp(32px,4.5vw,60px);}
 
+/* Le onde fra una sezione e l'altra (componente Onde). */
+.bd-onde{display:block;position:absolute;left:0;bottom:-1px;width:100%;min-width:760px;height:clamp(54px,7vw,108px);pointer-events:none;}
+.bd-onde--sopra{bottom:auto;top:1px;transform:translateY(-100%);color:var(--sea-deep);}
 
-/* Buttons — fixed specificity: compound selectors so context never overrides intended color */
+/* Buttons — la forma e' quella della B: dritta a sinistra, tonda a destra. */
 .bd-btn{
   display:inline-flex;align-items:center;gap:10px;justify-content:center;
-  padding:16px 32px;
-  font-size:13px;
-  letter-spacing:0.07em;
-  text-transform:uppercase;
-  font-weight:500;
-  border-radius:2px;
-  transition:all .4s cubic-bezier(.16,.8,.24,1);
-  white-space:nowrap;
+  padding:17px 34px 17px 26px;font-size:16px;line-height:1.2;font-weight:600;
+  border-radius:var(--curva);
+  transition:background-color .25s ease, color .25s ease;white-space:nowrap;
 }
-.bd-btn.bd-btn--primary{background:var(--ivory);color:var(--sea-deep);}
-.bd-btn.bd-btn--primary:hover{background:var(--white);transform:translateY(-2px);box-shadow:0 14px 28px rgba(16,40,56,0.18);}
-.bd-btn.bd-btn--sm{padding:11px 20px;font-size:12px;}
-.bd-btn.bd-btn--ghost{
-  padding:16px 0;color:inherit;position:relative;
-}
-.bd-btn.bd-btn--ghost span{position:relative;}
-.bd-btn.bd-btn--ghost{border-bottom:1px solid currentColor;padding-bottom:5px;}
+.bd-btn.bd-btn--primary{background:var(--sand);color:var(--sea-deep);}
+.bd-btn.bd-btn--primary:hover{background:#E8D2A4;}
+.bd-btn.bd-btn--sm{padding:12px 24px 12px 18px;font-size:15px;}
+.bd-btn.bd-btn--ghost{padding:10px 0 5px;color:inherit;border-bottom:1.5px solid currentColor;border-radius:0;}
+.bd-root a:focus-visible,.bd-root button:focus-visible{outline:3px solid var(--oro);outline-offset:3px;}
 
 /* Header */
 .bd-header{
@@ -3335,13 +3324,13 @@ const STYLES = `
    fascia netta, e sparisce quando l'intestazione diventa opaca. */
 .bd-header::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg, rgba(16,40,56,0.62) 0%, rgba(16,40,56,0.34) 55%, rgba(16,40,56,0) 100%);
+  background:linear-gradient(180deg, rgba(10,40,80,0.62) 0%, rgba(10,40,80,0.34) 55%, rgba(10,40,80,0) 100%);
   opacity:1;transition:opacity .4s ease;
 }
 .bd-header--solid::before{opacity:0;}
 .bd-header__inner{position:relative;z-index:1;}
 .bd-header--solid{
-  background:rgba(250,247,241,0.90);
+  background:rgba(251,247,239,0.90);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
@@ -3361,7 +3350,7 @@ const STYLES = `
   .bd-header--solid .bd-header__inner{padding:10px 22px;}
 }
 .bd-logo{
-  font-family:'Fraunces',serif;font-size:20px;letter-spacing:0.015em;
+  font-family:'Marcellus',serif;font-size:20px;letter-spacing:0.015em;
   color:var(--sea-deep);
   display:flex;align-items:center;
 }
@@ -3427,188 +3416,150 @@ const STYLES = `
 
 /* Hero */
 .bd-hero{
-  position:relative;height:100vh;min-height:660px;display:flex;align-items:flex-end;
-  overflow:hidden;background:var(--sea-deep);
+  position:relative;height:100vh;height:100svh;min-height:640px;max-height:1000px;
+  display:flex;align-items:flex-end;overflow:hidden;background:var(--sea-deep);
 }
-.bd-hero__imgwrap{position:absolute;inset:0;overflow:hidden;}
-.bd-hero__img{
-  position:absolute;inset:-6% -0% -6% 0;background-size:cover;background-position:center;
-  will-change:transform;
-  animation:bd-heroin 2.4s cubic-bezier(.16,.8,.24,1) both;
-}
-@keyframes bd-heroin{from{transform:scale(1.09);opacity:0.001;}to{transform:scale(1);opacity:1;}}
-.bd-hero__img .bd-photo__placeholder, .bd-location__hero .bd-photo__placeholder{justify-content:flex-start;padding-top:14vh;}
+.bd-hero__imgwrap,.bd-hero__img{position:absolute;inset:0;}
+.bd-hero__img{animation:bd-heroin 1.8s cubic-bezier(.16,.8,.24,1) both;}
+@keyframes bd-heroin{from{transform:scale(1.05);}to{transform:scale(1);}}
+/* Solo dietro al testo, a sinistra: il mare resta luminoso. */
 .bd-hero__scrim{
   position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(16,40,56,0.22) 0%, rgba(16,40,56,0.02) 34%, rgba(16,40,56,0.16) 62%, rgba(16,40,56,0.66) 100%);
+  background:linear-gradient(78deg, rgba(10,40,80,0.80) 0%, rgba(10,40,80,0.52) 34%, rgba(10,40,80,0) 66%);
 }
-.bd-hero__content{position:relative;z-index:2;padding:0 32px 108px;max-width:1280px;margin:0 auto;width:100%;color:var(--white);}
-.bd-hero__kicker{
-  font-size:15px;letter-spacing:0.01em;color:rgba(255,255,255,0.9);margin:0 0 14px;
-  animation:bd-fadeup .9s cubic-bezier(.16,.8,.24,1) .5s both;
+.bd-hero__onde{color:var(--ivory);z-index:1;}
+.bd-hero__content{
+  position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;
+  padding:0 32px clamp(120px,14vw,190px);color:var(--white);
 }
-.bd-hero__title{
-  font-family:'Fraunces',serif;font-weight:340;
-  font-size:clamp(52px,10.5vw,132px);
-  line-height:0.94;margin:4px 0 14px;letter-spacing:-0.02em;
-  animation:bd-fadeup 1.05s cubic-bezier(.16,.8,.24,1) .65s both;
+.bd-hero__title{margin:0 0 22px;font-weight:400;}
+.bd-hero__nome{display:block;font-size:18px;line-height:1.4;font-weight:500;margin-bottom:14px;}
+.bd-hero__frase{
+  display:block;font-family:'Marcellus',serif;font-size:clamp(46px,8vw,116px);line-height:0.98;
+  letter-spacing:-0.02em;max-width:9.5em;text-wrap:balance;
 }
-.bd-hero__subtitle{
-  font-family:'Fraunces',serif;font-style:italic;font-weight:400;
-  font-size:clamp(19px,2.6vw,28px);margin:0 0 28px;color:rgba(255,255,255,0.94);
-  animation:bd-fadeup 1s cubic-bezier(.16,.8,.24,1) .8s both;
+.bd-hero__info{font-size:18px;line-height:1.5;margin:0 0 32px;}
+.bd-hero__ctas{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:center;}
+@media (prefers-reduced-motion: reduce){.bd-hero__img{animation:none;}}
+/* Telefono: la foto resta pulita in alto, il testo sta sotto le onde. */
+@media (max-width:760px){
+  .bd-hero{display:block;height:auto;min-height:0;max-height:none;background:var(--ivory);}
+  .bd-hero__imgwrap{position:relative;inset:auto;height:56vh;height:56svh;min-height:360px;overflow:hidden;}
+  .bd-hero__scrim{display:none;}
+  .bd-hero__onde{bottom:auto;top:calc(max(56svh,360px) + 1px);transform:translateY(-100%);}
+  .bd-hero__content{padding:18px 22px 0;color:var(--sea-deep);}
+  .bd-hero__title{margin-bottom:14px;}
+  .bd-hero__nome{font-size:15.5px;margin-bottom:12px;color:var(--stone);}
+  .bd-hero__frase{font-size:clamp(42px,12.6vw,60px);}
+  .bd-hero__info{font-size:16px;margin-bottom:22px;color:var(--stone);}
+  .bd-hero__ctas .bd-btn--primary{background:var(--sea-deep);color:var(--ivory);}
 }
-.bd-hero__info{
-  font-size:15px;letter-spacing:0.01em;margin:0 0 40px;color:rgba(255,255,255,0.86);
-  animation:bd-fadeup 1s cubic-bezier(.16,.8,.24,1) .92s both;
-  padding-top:26px;border-top:1px solid rgba(255,255,255,0.28);max-width:480px;
-}
-.bd-hero__ctas{
-  display:flex;gap:28px;flex-wrap:wrap;align-items:center;
-  animation:bd-fadeup 1s cubic-bezier(.16,.8,.24,1) 1.05s both;
-}
-@keyframes bd-fadeup{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
-@media (prefers-reduced-motion: reduce){
-  .bd-hero__img, .bd-hero__kicker, .bd-hero__title, .bd-hero__subtitle, .bd-hero__info, .bd-hero__ctas{animation:none;}
-}
-.bd-hero__scrolldown{
-  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,0.75);
-}
-.bd-hero__scrolldown-line{width:1px;height:40px;position:relative;overflow:hidden;background:rgba(255,255,255,0.25);}
-.bd-hero__scrolldown-line::after{
-  content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:var(--white);
-  transform:translateY(-100%);animation:bd-scrollline 2.4s ease-in-out infinite;
-}
-.bd-hero__scrolldown-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;}
-@keyframes bd-scrollline{0%{transform:translateY(-100%);}50%{transform:translateY(0);}100%{transform:translateY(100%);}}
 
 /* Intro */
-.bd-intro{padding:150px 32px;max-width:1280px;margin:0 auto;}
-.bd-intro__grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:100px;align-items:center;}
-.bd-intro__img{position:relative;height:520px;overflow:hidden;border-radius:2px;}
+.bd-intro{padding:clamp(76px,10vw,140px) 32px clamp(56px,7vw,96px);max-width:1280px;margin:0 auto;}
+.bd-intro__grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(44px,7vw,100px);align-items:center;}
+.bd-intro__img{order:-1;position:relative;height:clamp(300px,42vw,560px);margin-left:calc(-32px - max(0px,(100vw - 1280px)/2));overflow:hidden;border-radius:var(--curva);}
 @media (max-width:900px){
-  .bd-intro{padding:96px 22px;}
-  .bd-intro__grid{grid-template-columns:1fr;gap:44px;}
-  .bd-intro__img{order:-1;}
-  .bd-intro__img{height:320px;}
+  .bd-intro{padding:72px 22px 48px;}
+  .bd-intro__grid{grid-template-columns:1fr;gap:34px;}
+  .bd-intro__img{height:66vw;margin:0 0 0 -22px;}
 }
 
-/* Facts strip (ex feature-cards) */
-.bd-facts{background:var(--ivory-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 32px;}
+/* Punti di forza */
+.bd-facts{padding:0 32px clamp(76px,9vw,120px);}
 .bd-facts__row{
-  max-width:1280px;margin:0 auto;
-  display:flex;flex-wrap:wrap;
+  max-width:1216px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,64px);
 }
-.bd-fact{
-  flex:1 1 0;min-width:180px;
-  padding:0 34px;border-left:1px solid var(--line);
-}
-.bd-fact:first-child{border-left:none;padding-left:0;}
-.bd-fact h3{font-family:'Fraunces',serif;font-weight:450;font-size:19px;margin:0 0 8px;letter-spacing:-0.005em;}
-.bd-fact p{font-size:13.5px;color:var(--stone);line-height:1.6;margin:0;font-weight:300;}
-@media (max-width:860px){
-  .bd-facts{padding:48px 22px;}
-  .bd-fact{flex:1 1 45%;border-left:none !important;padding:22px 0;border-top:1px solid var(--line);padding-left:0 !important;}
-  .bd-fact:nth-child(odd){padding-right:20px;}
-  .bd-fact:nth-child(even){padding-left:20px !important;}
+.bd-fact{border-top:1px solid var(--line);padding:26px 0 34px;}
+.bd-fact:nth-child(-n+3){border-top:2px solid var(--sea-deep);}
+.bd-fact h3{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(27px,2.9vw,40px);line-height:1.1;margin:0 0 8px;}
+.bd-fact p{font-size:16.5px;color:var(--stone);line-height:1.5;margin:0;max-width:30ch;}
+@media (max-width:760px){
+  .bd-facts{padding:0 22px 56px;}
+  .bd-facts__row{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;}
+  .bd-fact h3,.bd-bed__room,.bd-bed__detail{hyphens:auto;overflow-wrap:anywhere;}
+  .bd-fact{padding:18px 0 24px;}
+  .bd-fact:nth-child(3){border-top:1px solid var(--line);}
+  .bd-fact h3{font-size:25px;}
+  .bd-fact p{font-size:15px;}
 }
 
-/* House */
-.bd-house{padding:150px 32px 70px;max-width:1280px;margin:0 auto;}
-.bd-house__grid{
-  display:grid;grid-template-columns:repeat(12,1fr);gap:30px;
-}
-.bd-house__frame{position:relative;overflow:hidden;border-radius:2px;width:100%;}
-.bd-house__frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1s cubic-bezier(.16,.8,.24,1);}
-.bd-house__card:hover .bd-house__frame img{transform:scale(1.045);}
-.bd-house__caption{
-  margin:16px 2px 0;font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--stone);font-weight:500;
-}
+/* House — la prima foto prende la curva della B, le altre le stanno intorno. */
+.bd-house{padding:clamp(80px,10vw,140px) 32px clamp(150px,17vw,250px);max-width:1280px;margin:0 auto;}
+.bd-house__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:44px 28px;}
+.bd-house__card{grid-column:span 4;}
+.bd-house__card--living{grid-column:span 8;}
+.bd-house__card--outdoor,.bd-house__card--parking{grid-column:span 6;}
+.bd-house__frame{position:relative;overflow:hidden;border-radius:2px;width:100%;height:clamp(280px,32vw,430px);}
+.bd-house__card--living .bd-house__frame,.bd-house__card--bedroom .bd-house__frame{height:clamp(360px,42vw,560px);}
+.bd-house__card--living .bd-house__frame{border-radius:var(--curva);}
+.bd-house__caption{margin:14px 0 0;font-family:'Marcellus',serif;font-size:23px;line-height:1.25;color:var(--sea-deep);}
 @media (max-width:900px){
-  .bd-house{padding:96px 22px 40px;}
+  .bd-house{padding:72px 22px 130px;}
   .bd-house__grid{
-    display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
     margin:0 -22px;padding:0 22px 6px;scroll-padding-inline:22px;
   }
-  .bd-house__card{flex:0 0 82%;scroll-snap-align:start;grid-column:auto !important;}
-  .bd-house__frame{aspect-ratio:4/5 !important;}
+  .bd-house__card{flex:0 0 80%;scroll-snap-align:start;}
+  .bd-house__grid .bd-house__frame{height:104vw;max-height:560px;border-radius:2px;}
 }
 
-/* Gallery */
-.bd-gallery{padding:70px 32px 150px;max-width:1280px;margin:0 auto;}
-.bd-gallery__grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-}
+/* Gallery — sul blu del logo, dove le fotografie risaltano. */
+.bd-gallery{position:relative;background:var(--sea-deep);color:var(--white);padding:clamp(36px,4vw,60px) 32px clamp(80px,10vw,140px);}
+.bd-gallery__testa,.bd-gallery__grid{max-width:1216px;margin-left:auto;margin-right:auto;}
+.bd-gallery__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .bd-gallery__item{overflow:hidden;border-radius:2px;padding:0;position:relative;aspect-ratio:3/4;}
-.bd-gallery__item img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,.8,.24,1), filter .5s ease;}
-.bd-gallery__item:hover img{transform:scale(1.06);filter:brightness(0.94);}
+.bd-gallery__item img{transition:transform .8s cubic-bezier(.16,.8,.24,1);}
+.bd-gallery__item:hover img{transform:scale(1.04);}
 /* La prima foto occupa 2 colonne e 2 righe: l'altezza la decide la griglia,
    per questo qui l'aspect-ratio si annulla. */
 .bd-gallery__item--grande{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;}
 @media (max-width:900px){
-  .bd-gallery{padding:56px 0 100px;}
+  .bd-gallery{padding:24px 0 72px;}
+  .bd-gallery__testa{padding:0 22px;margin-bottom:24px;}
   .bd-gallery__grid{
-    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;
-    grid-auto-rows:300px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px;gap:16px;scroll-padding-inline:22px;
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;
+    grid-auto-rows:96vw;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px;gap:12px;scroll-padding-inline:22px;
   }
   .bd-gallery__item{scroll-snap-align:start;grid-column:auto !important;grid-row:auto !important;aspect-ratio:auto;}
 }
 
-/* Testimonial: una citazione sola, su fascia sabbia per staccarla dal
-   flusso. Il link porta un selettore a DUE classi perche .bd-root a
-   imposta color:inherit e batterebbe la singola classe. */
-.bd-quote{
-  background:var(--ivory-2);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);padding:110px 32px;
-}
-/* Recensioni: una scheda per ospite, alta quanto il suo testo: aprendo una
-   traduzione non si allungano a vuoto anche le altre. */
-.bd-rec{max-width:1280px;margin:0 auto;}
-.bd-rec__lista{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+/* Recensioni: colonne che si riempiono da sole, cosi' i testi di lunghezza
+   diversa non lasciano buchi. Il link porta un selettore a DUE classi perche
+   .bd-root a imposta color:inherit e batterebbe la singola classe. */
+.bd-quote{background:var(--ivory-2);padding:clamp(80px,9vw,130px) 32px;}
+.bd-rec{max-width:1216px;margin:0 auto;}
+.bd-rec__lista{columns:3;column-gap:22px;}
 .bd-rec__card{
-  margin:0;background:var(--white);border:1px solid var(--line);border-radius:2px;
-  padding:34px 30px 28px;display:flex;flex-direction:column;gap:18px;
+  margin:0 0 22px;background:var(--white);border-radius:2px;break-inside:avoid;
+  padding:30px 28px 26px;display:flex;flex-direction:column;gap:16px;
 }
-.bd-rec__voto{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;
-  font-family:'Inter',sans-serif;font-size:13px;color:var(--stone);
-}
-.bd-rec__stelle{color:var(--sand);font-size:15px;letter-spacing:0.12em;}
-.bd-rec__punteggio{
-  font-weight:600;font-size:13px;color:var(--white);background:var(--sea-deep);
-  padding:3px 8px;border-radius:2px;
-}
-.bd-rec__testo{
-  margin:0;font-family:'Fraunces',serif;font-weight:340;font-style:italic;
-  font-size:18px;line-height:1.6;color:var(--sea-deep);white-space:pre-line;
-}
+.bd-rec__voto{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;font-size:14px;color:var(--stone);}
+.bd-rec__stelle{color:var(--oro);font-size:18px;letter-spacing:0.08em;}
+.bd-rec__punteggio{font-weight:600;font-size:14px;color:var(--white);background:var(--sea-deep);padding:4px 14px 4px 9px;border-radius:var(--curva);}
+.bd-rec__testo{margin:0;font-size:16.5px;line-height:1.65;color:var(--sea-deep);white-space:pre-line;}
 .bd-rec__testo p{margin:0;}
-.bd-rec__testo .bd-rec__titolo{font-style:normal;font-weight:500;margin:0 0 8px;}
-.bd-rec__traduzione{font-family:'Inter',sans-serif;font-size:14px;line-height:1.7;color:var(--stone);}
-.bd-rec__traduzione summary{cursor:pointer;color:var(--sea);}
+.bd-rec__testo .bd-rec__titolo{font-family:'Marcellus',serif;font-size:22px;margin:0 0 8px;}
+.bd-rec__traduzione{font-size:15px;line-height:1.65;color:var(--stone);}
+.bd-rec__traduzione summary{cursor:pointer;color:var(--sea);font-weight:500;}
 .bd-rec__traduzione p{margin:10px 0 0;white-space:pre-line;}
-.bd-rec__firma{
-  padding-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;
-  font-family:'Inter',sans-serif;font-size:14px;
-}
-.bd-rec__autore{font-weight:500;color:var(--sea-deep);}
+.bd-rec__firma{padding-top:4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14.5px;}
+.bd-rec__autore{font-weight:600;color:var(--sea-deep);}
 .bd-rec__firma time{color:var(--stone);}
-.bd-quote .bd-rec__link{
-  margin-left:auto;color:var(--sea);text-decoration:none;
-  border-bottom:1px solid rgba(56,102,124,0.35);transition:border-color .15s;
-}
-.bd-quote .bd-rec__link:hover,
-.bd-quote .bd-rec__link:focus-visible{border-bottom-color:var(--sea);}
-.bd-rec__nota{max-width:640px;margin:34px auto 0;text-align:center;font-size:13.5px;line-height:1.7;color:var(--stone);}
+.bd-quote .bd-rec__link{margin-left:auto;color:var(--sea);text-decoration:underline;text-underline-offset:3px;}
+.bd-rec__nota{max-width:70ch;margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--stone);}
+@media (max-width:1080px){.bd-rec__lista{columns:2;}}
 @media (max-width:900px){
-  .bd-quote{padding:76px 22px;}
+  .bd-quote{padding:72px 22px;}
   .bd-rec__lista{
-    display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    columns:auto;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
     margin:0 -22px;padding:0 22px 6px;scroll-padding-inline:22px;
   }
-  .bd-rec__card{flex:0 0 86%;scroll-snap-align:start;padding:28px 24px 24px;}
-  .bd-rec__testo{font-size:17px;}
+  .bd-rec__card{flex:0 0 86%;margin:0;scroll-snap-align:start;padding:26px 22px 24px;}
+  /* Una recensione molto lunga non deve allungare tutta la pagina: il testo
+     scorre dentro la sua scheda e resta intero. */
+  .bd-rec__testo{max-height:260px;overflow-y:auto;}
 }
 
 .bd-lightbox{
@@ -3628,14 +3579,15 @@ const STYLES = `
 .bd-lightbox__nav--next{right:12px;}
 
 /* Location */
-.bd-location{padding-bottom:130px;}
-.bd-location__hero{position:relative;height:82vh;min-height:520px;overflow:hidden;}
-.bd-location__hero img{width:100%;height:100%;object-fit:cover;}
-.bd-location__hero-content{
-  position:absolute;inset:0;background:linear-gradient(180deg, rgba(16,40,56,0) 45%, rgba(16,40,56,0.58));
-  display:flex;align-items:flex-end;padding:80px 32px;
+.bd-location{padding:0 0 clamp(80px,10vw,140px);}
+.bd-location__hero{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(40px,6vw,90px);align-items:center;}
+.bd-location__foto{position:relative;height:clamp(420px,52vw,740px);overflow:hidden;border-radius:var(--curva);}
+.bd-location__testo{padding-right:max(32px,calc((100vw - 1280px)/2));}
+@media (max-width:900px){
+  .bd-location__hero{grid-template-columns:1fr;gap:34px;}
+  .bd-location__foto{height:78vw;margin-right:22px;}
+  .bd-location__testo{padding:0 22px;}
 }
-.bd-location__hero-content > div{max-width:620px;margin:0 auto;width:100%;text-align:left;}
 /* Mappa: scheda a due colonne, indirizzo e distanze a sinistra, riquadro
    della mappa a destra. L'iframe compare solo dopo il click (vedi MapCard). */
 .bd-map{
@@ -3653,7 +3605,7 @@ const STYLES = `
 }
 .bd-map__distances li{display:flex;flex-direction:column;gap:2px;}
 .bd-map__dist-value{
-  font-family:'Fraunces',serif;font-size:22px;font-weight:400;color:var(--sea-deep);
+  font-family:'Marcellus',serif;font-size:22px;font-weight:400;color:var(--sea-deep);
   font-variant-numeric:tabular-nums;line-height:1.1;
 }
 .bd-map__dist-label{font-size:12.5px;color:var(--stone);font-weight:300;line-height:1.4;}
@@ -3674,8 +3626,8 @@ const STYLES = `
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   padding:32px;text-align:center;color:var(--sea);
   background:
-    radial-gradient(circle at 30% 25%, rgba(205,179,136,0.16), transparent 55%),
-    radial-gradient(circle at 72% 70%, rgba(56,102,124,0.13), transparent 52%),
+    radial-gradient(circle at 30% 25%, rgba(193,159,100,0.16), transparent 55%),
+    radial-gradient(circle at 72% 70%, rgba(43,92,134,0.13), transparent 52%),
     var(--ivory-2);
   transition:background-color .25s;
 }
@@ -3700,7 +3652,7 @@ const STYLES = `
 .bd-amen{padding:120px 32px;background:var(--ivory);}
 .bd-amen__inner{max-width:1080px;margin:0 auto;}
 .bd-amen__subtitle{
-  font-family:'Fraunces',serif;font-weight:500;font-size:21px;
+  font-family:'Marcellus',serif;font-weight:500;font-size:21px;
   margin:0 0 22px;letter-spacing:-0.005em;color:var(--sea-deep);
 }
 
@@ -3716,7 +3668,7 @@ const STYLES = `
 }
 .bd-bed__detail{font-size:15.5px;color:var(--sea-deep);line-height:1.45;font-weight:400;}
 .bd-bed__places{
-  font-family:'Fraunces',serif;font-size:17px;color:var(--stone);
+  font-family:'Marcellus',serif;font-size:17px;color:var(--stone);
   font-variant-numeric:tabular-nums;margin-top:4px;
 }
 
@@ -3842,9 +3794,9 @@ const STYLES = `
 }
 .bd-form textarea{resize:vertical;min-height:110px;line-height:1.6;}
 .bd-form input:focus,.bd-form select:focus,.bd-form textarea:focus{
-  outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(56,102,124,0.12);
+  outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(43,92,134,0.12);
 }
-.bd-form input:invalid:not(:placeholder-shown){border-color:#A4553C;}
+.bd-form input:user-invalid{border-color:#A4553C;}
 
 /* Campo esca per gli spambot: invisibile a chi naviga, compilato dai robot.
    Va nascosto senza display:none, altrimenti alcuni bot lo riconoscono. */
@@ -3862,7 +3814,7 @@ const STYLES = `
   background:var(--sea-deep);color:var(--ivory);border:none;
 }
 .bd-btn.bd-btn--send:hover:not(:disabled){
-  background:#0b1d29;transform:translateY(-2px);box-shadow:0 14px 28px rgba(16,40,56,0.2);
+  background:#0b1d29;transform:translateY(-2px);box-shadow:0 14px 28px rgba(10,40,80,0.2);
 }
 .bd-btn.bd-btn--send:disabled{opacity:0.55;cursor:default;}
 .bd-form__error{font-size:13.5px;color:#A4553C;margin:0;font-weight:400;line-height:1.5;}
@@ -3880,7 +3832,7 @@ const STYLES = `
 .bd-explore__img{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;margin-bottom:18px;}
 .bd-explore__img img{transition:transform .7s cubic-bezier(.16,.8,.24,1);}
 .bd-explore__card:hover .bd-explore__img img{transform:scale(1.06);}
-.bd-explore__card h4{font-family:'Fraunces',serif;font-size:17px;font-weight:500;margin:0 0 6px;}
+.bd-explore__card h4{font-family:'Marcellus',serif;font-size:17px;font-weight:500;margin:0 0 6px;}
 .bd-explore__card p{font-size:13.5px;color:var(--stone);line-height:1.6;margin:0;font-weight:300;}
 /* Tutta la scheda e' un link. Selettore a due classi per non perdere contro
    .bd-root a, e contorno visibile quando ci si arriva con il tasto Tab. */
@@ -3903,12 +3855,7 @@ const STYLES = `
 }
 
 /* Booking */
-.bd-booking{background:var(--sea-deep);padding:150px 32px;position:relative;overflow:hidden;}
-.bd-booking__glow{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(56,102,124,0.55), transparent 70%);
-  pointer-events:none;
-}
+.bd-booking{background:var(--sea-deep);padding:clamp(110px,13vw,170px) 32px clamp(90px,10vw,140px);position:relative;}
 .bd-booking__inner{max-width:640px;margin:0 auto;text-align:center;position:relative;color:var(--white);}
 .bd-booking__inner .bd-body{margin-left:auto;margin-right:auto;}
 .bd-booking__ctas{display:flex;gap:34px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:40px;}
@@ -3936,7 +3883,7 @@ const STYLES = `
 .bd-footer__top{max-width:1280px;margin:0 auto;padding-bottom:56px;}
 .bd-logo--footer{display:block;height:56px;width:auto;margin:0 0 14px;}
 @media (max-width:700px){.bd-logo--footer{height:44px;}}
-.bd-footer__tagline{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--stone);margin:0;}
+.bd-footer__tagline{font-family:'Marcellus',serif;font-style:italic;font-size:16px;color:var(--stone);margin:0;}
 .bd-footer__grid{
   max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;
   padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -3949,7 +3896,7 @@ const STYLES = `
 .bd-cal__inner{max-width:860px;margin:0 auto;}
 .bd-cal__stato{text-align:center;color:var(--stone);font-size:15px;margin:26px 0 0;}
 .bd-cal__stato--errore{color:var(--sea-deep);}
-.bd-cal .bd-cal__link{color:var(--sea);border-bottom:1px solid rgba(56,102,124,0.35);text-decoration:none;white-space:nowrap;}
+.bd-cal .bd-cal__link{color:var(--sea);border-bottom:1px solid rgba(43,92,134,0.35);text-decoration:none;white-space:nowrap;}
 .bd-cal__esempio{
   text-align:center;font-size:12.5px;letter-spacing:0.04em;color:var(--stone);
   background:var(--ivory-2);border:1px dashed var(--line);border-radius:2px;
@@ -3979,7 +3926,7 @@ const STYLES = `
 }
 .bd-cal__mesi{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
 .bd-cal__titolo{
-  font-family:'Fraunces',serif;font-size:17px;font-weight:500;color:var(--sea-deep);
+  font-family:'Marcellus',serif;font-size:17px;font-weight:500;color:var(--sea-deep);
   margin:0 0 12px;text-align:center;text-transform:capitalize;
 }
 .bd-cal__intestazione,.bd-cal__griglia{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
@@ -3992,12 +3939,12 @@ const STYLES = `
   font-size:13.5px;border-radius:2px;
 }
 .bd-cal__g{background:var(--white);border:1px solid var(--line);color:var(--sea-deep);}
-.bd-cal__g--passata{background:transparent;border-color:transparent;color:rgba(105,98,79,0.35);}
+.bd-cal__g--passata{background:transparent;border-color:transparent;color:rgba(74,84,104,0.35);}
 /* Occupato: non solo un colore diverso, anche una trama. Chi non distingue
    bene i colori deve comunque vedere la differenza. */
 .bd-cal__g--occupata{
-  background:var(--ivory-2);color:rgba(105,98,79,0.55);
-  background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(105,98,79,0.30) 5px 7px);
+  background:var(--ivory-2);color:rgba(74,84,104,0.55);
+  background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(74,84,104,0.30) 5px 7px);
 }
 /* Giorni selezionabili: sono pulsanti veri, raggiungibili da tastiera.
    Il selettore ".bd-cal button.bd-cal__g" pesa più di ".bd-root button",
@@ -4009,22 +3956,22 @@ const STYLES = `
   transition:border-color .15s, background-color .15s;
 }
 .bd-cal button.bd-cal__g--occupata{
-  background:var(--ivory-2);color:rgba(105,98,79,0.55);
-  background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(105,98,79,0.30) 5px 7px);
+  background:var(--ivory-2);color:rgba(74,84,104,0.55);
+  background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(74,84,104,0.30) 5px 7px);
 }
 .bd-cal button.bd-cal__g:hover{border-color:var(--sea);}
 .bd-cal button.bd-cal__g:focus-visible{outline:2px solid var(--sea);outline-offset:1px;}
-.bd-cal button.bd-cal__g--dentro{background:rgba(56,102,124,0.12);border-color:rgba(56,102,124,0.28);}
+.bd-cal button.bd-cal__g--dentro{background:rgba(43,92,134,0.12);border-color:rgba(43,92,134,0.28);}
 .bd-cal button.bd-cal__g--inizio,
 .bd-cal button.bd-cal__g--fine{background:var(--sea-deep);background-image:none;border-color:var(--sea-deep);color:var(--white);}
 .bd-cal__scelta{margin:26px 0 0;text-align:center;min-height:48px;}
 .bd-cal__guida{font-size:14.5px;line-height:1.6;color:var(--stone);margin:0;}
 .bd-cal__avviso{font-size:14.5px;line-height:1.6;color:var(--sea-deep);margin:0 0 10px;}
-.bd-cal__riepilogo{font-family:'Fraunces',serif;font-size:19px;color:var(--sea-deep);margin:0 0 16px;}
+.bd-cal__riepilogo{font-family:'Marcellus',serif;font-size:19px;color:var(--sea-deep);margin:0 0 16px;}
 .bd-cal__azioni{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;}
 .bd-cal .bd-cal__annulla{
   padding:0 0 2px;font-size:14px;color:var(--stone);
-  border-bottom:1px solid rgba(105,98,79,0.35);
+  border-bottom:1px solid rgba(74,84,104,0.35);
 }
 @media (max-width:700px){
   .bd-cal{padding:0 22px 16px;}
@@ -4055,7 +4002,7 @@ const STYLES = `
 .bd-stickycta{
   position:fixed;left:0;right:0;bottom:-100px;z-index:90;
   padding:14px 18px calc(14px + env(safe-area-inset-bottom));
-  background:rgba(250,247,241,0.95);backdrop-filter:blur(8px);
+  background:rgba(251,247,239,0.95);backdrop-filter:blur(8px);
   border-top:1px solid var(--line);
   transition:bottom .4s ease;
   display:none;
@@ -4075,10 +4022,10 @@ const STYLES = `
   width:54px;height:54px;border-radius:50%;
   background:#25D366;color:#fff;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 20px rgba(16,40,56,0.28);
+  box-shadow:0 8px 20px rgba(10,40,80,0.28);
   transition:transform .3s ease, box-shadow .3s ease;
 }
-.bd-whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,40,56,0.34);}
+.bd-whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(10,40,80,0.34);}
 @media (max-width:860px){
   .bd-whatsapp{right:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:50px;height:50px;}
 }
@@ -4116,7 +4063,7 @@ const STYLES = `
   font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;white-space:nowrap;
   transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
 }
-.bd-root .bd-promo__btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(16,40,56,0.2);}
+.bd-root .bd-promo__btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(10,40,80,0.2);}
 .bd-root .bd-promo__btn--wa{background:#25D366;color:var(--sea-deep);}
 .bd-root .bd-promo__btn--email{background:var(--sea-deep);color:var(--ivory);}
 .bd-root .bd-promo__btn--modulo{background:transparent;color:var(--sea-deep);border-color:var(--sea-deep);}
@@ -4134,7 +4081,7 @@ const STYLES = `
 }
 .bd-promofascia__testo{
   margin:0;display:flex;align-items:center;gap:20px;max-width:660px;
-  font-family:'Fraunces',serif;font-weight:400;font-size:clamp(19px,2.1vw,25px);line-height:1.3;
+  font-family:'Marcellus',serif;font-weight:400;font-size:clamp(19px,2.1vw,25px);line-height:1.3;
 }
 @media (max-width:640px){
   .bd-promofascia{padding:32px 22px;}
@@ -4149,7 +4096,7 @@ const STYLES = `
 .bd-form__promo{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;
   margin:-18px 0 0;padding:20px 22px;background:var(--white);
-  border:1px solid rgba(205,179,136,0.8);border-left:4px solid var(--sand);border-radius:2px;
+  border:1px solid rgba(193,159,100,0.8);border-left:4px solid var(--sand);border-radius:2px;
 }
 .bd-form__promo p{margin:0;font-size:15px;line-height:1.55;color:var(--sea-deep);max-width:34ch;}
 
@@ -4157,7 +4104,7 @@ const STYLES = `
 .bd-footer__promo{margin:16px 0 0;font-size:14px;line-height:1.7;color:var(--sea-deep);}
 .bd-footer__promolink{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px;}
 .bd-root .bd-footer__promolink a{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
-.bd-root .bd-footer__contatto{text-decoration:underline;text-decoration-color:rgba(105,98,79,0.35);text-underline-offset:3px;}
+.bd-root .bd-footer__contatto{text-decoration:underline;text-decoration-color:rgba(74,84,104,0.35);text-underline-offset:3px;}
 .bd-root .bd-footer__contatto:hover{color:var(--sea-deep);}
 
 /* Fra tablet e computer piccolo lo spazio dell'intestazione è poco: il menu
@@ -4207,7 +4154,7 @@ const STYLES = `
   position:fixed;left:20px;right:20px;bottom:20px;z-index:200;
   max-width:640px;margin:0 auto;
   background:var(--ivory);border:1px solid var(--line);border-radius:2px;
-  box-shadow:0 20px 50px rgba(16,40,56,0.22);
+  box-shadow:0 20px 50px rgba(10,40,80,0.22);
   padding:22px 24px;
   display:flex;flex-direction:column;gap:16px;
 }
@@ -4219,6 +4166,165 @@ const STYLES = `
 @media (max-width:860px){
   .bd-cookiebanner{bottom:calc(150px + env(safe-area-inset-bottom));}
 }
+
+/* ---------------- Ritocchi alle sezioni di servizio ----------------
+   Dicembre 2026, con il nuovo logo: testi piu' leggibili (niente peso 300,
+   niente maiuscoletto spaziato), stessi colori e stessa curva ovunque. */
+
+/* Intestazione */
+.bd-header::before{background:linear-gradient(180deg, rgba(10,40,80,0.62) 0%, rgba(10,40,80,0.30) 60%, rgba(10,40,80,0) 100%);}
+.bd-header--solid{background:rgba(251,247,239,0.96);}
+.bd-logo__img,.bd-header--solid .bd-logo__img{height:50px;}
+.bd-nav--desktop{font-size:15px;letter-spacing:0;text-transform:none;gap:26px;}
+.bd-langswitch{font-size:13px;letter-spacing:0;gap:7px;}
+.bd-langswitch a{opacity:0.78;}
+.bd-header--solid .bd-btn--primary{background:var(--sea-deep);color:var(--ivory);}
+.bd-burger span,.bd-burger span::before,.bd-burger span::after{height:2px;}
+.bd-mobilemenu a{font-size:17px;}
+.bd-mobilemenu.is-open{padding-bottom:24px;max-height:calc(100vh - 56px);overflow-y:auto;box-shadow:0 24px 40px rgba(10,40,80,0.18);}
+.bd-root .bd-mobilemenu .bd-btn{display:flex;margin:22px 22px 0;width:auto;padding:17px;}
+@media (max-width:760px){.bd-mobilemenu a{padding:15px 22px;}}
+@media (max-width:860px){.bd-logo__img,.bd-header--solid .bd-logo__img{height:40px;}}
+@media (max-width:480px){
+  .bd-header .bd-logo__img,.bd-header--solid .bd-logo__img{height:36px;}
+  .bd-header__inner{gap:10px;}
+  .bd-header__right{gap:16px;}
+  .bd-langswitch{gap:9px;}
+  .bd-langswitch span{display:none;}
+}
+@media (max-width:380px){.bd-logo__img,.bd-header--solid .bd-logo__img{height:33px;}.bd-header__right{gap:12px;}}
+@media (max-width:350px){
+  .bd-header .bd-logo__img,.bd-header--solid .bd-logo__img{height:27px;}
+  .bd-header__inner,.bd-header--solid .bd-header__inner{padding-left:16px;padding-right:16px;}
+  .bd-langswitch{gap:7px;font-size:12.5px;}
+}
+@media (max-width:480px){.bd-btn{white-space:normal;text-align:center;}}
+
+/* Fasce "prenota diretto" */
+.bd-promofascia{background:var(--sand);padding:44px 32px;}
+.bd-promofascia__testo{font-size:clamp(23px,2.4vw,31px);line-height:1.25;text-wrap:balance;}
+.bd-root .bd-promo__btn{padding:15px 28px 15px 20px;font-size:16px;letter-spacing:0;text-transform:none;border-radius:var(--curva);}
+.bd-root .bd-promo__btn:hover{transform:none;box-shadow:none;filter:brightness(1.08);}
+.bd-promofascia .bd-promo__btn--wa{background:var(--sea-deep);color:var(--white);}
+.bd-promofascia .bd-promo__btn--email,.bd-promofascia .bd-promo__btn--modulo{background:transparent;color:var(--sea-deep);border:1.5px solid var(--sea-deep);}
+
+@media (max-width:640px){.bd-promofascia{padding:36px 22px;}}
+
+/* Cosa trovi in casa */
+.bd-amen{padding:clamp(80px,10vw,140px) 32px;}
+.bd-amen__inner,.bd-faq__inner,.bd-promofascia__inner,.bd-footer__top,.bd-footer__grid,.bd-footer__bottom{max-width:1216px;}
+.bd-amen__subtitle{font-weight:400;font-size:28px;line-height:1.2;}
+.bd-amen__beds{margin-top:0;}
+.bd-amen__bedrow{grid-template-columns:repeat(4,1fr);gap:14px;}
+.bd-bed{background:var(--sea-deep);border:0;padding:24px 22px;gap:8px;}
+.bd-bed__room{font-family:'Marcellus',serif;font-size:23px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--sand);}
+.bd-bed__detail{font-size:16px;color:var(--white);}
+.bd-bed__places{font-family:'Inter',sans-serif;font-size:15px;color:rgba(255,255,255,0.8);margin-top:auto;}
+.bd-amen__grid{gap:48px 40px;margin-top:64px;padding-top:0;border-top:0;}
+.bd-amen__grouptitle{font-family:'Marcellus',serif;font-size:24px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--sea-deep);margin:0 0 14px;padding-top:16px;border-top:2px solid var(--oro);}
+.bd-amen__group li{font-size:16px;font-weight:400;padding-left:0;}
+.bd-amen__group li::before{content:none;}
+.bd-amen__family{margin-top:64px;border-left:0;border-radius:var(--curva);padding:44px 120px 44px 44px;}
+.bd-amen__family p{font-size:17px;font-weight:400;}
+.bd-amen__rules{margin-top:64px;padding-top:0;border-top:0;}
+.bd-amen__rules dt{width:150px;font-size:16px;letter-spacing:0;text-transform:none;}
+.bd-amen__rules dd{font-size:16px;font-weight:400;}
+@media (max-width:900px){.bd-amen__bedrow{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:600px){
+  .bd-amen{padding:72px 22px;}
+  .bd-bed{padding:18px 16px;}
+  .bd-bed__room{font-size:20px;}
+  .bd-bed__detail{font-size:15px;}
+  .bd-amen__grid{gap:30px;margin-top:44px;padding-top:0;}
+  .bd-amen__group ul{display:block;columns:2;column-gap:18px;}
+  .bd-amen__group li{font-size:15px;break-inside:avoid;padding-bottom:9px;}
+  .bd-amen__family{margin:44px 0 0 -22px;padding:32px 64px 32px 22px;border-radius:2px 120px 120px 2px;}
+  .bd-amen__rules{margin-top:44px;}
+  .bd-amen__rules dt{width:118px;font-size:15px;}
+  .bd-amen__rules dd{font-size:15px;}
+}
+
+/* Mappa e dintorni */
+@media (max-width:900px){.bd-map{padding:0 22px;}}
+.bd-map__address,.bd-map__dist-label{font-weight:400;font-size:16px;}
+.bd-map__dist-value{font-size:34px;}
+.bd-map__open,.bd-map__cta{font-size:16px;letter-spacing:0;text-transform:none;font-weight:600;}
+.bd-map__privacy{font-size:13.5px;font-weight:400;opacity:1;}
+.bd-explore{margin-top:clamp(80px,10vw,140px);}
+.bd-explore__grid{gap:40px 18px;}
+.bd-explore__img{margin-bottom:16px;}
+.bd-explore__card h4{font-size:25px;font-weight:400;line-height:1.2;}
+.bd-explore__card p{font-size:15.5px;font-weight:400;line-height:1.5;}
+.bd-explore__link{font-size:15px;letter-spacing:0;color:var(--sea);}
+@media (max-width:900px){
+  .bd-explore{padding:0 22px;}
+  .bd-explore__grid{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 -22px;padding:0 22px 8px;scroll-padding-inline:22px;
+  }
+  .bd-explore .bd-explore__card{flex:0 0 66%;scroll-snap-align:start;}
+}
+
+/* Pagina ospiti: in basso lascia il posto alle onde della sezione Prenota */
+.bd-ospiti{border-top:0;padding:72px 32px clamp(130px,14vw,210px);}
+.bd-ospiti__inner{max-width:1216px;}
+@media (max-width:640px){.bd-ospiti{padding:60px 22px 124px;}}
+
+/* Prenota */
+.bd-booking__inner{max-width:820px;}
+.bd-booking__ctas{gap:14px;}
+.bd-booking__alt{font-size:15.5px;letter-spacing:0;text-transform:none;color:rgba(255,255,255,0.8);}
+.bd-booking__ota{font-size:17px;}
+
+/* Domande: titolo a sinistra, risposte a destra */
+.bd-faq{padding:clamp(80px,10vw,140px) 32px;}
+.bd-faq__list{margin-top:0;}
+.bd-faq__item summary{font-size:18px;}
+.bd-faq__sign::before,.bd-faq__sign::after{background:var(--oro);height:2.5px;}
+.bd-faq__answer p{font-size:16.5px;font-weight:400;line-height:1.7;}
+.bd-faq .bd-faq__more{font-size:15.5px;letter-spacing:0;text-transform:none;}
+@media (min-width:960px){
+  .bd-faq__inner{display:grid;grid-template-columns:0.8fr 1.2fr;gap:80px;align-items:start;}
+  .bd-faq .bd-section-head{position:sticky;top:120px;}
+}
+@media (max-width:600px){.bd-faq{padding:72px 22px;}.bd-faq__item summary{font-size:17px;}}
+
+/* Calendario e modulo: un'unica zona azzurra */
+.bd-cal{background:var(--ivory-2);padding:clamp(80px,9vw,120px) 32px 24px;}
+.bd-cal__inner{max-width:920px;}
+.bd-cal__titolo{font-size:24px;font-weight:400;}
+.bd-cal__legenda,.bd-cal__intestazione{font-size:14px;letter-spacing:0;}
+.bd-cal__g,.bd-cal button.bd-cal__g{font-size:15.5px;border-color:transparent;}
+.bd-cal button.bd-cal__g--occupata,.bd-cal__g--occupata{background-color:#D8E2E9;}
+.bd-cal__freccia{border-radius:var(--curva);padding:12px 18px 12px 14px;}
+.bd-cal__freccia:first-child{border-radius:999px 2px 2px 999px;padding:12px 14px 12px 18px;}
+.bd-cal__guida,.bd-cal__avviso{font-size:16px;}
+.bd-cal__riepilogo{font-size:25px;}
+.bd-form{border-top:0;padding:clamp(56px,7vw,90px) 32px clamp(80px,10vw,130px);}
+.bd-form__inner{max-width:920px;}
+.bd-field > span{font-size:15.5px;letter-spacing:0;text-transform:none;color:var(--sea-deep);}
+.bd-form input[type=text],.bd-form input[type=email],.bd-form input[type=date],.bd-form select,.bd-form textarea{font-size:16px;padding:15px 14px;}
+.bd-form__consent{font-size:15px;font-weight:400;}
+.bd-form__promo{border:0;margin:0;}
+.bd-form__promo p{font-size:16.5px;}
+@media (max-width:700px){.bd-cal{padding:72px 22px 16px;}.bd-form{padding:48px 22px 72px;}}
+
+/* Footer */
+.bd-footer{background:var(--sea-deep);color:var(--white);border-top:0;padding-top:clamp(72px,8vw,110px);}
+.bd-logo--footer{height:92px;margin:0 0 24px -4px;}
+.bd-footer__tagline{font-size:22px;font-style:normal;color:var(--white);}
+.bd-footer__promo{color:rgba(255,255,255,0.86);font-size:16px;}
+.bd-footer__grid{color:rgba(255,255,255,0.86);font-size:16px;font-weight:400;border-color:rgba(255,255,255,0.22);}
+.bd-footer__title{font-family:'Marcellus',serif;font-size:21px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--sand);}
+.bd-root .bd-footer__contatto,.bd-root .bd-footer__contatto:hover{color:var(--white);text-decoration-color:rgba(255,255,255,0.5);}
+.bd-footer__bottom,.bd-footer__totop,.bd-footer__totop:hover{color:rgba(255,255,255,0.8);font-size:14.5px;}
+@media (max-width:700px){.bd-logo--footer{height:72px;}}
+
+/* Barra fissa sul telefono e avviso cookie */
+.bd-stickycta{background:rgba(251,247,239,0.97);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+.bd-stickycta button{text-transform:none;letter-spacing:0;font-size:17px;font-weight:600;border-radius:var(--curva);}
+.bd-cookiebanner p{font-size:14.5px;font-weight:400;}
+.bd-cookiebanner .bd-btn--primary{background:var(--sea-deep);color:var(--ivory);}
 `;
 
 /* ------------------------------------ APP ------------------------------------------ */

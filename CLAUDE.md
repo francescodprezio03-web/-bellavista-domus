@@ -23,6 +23,27 @@ messaggio di errore invece delle date.
 - Nessun test runner, nessun linter configurato.
 - Deploy come sito statico (Netlify/Vercel) — vedi `README.md` per i passi.
 
+## Grafica (dicembre 2026)
+
+Tutto il sito prende colori, carattere e forme dal **nuovo logo** (la B con sole
+e onde). Direzione scelta da Francesco fra quattro proposte: elegante e adulta;
+ha scartato quelle illustrate o molto colorate ("siti per bambini").
+
+- **Home**: `STYLES` in `src/App.jsx`. Colori nelle variabili in cima; `--curva`
+  e' la forma della B (dritta a sinistra, tonda a destra) di pulsanti e foto
+  principali; il componente `Onde` separa le sezioni. Titoli in **Marcellus**
+  (un solo peso: mai grassetto ne' corsivo), testi in Inter, mai sotto i 14px.
+- **Guide, pagine ospiti, privacy** (55 file): `public/css/tema.css`, caricato
+  dopo lo `<style>` di ogni pagina, che ne corregge l'aspetto. Una pagina nuova
+  deve avere anche quel `<link>`.
+- **Logo**: `public/branding/logo-scuro.svg` (fondi chiari) e `logo-chiaro.svg`
+  (foto e fondi blu). I vecchi PNG `logo-*` non sono piu' usati.
+- `hero-luce.jpg` e' lo scatto di `hero.jpg` ritagliato sul mare e schiarito.
+- Niente filigrane sulle foto del sito e niente file di icone nella striscia dei
+  punti di forza: decisioni di dicembre 2026.
+- Dove le note piu' sotto parlano di Fraunces, sabbia o `logo-header`, vale
+  quanto scritto qui.
+
 ## Dove si modifica cosa
 
 - **`index.html`** (home italiana, `/`), **`en/index.html`** (`/en/`),
