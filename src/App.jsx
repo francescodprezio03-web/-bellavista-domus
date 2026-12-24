@@ -3229,7 +3229,7 @@ function StickyCta({ t, go }) {
 /* ------------------------------------ STYLES --------------------------------------- */
 
 const STYLES = `
-@import url('/fonts/fonts.css');
+@import url('/fonts/fonts.css?v=2');
 
 :root{
   --ivory:#FBF7EF;       /* fondo del logo */
