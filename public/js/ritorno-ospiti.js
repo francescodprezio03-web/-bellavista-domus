@@ -16,7 +16,8 @@
     en: ['/ospiti-en.html#guide', '← Back to the guest page'],
     fr: ['/ospiti-fr.html#guide', '← Retour à la page voyageurs'],
     de: ['/ospiti-de.html#guide', '← Zurück zur Gästeseite'],
-    es: ['/ospiti-es.html#guide', '← Volver a la página de huéspedes']
+    es: ['/ospiti-es.html#guide', '← Volver a la página de huéspedes'],
+    pl: ['/ospiti-pl.html#guide', '← Wróć do strony dla gości']
   };
   var r = RITORNO[document.documentElement.lang] || RITORNO.it;
 
