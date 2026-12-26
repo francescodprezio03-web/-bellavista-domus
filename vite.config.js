@@ -25,6 +25,8 @@ export default defineConfig({
         mainDe: resolve(__dirname, "de/index.html"),
         // Spagnolo (ottobre 2026): stesso schema.
         mainEs: resolve(__dirname, "es/index.html"),
+        // Polacco (dicembre 2026): stesso schema.
+        mainPl: resolve(__dirname, "pl/index.html"),
         torreAMare: resolve(__dirname, "torre-a-mare.html"),
         torreAMareEn: resolve(__dirname, "torre-a-mare-en.html"),
         polignanoAMare: resolve(__dirname, "polignano-a-mare.html"),
@@ -72,12 +74,23 @@ export default defineConfig({
         castellanaEs: resolve(__dirname, "grotte-di-castellana-es.html"),
         materaEs: resolve(__dirname, "matera-es.html"),
         valleDItriaEs: resolve(__dirname, "valle-d-itria-es.html"),
-        // Pagina per gli ospiti che hanno già prenotato, in cinque lingue.
+        // Guide in polacco (dicembre 2026): stesso schema -en.
+        torreAMarePl: resolve(__dirname, "torre-a-mare-pl.html"),
+        polignanoAMarePl: resolve(__dirname, "polignano-a-mare-pl.html"),
+        monopoliPl: resolve(__dirname, "monopoli-pl.html"),
+        bariPl: resolve(__dirname, "bari-pl.html"),
+        alberobelloPl: resolve(__dirname, "alberobello-pl.html"),
+        comeArrivarePl: resolve(__dirname, "come-arrivare-pl.html"),
+        castellanaPl: resolve(__dirname, "grotte-di-castellana-pl.html"),
+        materaPl: resolve(__dirname, "matera-pl.html"),
+        valleDItriaPl: resolve(__dirname, "valle-d-itria-pl.html"),
+        // Pagina per gli ospiti che hanno già prenotato, in sei lingue.
         ospiti: resolve(__dirname, "ospiti.html"),
         ospitiEn: resolve(__dirname, "ospiti-en.html"),
         ospitiFr: resolve(__dirname, "ospiti-fr.html"),
         ospitiDe: resolve(__dirname, "ospiti-de.html"),
         ospitiEs: resolve(__dirname, "ospiti-es.html"),
+        ospitiPl: resolve(__dirname, "ospiti-pl.html"),
       },
     },
   },

@@ -1,6 +1,6 @@
 # Bellavista Domus — contesto del progetto
 
-Sito vetrina (one-page, IT/EN/FR/DE/ES) per una casa vacanze a Torre a Mare (Bari),
+Sito vetrina (one-page, IT/EN/FR/DE/ES/PL) per una casa vacanze a Torre a Mare (Bari),
 Puglia. React + Vite: contenuti e SEO sono dati statici dentro il repo,
 pubblicato come sito statico (build in `dist/`).
 
@@ -33,7 +33,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   e' la forma della B (dritta a sinistra, tonda a destra) di pulsanti e foto
   principali; il componente `Onde` separa le sezioni. Titoli in **Marcellus**
   (un solo peso: mai grassetto ne' corsivo), testi in Inter, mai sotto i 14px.
-- **Guide, pagine ospiti, privacy** (55 file): `public/css/tema.css`, caricato
+- **Guide, pagine ospiti, privacy** (66 file): `public/css/tema.css`, caricato
   dopo lo `<style>` di ogni pagina, che ne corregge l'aspetto. Una pagina nuova
   deve avere anche quel `<link>`.
 - **Logo**: `public/branding/logo-scuro.svg` (fondi chiari) e `logo-chiaro.svg`
@@ -47,8 +47,8 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
 ## Dove si modifica cosa
 
 - **`index.html`** (home italiana, `/`), **`en/index.html`** (`/en/`),
-  **`fr/index.html`** (`/fr/`), **`de/index.html`** (`/de/`) ed
-  **`es/index.html`** (`/es/`) — cinque pagine HTML che servono **la stessa applicazione
+  **`fr/index.html`** (`/fr/`), **`de/index.html`** (`/de/`),
+  **`es/index.html`** (`/es/`) e **`pl/index.html`** (`/pl/`) — sei pagine HTML che servono **la stessa applicazione
   React**: è l'attributo `lang` dell'`<html>` a decidere quale lingua
   mostrare (`src/main.jsx` lo legge e lo passa ad `App` come prop `lang`).
   Ognuna contiene i propri tag per motori di ricerca e anteprime social:
@@ -58,9 +58,9 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   preload dell'hero, favicon. **Sono deliberatamente duplicate**: è ciò che
   dà all'inglese un indirizzo indicizzabile invece di un interruttore che
   spariva al ricaricamento. Se si modifica un tag SEO in una, va aggiornato
-  anche nelle altre quattro.
+  anche nelle altre cinque.
   Ogni pagina del sito dichiara le sue versioni con `<link rel="alternate"
-  hreflang>` (it, en, fr, de, es, x-default verso l'italiano), e le stesse
+  hreflang>` (it, en, fr, de, es, pl, x-default verso l'italiano), e le stesse
   coppie sono ripetute in `public/sitemap.xml`. **Aggiungere una lingua**
   significa toccare: la nuova cartella con il suo `index.html` (e la voce
   `mainXx` in `vite.config.js`), `translations.<lang>` e `HOME_LINGUE` in
@@ -77,6 +77,13 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   va a capo (norma della RAE), e le date si scrivono "12 de junio de 2027" grazie alla
   chiave facoltativa `calendario.preposizioneData`. Le guide spagnole sono
   state generate copiando struttura, CSS e immagini dalla versione inglese.
+  Il **polacco** (dicembre 2026) segue lo stesso schema: si dà del "ty",
+  evitando le forme che cambiano fra maschile e femminile; testi tradotti
+  dall'italiano, trattino medio (–) e virgolette „…”. La home polacca
+  precarica anche i file `latin-ext` dei due font, dove stanno le lettere
+  come ą, ę, ł, ś. In `App.jsx` servono due chiavi in più nel calendario:
+  `mesiData` (il mese al genitivo nelle date: "12 czerwca 2027") e
+  `nottiPoche` ("noce", usata per 2, 3, 4, 22... notti).
 - **`src/App.jsx`** — un unico file che contiene tutto il sito:
   - `CONFIG` in cima al file: link di prenotazione (Booking.com/Airbnb),
     dati della struttura (nome, località, ospiti/camere/bagni, CIS/CIN,
@@ -85,7 +92,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
     scheda Google). **Le coordinate in `CONFIG.maps` vanno tenute allineate
     al blocco `geo` del JSON-LD in `index.html`**: sono due copie dello
     stesso dato, una per la mappa in pagina e una per i motori di ricerca.
-  - `translations` (it, en, fr, de, es): tutti i testi del sito nelle cinque lingue.
+  - `translations` (it, en, fr, de, es, pl): tutti i testi del sito nelle sei lingue.
   - Componenti di sezione (Header, Hero, Intro, Features, House, Gallery,
     Location, MapCard, Booking, Footer, CookieBanner, WhatsAppButton,
     StickyCta).
@@ -147,8 +154,8 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
        ingannevole (Codice del Consumo, art. 21 c. 1 lett. d). Va scritto
        **ovunque insieme e identico**: `translations.*.promo`,
        `booking.text`, `form.doneText`, `whatsapp.message`/`aria`, la FAQ in
-       pagina **e** nel JSON-LD delle cinque home, le meta/og/twitter
-       description delle cinque home, le 45 guide e le 5 pagine ospiti
+       pagina **e** nel JSON-LD delle sei home, le meta/og/twitter
+       description delle sei home, le 54 guide e le 6 pagine ospiti
        (riquadri, messaggi precompilati, pulsante WhatsApp). Per verificare
        che non ne sia rimasta traccia: cercare "25%", "25&nbsp;%",
        "25\u00a0%", "%2025" (nei link precompilati), "−25", "sconto",
@@ -233,7 +240,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
     niente JavaScript, accessibili da tastiera, e il testo resta nell'HTML
     anche a fisarmonica chiusa, quindi leggibile da motori di ricerca e
     assistenti AI. **Le risposte in `translations.<lang>.faq.items` devono
-    restare identiche al blocco JSON-LD `FAQPage` nelle cinque home**: sono
+    restare identiche al blocco JSON-LD `FAQPage` nelle sei home**: sono
     due copie dello stesso testo, e dichiarare a Google qualcosa di diverso
     da quanto mostri in pagina è una violazione delle sue linee guida.
     (Nota: dal 7 maggio 2026 Google non mostra più i risultati arricchiti
@@ -302,7 +309,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   1. i file in `public/images/`
   2. l'elenco `VARIANTI_IMMAGINI` in `src/App.jsx` (non tutte le foto hanno
      le stesse larghezze: quelle già piccole non vengono ingrandite)
-  3. il `<link rel="preload">` dell'hero nelle cinque home, che deve elencare
+  3. il `<link rel="preload">` dell'hero nelle sei home, che deve elencare
      le stesse varianti — se puntasse al JPEG, il browser scaricherebbe
      quello **e poi** la variante WebP, cioè il doppio
   Il valore di `sizes` passato a ogni `PhotoSlot` dice al browser quanto
@@ -366,13 +373,13 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   `public/site.webmanifest`. Il vecchio `public/favicon.svg` non è più
   citato da nessuna pagina.
 - **`public/privacy.html`**, **`privacy-en.html`**, **`privacy-fr.html`**,
-  **`privacy-de.html`**, **`privacy-es.html`** — informativa privacy statica
-  nelle cinque lingue,
+  **`privacy-de.html`**, **`privacy-es.html`**, **`privacy-pl.html`** — informativa privacy statica
+  nelle sei lingue,
   con hreflang reciproci e `noindex` (per questo non sono in sitemap). Il
   29 settembre 2026 il testo è stato aggiornato per la prenotazione diretta
   (finalità "gestire la prenotazione e il soggiorno", WhatsApp Ireland come
   titolare autonomo del servizio di messaggistica) e il codice regionale
-  corretto da un inesistente "CIR" al **CIS**: le cinque versioni vanno
+  corretto da un inesistente "CIR" al **CIS**: le sei versioni vanno
   tenute allineate, e un cambio di strumenti o di finalità va riportato in
   tutte. Il footer (`Footer` in `App.jsx`)
   sceglie l'URL giusto tramite `t.footer.privacyUrl` — non aggiungere mai
@@ -397,7 +404,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   la Puglia" (`Location` in `App.jsx`, tramite `link`/`linkLabel` su ogni
   voce di `translations.<lang>.location.places` — le voci in `it` puntano
   alle pagine italiane, quelle in `en` alle pagine `-en.html`, e così
-  `fr` → `-fr.html`, `de` → `-de.html`, `es` → `-es.html`). A
+  `fr` → `-fr.html`, `de` → `-de.html`, `es` → `-es.html`, `pl` → `-pl.html`). A
   differenza di `public/privacy.html`, queste pagine vivono in root
   perché sono registrate come entry point separati in `vite.config.js`
   (`build.rollupOptions.input`) — ogni nuova pagina guida (e la sua
@@ -408,15 +415,15 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   pagina c'è un blocco `<nav class="morelinks">` con le altre quattro guide.
   Regola ferrea: **una pagina italiana linka solo pagine italiane, una
   inglese solo pagine `-en.html`, una francese solo `-fr.html`, una tedesca
-  solo `-de.html`, una spagnola solo `-es.html`** — mai incroci di lingua (le uniche eccezioni sono gli
+  solo `-de.html`, una spagnola solo `-es.html`, una polacca solo `-pl.html`** — mai incroci di lingua (le uniche eccezioni sono gli
   hreflang e i selettori di lingua). Lo stesso vale per i ritorni alla
-  homepage: `/`, `/en/`, `/fr/`, `/de/`, `/es/`. Nei link `.maplink` l'`aria-label`
+  homepage: `/`, `/en/`, `/fr/`, `/de/`, `/es/`, `/pl/`. Nei link `.maplink` l'`aria-label`
   finisce con "su Google Maps", "on Google Maps", "sur Google Maps" o "auf
   Google Maps" secondo la lingua.
   **Versioni francese, tedesca e spagnola delle guide** (`<slug>-fr.html`,
   `<slug>-de.html`, settembre 2026; `<slug>-es.html`, ottobre 2026): stessa struttura della versione
   inglese, testi tradotti dall'italiano. Una modifica di contenuto a una
-  guida va riportata nelle cinque lingue.
+  guida va riportata nelle sei lingue.
   **I due ritorni alla homepage non sono equivalenti.** Il logo
   (`class="logo"`) punta alla cima (`/` o `/en/`), come ci si aspetta da un
   logo. Il link "Torna al sito" (`class="back"`, presente due volte per
@@ -481,7 +488,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   `faq.items` — il link sta fuori dal testo della risposta perché quel
   testo finisce identico nel JSON-LD, dove un tag HTML non avrebbe senso.
 - **`ospiti.html`**, **`ospiti-en.html`**, **`ospiti-fr.html`**,
-  **`ospiti-de.html`**, **`ospiti-es.html`** (root) — la **pagina per chi ha già prenotato**: il
+  **`ospiti-de.html`**, **`ospiti-es.html`**, **`ospiti-pl.html`** (root) — la **pagina per chi ha già prenotato**: il
   link che Francesco manda agli ospiti. Benvenuto, informazioni pratiche
   (check-in/out, parcheggio, fumo, feste, imposta di soggiorno; la cauzione
   non si chiede più, da settembre 2026),
@@ -497,11 +504,11 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   soggiorno": la pagina la apre anche chi non ha ancora prenotato.
   **Ritorno dalle guide**: la pagina ospiti collega le guide con
   `#da-ospiti` in fondo all'indirizzo; `public/js/ritorno-ospiti.js`
-  (incluso in tutte le 45 guide) in quel caso fa puntare i "Torna al sito"
+  (incluso in tutte le 54 guide) in quel caso fa puntare i "Torna al sito"
   a `ospiti*.html#guide` nella stessa lingua e passa il segnale ai link
   verso le altre guide. Una guida nuova deve includere lo stesso script.
 - **`public/robots.txt`**, **`public/sitemap.xml`** — SEO tecnico. La
-  sitemap elenca 55 indirizzi (11 pagine × 5 lingue) con i rispettivi
+  sitemap elenca 66 indirizzi (11 pagine × 6 lingue) con i rispettivi
   hreflang.
 - **`netlify.toml`** (root) — non tocca build/publish (quelli restano
   nelle impostazioni del sito su Netlify o nel drag&drop manuale di
@@ -521,7 +528,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   2. **Nessuno script scritto dentro le pagine** (`<script>...codice...</script>`):
      la CSP li blocca. Il codice va in un file in `public/js/` e si carica
      con `src=`. Oggi ce ne sono due: `public/js/consenso.js` (Consent Mode
-     e caricamento di gtag.js dopo il consenso, nelle cinque home, senza
+     e caricamento di gtag.js dopo il consenso, nelle sei home, senza
      `async`) e `public/js/anno.js` (l'anno nel footer di guide e privacy). I blocchi JSON-LD (`type="application/ld+json"`) non
      sono script eseguibili e restano nelle pagine.
   `style-src` contiene `'unsafe-inline'` perché tutto il CSS vive in
@@ -536,7 +543,7 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
   file copre tutti gli spessori e, per Fraunces, la dimensione ottica.
   `fonts.css` li dichiara e ogni pagina lo richiama con
   `@import url('/fonts/fonts.css');` in cima al proprio CSS (nelle home, in
-  cima a `STYLES`). Le cinque home precaricano `inter-latin.woff2` e
+  cima a `STYLES`). Le sei home precaricano `inter-latin.woff2` e
   `fraunces-latin.woff2` con `<link rel="preload">`: **se cambiano i nomi
   dei file, vanno aggiornati anche quei preload**. Non tornare mai a
   `fonts.googleapis.com`.
@@ -548,8 +555,8 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
 - Capienza: fino a 9 ospiti, 4 camere da letto (la quarta, al piano terra,
   con divano letto matrimoniale), 2 bagni. Da dicembre 2026 (prima 7 ospiti
   in 3 camere). Compare in `CONFIG.property` (`guests`, `bedrooms`), nei
-  letti e nelle FAQ delle cinque lingue, nel JSON-LD (`numberOfRooms`,
-  `numberOfBedrooms`, `occupancy`), nelle meta description delle cinque
+  letti e nelle FAQ delle sei lingue, nel JSON-LD (`numberOfRooms`,
+  `numberOfBedrooms`, `occupancy`), nelle meta description delle sei
   home e nel secondo riquadro di prenotazione di guide e pagine ospiti.
   Lavatrice **e** lavasciuga, entrambe (dicembre 2026).
 - **CIS** (Regione Puglia, L.R. 57/2018): `BA07200691000078417`
@@ -566,9 +573,9 @@ ha scartato quelle illustrate o molto colorate ("siti per bambini").
 
 ## Convenzioni
 
-- Contenuti in cinque lingue: ogni testo visibile vive in
-  `translations.it`, `.en`, `.fr`, `.de` ed `.es` con la stessa struttura a
-  chiavi — se si aggiunge un testo, va aggiunto in tutte e cinque. (Chiavi
+- Contenuti in sei lingue: ogni testo visibile vive in
+  `translations.it`, `.en`, `.fr`, `.de`, `.es` e `.pl` con la stessa struttura a
+  chiavi — se si aggiunge un testo, va aggiunto in tutte e sei. (Chiavi
   facoltative solo di alcune lingue: `luogo` in fr/de/es per "Pouilles",
   "Apulien" e "Apulia"; `calendario.puntoGiorno` e `promo.separatoreData` in
   de per le date "12. Juni" e "12.06.2027"; `calendario.preposizioneData` in
@@ -628,7 +635,7 @@ silenzioso:
   la pagina.
 
 Aggiungendo una lingua va aggiornato anche l'elenco `PAGINE` in
-`scripts/prerender.mjs` (oggi it, en, fr, de, es).
+`scripts/prerender.mjs` (oggi it, en, fr, de, es, pl).
 
 ## Comandi utili
 

@@ -8,7 +8,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
    2) CONFIG.property      -> dati della struttura (nome, luogo, CIS/CIN, capienza)
    3) CONFIG.images        -> tutte le fotografie (oggi sono placeholder da Unsplash,
                                sostituiscile con gli URL delle tue foto reali)
-   4) translations          -> tutti i testi del sito (it, en, fr, de, es)
+   4) translations          -> tutti i testi del sito (it, en, fr, de, es, pl)
    Tutto il resto è impaginazione/stile e non richiede modifiche per aggiornare
    i contenuti.
 
@@ -473,7 +473,7 @@ const translations = {
        1. Se in futuro torna uno sconto, deve essere reale: un vantaggio di
           prezzo annunciato e non vero è pubblicità ingannevole (Codice del
           Consumo, art. 21 c. 1 lett. d). Va scritto qui, nelle FAQ (anche
-          nel JSON-LD delle cinque home), nelle meta description e nelle
+          nel JSON-LD delle sei home), nelle meta description e nelle
           guide, sempre uguale.
        2. Nessun testo invita a mandare dati di pagamento o documenti via
           email o WhatsApp. */
@@ -1693,6 +1693,306 @@ const translations = {
       accept: "Aceptar",
     },
   },
+  /* Polacco (dicembre 2026): si dà del "ty" come l'italiano dà del "tu",
+     evitando le forme che cambiano fra maschile e femminile. Testi tradotti
+     dall'italiano. Chiavi facoltative: nel calendario mesiData
+     (nelle date il mese va al genitivo: "12 czerwca 2027") e nottiPoche
+     (2, 3, 4, 22... "noce" invece di "nocy"); in promo separatoreData
+     ("12.06.2027"). */
+  pl: {
+    luogo: "Torre a Mare, Bari, Apulia",
+    nav: { home: "Start", house: "Dom", gallery: "Galeria", location: "Położenie", explore: "Okolice", contact: "Kontakt", ospiti: "Dla gości", book: "Zarezerwuj" },
+    topbar: { address: "Otwórz lokalizację w Mapach Google", phone: "Zadzwoń do Bellavista Domus", email: "Napisz do Bellavista Domus" },
+    hero: {
+      title: "Bellavista Domus",
+      subtitle: "Kilka kroków od morza.",
+      info: `Do ${CONFIG.property.guests} gości, ${CONFIG.property.bedrooms} sypialnie, ${CONFIG.property.bathrooms} łazienki`,
+      ctaPrimary: "Sprawdź dostępność",
+      ctaSecondary: "Poznaj dom",
+      scroll: "Przewiń",
+    },
+    intro: {
+      eyebrow: "Witamy",
+      title: "Twój pobyt nad Adriatykiem",
+      text: "Obudź się z widokiem na morze, zwolnij tempo i odkrywaj Apulię po swojemu. Bellavista Domus to prywatny dom wakacyjny dla rodzin i grup, które szukają przestrzeni, wygody i morza na wyciągnięcie ręki.",
+    },
+    features: [
+      { title: "10 m od morza", desc: "Ogólnodostępna plaża dwa kroki od drzwi." },
+      { title: `Do ${CONFIG.property.guests} gości`, desc: "Przestrzeń dla rodzin i większych grup." },
+      { title: `${CONFIG.property.bedrooms} sypialnie`, desc: "Prywatność i wygoda dla każdego." },
+      { title: `${CONFIG.property.bathrooms} łazienki`, desc: "Wygodne i praktyczne dla całej grupy." },
+      { title: "Prywatny parking", desc: "Dwa miejsca tylko dla gości, bez zmartwień." },
+      { title: "Na świeżym powietrzu", desc: "Balkony i miejsce do grillowania." },
+    ],
+    house: {
+      eyebrow: "Obiekt",
+      title: "Dom",
+      text: "Bellavista Domus to cały dom na wyłączność, stworzony z myślą o tych, którzy chcą spędzić czas w Apulii z rodziną lub grupą przyjaciół, nie rezygnując z przestrzeni i prywatności.",
+      items: {
+        living: "Salon",
+        bedroom: "Sypialnie",
+        kitchen: "W pełni wyposażona kuchnia",
+        bathroom: "Łazienki",
+        balcony: "Balkony",
+        outdoor: "Przestrzeń na zewnątrz",
+        parking: "Prywatny parking",
+      },
+    },
+    gallery: { eyebrow: "Zdjęcia", title: "Galeria" },
+    testimonial: {
+      title: "Co mówią goście",
+      translationLabel: "Przeczytaj tłumaczenie na polski",
+      note: "Prawdziwe opinie gości, którzy się tu zatrzymali, przytoczone w całości z platform, na których rezerwowali. Każda zawiera link do strony domu na Airbnb lub Booking.com, gdzie można przeczytać oryginał.",
+      reviews: [
+        { platform: "airbnb", author: "Rosa", when: "październik 2026", iso: "2026-10", stars: 5, rating: "Ocena 5 na 5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: "Bardzo przyjemny dom dla naszej 6-osobowej grupy.\nFrancesco przyjął nas bardzo serdecznie i bardzo szybko odpowiadał na nasze prośby. Gorąco polecam.",
+          source: "Przeczytaj na Airbnb" },
+        { platform: "airbnb", author: "Joro", when: "październik 2026", iso: "2026-10", stars: 5, rating: "Ocena 5 na 5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "Miejsce jest ciche i spokojne. Świetna lokalizacja. Gorąco polecam. Bez zastrzeżeń.",
+          source: "Przeczytaj na Airbnb" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "październik 2026", iso: "2026-10", stars: 5, rating: "Ocena 5 na 5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: "Późno zaczęliśmy szukać noclegu w Bari i nie mogliśmy znaleźć miejsca dla 5 osób z dwiema łazienkami i garażem blisko starego miasta; tak trafiliśmy na ogłoszenie Francesca; jego dom znajduje się około 8 km od centrum Bari, jakieś 10 minut samochodem. Mieliśmy wątpliwości, bo miał tylko 5 opinii, ale na miejscu się rozwiały. Francesco i Simona bardzo zadbali o nas przy przyjeździe i wyjeździe. Dom jest duży i myślę, że dlatego zameldowanie odbywa się osobiście, ze wskazówkami, których udziela Francesco. Spędziliśmy tu 4 dni, a Torre a Mare było naszą bazą do zwiedzania Bari, Alberobello i innych miasteczek w okolicy; miejsce okazało się idealne, żeby łatwo wyjeżdżać i wracać. Do domu trzeba dojechać samochodem; w pobliżu przejeżdża co prawda autobus, ale kursuje rzadko (nie korzystaliśmy z komunikacji publicznej). Dom Francesca był odpowiedni dla naszej rodzinnej grupy. Sypialnie są na piętrze i wszystkie mają wyjście na balkon.",
+          source: "Przeczytaj na Airbnb" },
+        { platform: "airbnb", author: "Neil", when: "wrzesień 2026", iso: "2026-09", stars: 5, rating: "Ocena 5 na 5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: "Spędziliśmy u Francesca pięć nocy. Był wspaniałym gospodarzem: przed przyjazdem napisał do nas ze wskazówkami i rekomendacjami, a na miejscu nas przywitał. Dom jest duży i przestronny, ma wszystko, czego potrzeba, łącznie z ekspresem do kawy. Francesco regularnie pisał, żeby sprawdzić, czy wszystko w porządku, i miło się z nim rozmawiało. Podsumowując: świetny pobyt.",
+          source: "Przeczytaj na Airbnb" },
+        { platform: "airbnb", author: "Renáta", when: "wrzesień 2026", iso: "2026-09", stars: 5, rating: "Ocena 5 na 5", title: null, lang: "en",
+          quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
+          translation: "Cudowne miejsce na pobyt – wszystko było idealne! Pokoje są ogromne i przestronne, z dużą częścią wspólną, która tworzy naprawdę ciepłą i przyjazną atmosferę. Dom ma też piękny ogród i duży taras, idealny do odpoczynku i podziwiania okolicy.\nKuchnia jest w pełni wyposażona, a cały dom lśni czystością i ma cudowną atmosferę. To uroczy dom nad morzem.\nPo przyjeździe czekał na nas też wspaniały pakiet powitalny, co było bardzo miłym gestem.\nFrancesco był niezwykle życzliwy, pomocny i uważny, i zawsze mogliśmy na niego liczyć, gdy czegoś potrzebowaliśmy.\nTo był fantastyczny pobyt i z całego serca polecamy to piękne miejsce! ❤️",
+          source: "Przeczytaj na Airbnb" },
+        { platform: "booking", author: "Angela", when: "wrzesień 2026", iso: "2026-09", score: "9/10", rating: "Ocena 9 na 10", title: "Fantastic!", lang: "en",
+          quote: "The villa was a perfect location for my needs,, close to family and a few steps from the sea. The host Francesco was amazing, very attentive and prompt\nIt's a perfect villa for a family, beautiful garden and very comfortable interior with a full kitchen , with all the amenities needed I will definitely be back.",
+          translation: "Fantastycznie!\nWilla była idealnie położona dla moich potrzeb, blisko rodziny i kilka kroków od morza. Gospodarz Francesco był niesamowity, bardzo troskliwy i szybko reagował.\nTo idealna willa dla rodziny, z pięknym ogrodem i bardzo wygodnym wnętrzem, w pełni wyposażoną kuchnią i wszystkimi potrzebnymi udogodnieniami. Na pewno tu wrócę.",
+          source: "Przeczytaj na Booking.com" },
+        { platform: "airbnb", author: "Gaetana", when: "sierpień 2026", iso: "2026-08", stars: 5, rating: "Ocena 5 na 5", title: null, lang: "it",
+          quote:
+            "Ci siamo trovati benissimo in 6, spazi ampi, casa completa di tutto e camere con aria condizionata, terrazzino esterno stupendo. Francesco è stato gentilissimo e disponibile per qualsiasi dubbio riguardo la casa e non solo. Ci è sembrato di essere a casa, con il vantaggio di essere a due passi dal mare. Consigliatissimo, spero di poterci tornare presto",
+          translation: "W szóstkę czuliśmy się tu świetnie: dużo przestrzeni, dom ze wszystkim, czego potrzeba, klimatyzowane sypialnie i przepiękny taras. Francesco był bardzo miły i chętnie odpowiadał na każde pytanie, nie tylko o dom. Czuliśmy się jak u siebie, a do tego dwa kroki od morza. Gorąco polecam, mam nadzieję, że uda mi się tu wkrótce wrócić.",
+          source: "Przeczytaj na Airbnb" },
+      ],
+    },
+    amenities: {
+      eyebrow: "Wyposażenie",
+      title: "Co znajdziesz w domu",
+      text: "Wszystko, czego potrzeba na tydzień z rodziną lub przyjaciółmi, bez robienia zakupów zaraz po przyjeździe.",
+      bedsTitle: "Miejsca do spania",
+      beds: [
+        { room: "Sypialnia 1", detail: "Łóżko małżeńskie", places: "2 osoby" },
+        { room: "Sypialnia 2", detail: "Łóżko małżeńskie", places: "2 osoby" },
+        { room: "Sypialnia 3", detail: "Szerokie łóżko jednoosobowe i łóżko piętrowe", places: "3 osoby" },
+        { room: "Sypialnia 4", detail: "Dwuosobowa rozkładana sofa", places: "2 osoby" },
+      ],
+      groups: [
+        {
+          title: "Kuchnia",
+          items: ["Piekarnik", "Frytkownica beztłuszczowa", "Zmywarka", "Lodówka z zamrażarką", "Ekspres do kawy", "Garnki i patelnie", "Talerze, szklanki, sztućce i kubki"],
+        },
+        {
+          title: "Klimatyzacja",
+          items: ["Klimatyzacja z funkcją grzania we wszystkich czterech sypialniach", "Klimatyzacja z funkcją grzania w salonie"],
+        },
+        {
+          title: "Łazienki i tekstylia",
+          items: ["Dwie łazienki, obie z prysznicem", "Pościel i ręczniki w cenie", "Pralka", "Pralkosuszarka", "Suszarka na pranie", "Suszarka do włosów", "Mydło"],
+        },
+        {
+          title: "Internet i TV",
+          items: ["Światłowodowe Wi-Fi do 500 Mb/s", "Telewizor w salonie z Netflixem i innymi serwisami streamingowymi"],
+        },
+        {
+          title: "Na zewnątrz",
+          items: ["Prywatny ogród", "Grill węglowy", "Ponad 12 miejsc siedzących przy kilku stołach", "Leżaki"],
+        },
+        {
+          title: "Parking",
+          items: ["Dwa prywatne, bezpłatne miejsca", "Miejsce na skutery i rowery", "Bezpłatne parkowanie także na ulicy"],
+        },
+      ],
+      familyTitle: "Dla rodzin",
+      familyText: "Krzesełko do karmienia, łóżeczko, barierki do łóżka i przewijak są dostępne bez dodatkowych opłat. Daj nam znać przy rezerwacji, a wszystko będzie gotowe na Twój przyjazd.",
+      rulesTitle: "Informacje praktyczne",
+      rules: [
+        { label: "Minimalny pobyt", value: "2 noce poza sezonem, 4 noce w sezonie" },
+        { label: "Sprzątanie końcowe", value: "149 €, doliczane do ceny pobytu" },
+        { label: "Zameldowanie", value: "od 15:00" },
+        { label: "Wymeldowanie", value: "do 11:00" },
+        { label: "Palenie", value: "dozwolone tylko na zewnątrz" },
+        { label: "Zwierzęta", value: "małe i średnie, za niewielką dopłatą do sprzątania" },
+        { label: "Imprezy", value: "niedozwolone" },
+      ],
+    },
+    location: {
+      eyebrow: "Gdzie jesteśmy",
+      title: "Morze tuż za progiem",
+      text: "Kilka kroków od Adriatyku Bellavista Domus oferuje autentyczny pobyt nad morzem w Torre a Mare, blisko Bari i tego, co w Apulii najlepsze.",
+      mapEyebrow: "Na mapie",
+      mapTitle: "Gdzie nas znaleźć",
+      mapShow: "Pokaż mapę",
+      mapPrivacy: "Po załadowaniu mapy Google otrzyma Twój adres IP.",
+      mapOpen: "Otwórz w Mapach Google",
+      distances: [
+        { value: "10 m", label: "od plaży" },
+        { value: "5 min", label: "pieszo do portu" },
+        { value: "15 min", label: "samochodem do Bari" },
+        { value: "25 min", label: "od lotniska w Bari" },
+      ],
+      exploreEyebrow: "W okolicy",
+      exploreTitle: "Odkryj Apulię",
+      places: [
+        { key: "torreamare", name: "Torre a Mare", desc: "Rybackie miasteczko, w którym znajduje się Bellavista Domus.", link: "/torre-a-mare-pl.html", linkLabel: "Co zobaczyć w Torre a Mare" },
+        { key: "bari", name: "Bari", desc: "Stolica Apulii: stare miasto i nadmorska promenada.", link: "/bari-pl.html", linkLabel: "Co zobaczyć w Bari" },
+        { key: "polignano", name: "Polignano a Mare", desc: "Słynne z klifów wznoszących się nad morzem.", link: "/polignano-a-mare-pl.html", linkLabel: "Co zobaczyć w Polignano a Mare" },
+        { key: "monopoli", name: "Monopoli", desc: "Zabytkowy port i stare miasto nad Adriatykiem.", link: "/monopoli-pl.html", linkLabel: "Co zobaczyć w Monopoli" },
+        { key: "alberobello", name: "Alberobello", desc: "Miasto z listy UNESCO, słynne z domków trulli.", link: "/alberobello-pl.html", linkLabel: "Co zobaczyć w Alberobello" },
+        { key: "castellana", name: "Groty Castellana", desc: "Sześćdziesiąt metrów pod ziemią, wśród stalaktytów i alabastru.", link: "/grotte-di-castellana-pl.html", linkLabel: "Jak je zwiedzać" },
+        { key: "valleditria", name: "Dolina Itrii", desc: "Locorotondo, Cisternino, Martina Franca i Ostuni.", link: "/valle-d-itria-pl.html", linkLabel: "Wycieczka na jeden dzień" },
+        { key: "matera", name: "Matera", desc: "Sassi, dziedzictwo UNESCO, nieco ponad godzinę drogi.", link: "/matera-pl.html", linkLabel: "Zaplanuj wycieczkę" },
+      ],
+    },
+    faq: {
+      eyebrow: "Częste pytania",
+      title: "Odpowiedzi na najczęstsze pytania",
+      text: "Jeśli nie widzisz tu odpowiedzi, napisz do nas: zwykle odpowiadamy w ciągu kilku godzin.",
+      items: [
+        { q: "Czy mogę zarezerwować bezpośrednio u was?",
+          a: "Tak: napisz e-mail, wiadomość na WhatsAppie albo skorzystaj z formularza na stronie. Odpowiemy osobiście, bez pośredników, podając dostępność i cenę w wybranym terminie." },
+        { q: "Ile osób może pomieścić dom?",
+          a: "Do 9 gości w 4 sypialniach: dwie sypialnie z łóżkiem małżeńskim, trzecia z szerokim łóżkiem jednoosobowym i łóżkiem piętrowym oraz czwarta, na parterze, z dwuosobową rozkładaną sofą. Są dwie łazienki, obie z prysznicem." },
+        { q: "Jak daleko naprawdę jest do morza?",
+          a: "Dziesięć metrów, a tuż przed domem jest piaszczysta zatoczka. Przechodzisz przez ulicę i jesteś na ogólnodostępnej plaży, gdzie piasek przeplata się ze skałami. Morze widać z dwóch z czterech sypialni, a wieczorem słychać je przy otwartych oknach." },
+        { q: "Jaki jest minimalny pobyt?",
+          a: "Dwie noce poza sezonem i cztery noce w sezonie." },
+        { q: "O której jest zameldowanie i wymeldowanie?",
+          a: "Zameldowanie od 15:00, wymeldowanie do 11:00. Jeśli Twój lot lub pociąg ma niewygodne godziny, napisz do nas: gdy kalendarz na to pozwala, staramy się pójść Ci na rękę." },
+        { q: "Czy sprzątanie końcowe jest wliczone w cenę?",
+          a: "Nie, doliczamy je do ceny pobytu; kosztuje 149 €. To jednorazowa kwota, niezależna od długości pobytu i liczby gości." },
+        { q: "Czy płaci się podatek turystyczny?",
+          a: "Tak, płaci się go na miejscu i trafia on do gminy Bari, a nie do nas. Przepisy gminy przewidują zwolnienia – dla niepełnoletnich oraz po przekroczeniu określonej liczby kolejnych nocy – dlatego dokładną kwotę potwierdzimy przy rezerwacji, zależnie od liczby osób i długości pobytu." },
+        { q: "Czy pościel i ręczniki są w cenie?",
+          a: "Tak, pościel i ręczniki są w cenie i czekają gotowe na Twój przyjazd. W domu znajdziesz też mydło, suszarkę do włosów, pralkę, pralkosuszarkę i suszarkę na pranie." },
+        { q: "Czy jest parking?",
+          a: "Tak, dwa prywatne, bezpłatne miejsca na terenie posesji, a także miejsce na skutery i rowery. Poza posesją można parkować swobodnie i bezpłatnie." },
+        { q: "Czy można przyjechać ze zwierzętami?",
+          a: "Tak, małe i średnie psy oraz koty są mile widziane, za niewielką dopłatą do sprzątania. Daj nam znać przy rezerwacji." },
+        { q: "Czy można palić?",
+          a: "Tylko na zewnątrz. Do dyspozycji są ogród i przestrzeń na świeżym powietrzu; wewnątrz domu się nie pali." },
+        { q: "Czy jest klimatyzacja?",
+          a: "Tak, we wszystkich czterech sypialniach i w salonie, z funkcją chłodzenia i grzania. Dzięki temu w domu jest wygodnie także poza sezonem." },
+        { q: "Jakie jest połączenie z internetem?",
+          a: "Światłowodowe Wi-Fi do 500 Mb/s w całym domu. Nadaje się także do pracy i wideorozmów podczas pobytu." },
+        { q: "Czy macie wyposażenie dla małych dzieci?",
+          a: "Tak: krzesełko do karmienia, łóżeczko, barierki do łóżka i przewijak, bez dodatkowych opłat. Trzeba o nie poprosić przy rezerwacji, wtedy wszystko będzie gotowe na Twój przyjazd." },
+        { q: "Czy można organizować imprezy?",
+          a: "Nie, imprezy i wydarzenia są niedozwolone. Dom jest przeznaczony dla rodzin i grup szukających spokoju, a dobre relacje z sąsiadami są dla nas ważne." },
+        { q: "Czy jest basen?",
+          a: "Jeszcze nie: basen jest planowany na lato 2027. Dziś dom ma inne atuty – dziesięć metrów do morza, piaszczystą zatoczkę przed domem oraz prywatny ogród z ponad 12 miejscami siedzącymi i grillem. Jeśli myślisz o pobycie latem 2027, napisz do nas przed rezerwacją: powiemy, na jakim etapie są prace, żeby rezerwacja nie opierała się na samych oczekiwaniach." },
+        { q: "Jak dojechać do Torre a Mare?",
+          a: "Jadąc samochodem, wybierz zjazd Torre a Mare centro: stamtąd do domu są dwie minuty jazdy; z lotniska w Bari jedzie się około 20 minut, 25 przy korkach. Komunikacją publiczną najprościej dojechać autobusem 12 (lub 12/) z dworca głównego w Bari. Na miejscu samochód nie jest potrzebny, żeby dojść na plażę i do miasteczka; przydaje się na zakupy, bo sklepy i punkty usługowe są około pięciu minut jazdy stąd.",
+          href: "/come-arrivare-pl.html", linkLabel: "Wszystkie szczegóły dojazdu" },
+      ],
+    },
+    booking: {
+      eyebrow: "Rezerwacja",
+      title: "Czas obudzić się z widokiem na morze?",
+      text: "Zarezerwuj bezpośrednio u nas e-mailem, na WhatsAppie lub przez formularz: odpowiemy osobiście, bez pośredników, podając dostępność i cenę w wybranym terminie.",
+      direct: "Napisz i zarezerwuj bezpośrednio",
+      alt: "Albo zarezerwuj tam, gdzie wolisz",
+      booking: "Booking.com",
+      airbnb: "Airbnb",
+    },
+    form: {
+      eyebrow: "Zapytanie",
+      title: "Sprawdź termin swojego pobytu",
+      text: "Napisz, kiedy chcesz przyjechać i w ile osób: odpowiemy, podając dostępność i cenę, zwykle w ciągu kilku godzin. Jeśli nie znasz jeszcze dokładnych dat, zostaw te pola puste i opisz swoje plany w wiadomości.",
+      name: "Imię i nazwisko",
+      arrival: "Przyjazd (opcjonalnie)",
+      departure: "Wyjazd (opcjonalnie)",
+      email: "E-mail",
+      guests: "Goście",
+      message: "Wiadomość (opcjonalnie)",
+      consent: "Znam i akceptuję",
+      consentLink: "politykę prywatności",
+      submit: "Wyślij zapytanie",
+      sending: "Wysyłanie…",
+      error: "Nie udało się wysłać zapytania. Napisz do nas bezpośrednio na adres " + CONFIG.property.email + " lub na WhatsAppie pod numer " + CONFIG.property.phone + ".",
+      doneTitle: "Zapytanie wysłane",
+      doneText: "Dziękujemy! Odpowiemy jak najszybciej, podając dostępność i cenę przy rezerwacji bezpośredniej. Aby dostać odpowiedź jeszcze szybciej, wyślij nam też wiadomość na WhatsAppie: tekst jest już gotowy.",
+      honeypot: "Nie wypełniaj tego pola",
+    },
+    ospitiSezione: {
+      title: "Masz już rezerwację?",
+      text: "Na specjalnej stronie znajdziesz praktyczne informacje o pobycie, kontakt do nas i wszystkie nasze przewodniki po okolicy.",
+      cta: "Przejdź do strony dla gości",
+    },
+    footer: {
+      tagline: "Dom wakacyjny nad morzem",
+      contactTitle: "Kontakt",
+      infoTitle: "Informacje",
+      cis: "CIS",
+      cin: "CIN",
+      rights: "Wszelkie prawa zastrzeżone.",
+      top: "Wróć na górę",
+      privacyUrl: "/privacy-pl.html",
+      ospiti: "Przewodnik dla gości",
+      ospitiUrl: "/ospiti-pl.html",
+    },
+    calendario: {
+      eyebrow: "Dostępność",
+      title: "Czy Twój termin jest wolny?",
+      text: "Kalendarz pokazuje noce, które są już zarezerwowane. Dane z platform aktualizują się co kilka godzin, więc traktuj go orientacyjnie: ostateczne potwierdzenie dostaniesz od nas.",
+      caricamento: "Wczytuję kalendarz…",
+      errore: "W tej chwili nie można wczytać kalendarza. Napisz do nas, podając termin, a odpowiemy.",
+      libero: "Wolne",
+      occupato: "Zajęte",
+      precedente: "Poprzedni miesiąc",
+      successivo: "Następny miesiąc",
+      mesi: ["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"],
+      mesiData: ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"],
+      giorni: ["P","W","Ś","C","P","S","N"],
+      giorniEstesi: ["poniedziałek","wtorek","środa","czwartek","piątek","sobota","niedziela"],
+      esempio: "Dane przykładowe – lokalnie prawdziwy kalendarz jest niedostępny",
+      guidaArrivo: "Wybierz dzień przyjazdu, a potem dzień wyjazdu: daty same pojawią się w formularzu zapytania.",
+      guidaPartenza: "Przyjazd: {data}. Teraz wybierz dzień wyjazdu.",
+      conflitto: "Między tymi datami jest noc, która jest już zarezerwowana: wybierz inny dzień wyjazdu lub przyjazdu.",
+      dal: "Od", al: "do", notte: "noc", nottiPoche: "noce", notti: "nocy",
+      arrivoAria: "przyjazd", partenzaAria: "wyjazd",
+      richiedi: "Zapytaj o ten termin",
+      annulla: "Wyczyść daty",
+    },
+    stickyCta: "Sprawdź dostępność",
+    whatsapp: {
+      aria: "Napisz do nas na WhatsAppie, aby zarezerwować bezpośrednio",
+      message: "Dzień dobry! Interesuje mnie bezpośrednia rezerwacja Bellavista Domus. Proszę o informację o dostępności i cenie w terminie: ",
+    },
+    promo: {
+      fasciaAria: "Zarezerwuj bezpośrednio u nas",
+      fasciaAlto: "Zarezerwuj bezpośrednio u nas: odpowiemy osobiście, bez pośredników, podając dostępność i cenę w wybranym terminie.",
+      fasciaRecensioni: "Chcesz być naszym następnym gościem? Napisz: zwykle odpowiadamy w ciągu kilku godzin.",
+      modulo: "Zapytaj o cenę",
+      moduloTesto: "Wolisz napisać od razu? Zwykle odpowiadamy w ciągu kilku godzin.",
+      footer: "Zarezerwuj bezpośrednio u nas, bez pośredników.",
+      whatsapp: "WhatsApp",
+      email: "E-mail",
+      emailOggetto: "Rezerwacja bezpośrednia Bellavista Domus",
+      emailTesto: "Dzień dobry, interesuje mnie bezpośrednia rezerwacja Bellavista Domus.\n\nPrzyjazd:\nWyjazd:\nLiczba gości:\n",
+      dopoModulo: "Kontynuuj na WhatsAppie",
+      dopoModuloMessaggio: "Dzień dobry, z tej strony {nome}. Piszę w sprawie zapytania wysłanego przed chwilą przez stronę{date} (liczba gości: {ospiti}). Interesuje mnie bezpośrednia rezerwacja: proszę o potwierdzenie dostępności i ceny.",
+      dopoModuloDate: " na termin od {arrivo} do {partenza}",
+      separatoreData: ".",
+    },
+    photoPlaceholder: "Zdjęcie wkrótce",
+    cookieBanner: {
+      ariaLabel: "Zgoda na pliki cookie",
+      text: "Używamy Google Analytics tylko za Twoją zgodą, aby wiedzieć, jak odwiedzający korzystają ze strony. Nie używamy plików cookie do profilowania.",
+      linkLabel: "Więcej informacji",
+      reject: "Odrzuć",
+      accept: "Akceptuję",
+    },
+  },
 };
 
 /* -------------------------------- TRACCIAMENTO -------------------------------- */
@@ -1958,7 +2258,7 @@ function MapCard({ t }) {
 /* Indirizzo della homepage per ciascuna lingua. Usato dal selettore in alto
    e dai ritorni al sito: è l'unico punto da toccare se un giorno si
    aggiunge un'altra lingua. */
-const HOME_LINGUE = { it: "/", en: "/en/", fr: "/fr/", de: "/de/", es: "/es/" };
+const HOME_LINGUE = { it: "/", en: "/en/", fr: "/fr/", de: "/de/", es: "/es/", pl: "/pl/" };
 
 /* Icone della barra contatti: piccole, disegnate a mano, ereditano il colore
    dal testo. Meglio di una libreria di icone per tre sole forme. */
@@ -2732,10 +3032,18 @@ function Calendario({ t, go, onScegli }) {
 
   /* Data per esteso nella lingua della pagina. In tedesco il giorno porta
      il punto ("12. Juni 2027"); in spagnolo mese e anno sono preceduti da
-     "de" ("12 de junio de 2027"). Il mese qui va da 0 a 11. */
+     "de" ("12 de junio de 2027"); in polacco il mese va al genitivo e sta
+     in mesiData ("12 czerwca 2027"). Il mese qui va da 0 a 11. */
   const dataEstesa = (g, m, a) => v.preposizioneData
     ? `${g} ${v.preposizioneData} ${v.mesi[m]} ${v.preposizioneData} ${a}`
-    : `${g}${v.puntoGiorno || ""} ${v.mesi[m]} ${a}`;
+    : `${g}${v.puntoGiorno || ""} ${(v.mesiData || v.mesi)[m]} ${a}`;
+  /* "1 notte, 5 notti". In polacco le forme sono tre: 1 noc, 2-4 noce (anche
+     22, 23, 24, ma non 12, 13, 14), tutte le altre nocy. */
+  const parolaNotti = (n) => {
+    if (n === 1) return v.notte;
+    const poche = n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14);
+    return v.nottiPoche && poche ? v.nottiPoche : v.notti;
+  };
   const formatta = (k) => {
     const [a, m, g] = k.split("-").map(Number);
     return dataEstesa(g, m - 1, a);
@@ -2853,7 +3161,7 @@ function Calendario({ t, go, onScegli }) {
               {arrivo && partenza ? (
                 <>
                   <p className="bd-cal__riepilogo">
-                    {`${v.dal} ${formatta(arrivo)} ${v.al} ${formatta(partenza)}, ${contaNotti(arrivo, partenza)} ${contaNotti(arrivo, partenza) === 1 ? v.notte : v.notti}`}
+                    {`${v.dal} ${formatta(arrivo)} ${v.al} ${formatta(partenza)}, ${contaNotti(arrivo, partenza)} ${parolaNotti(contaNotti(arrivo, partenza))}`}
                   </p>
                   <div className="bd-cal__azioni">
                     <button type="button" className="bd-btn bd-btn--send" onClick={() => go("#contact")}>{v.richiedi}</button>

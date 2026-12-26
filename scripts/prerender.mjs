@@ -23,6 +23,7 @@ const PAGINE = [
   { lang: "fr", file: "dist/fr/index.html" },
   { lang: "de", file: "dist/de/index.html" },
   { lang: "es", file: "dist/es/index.html" },
+  { lang: "pl", file: "dist/pl/index.html" },
 ];
 
 const SEGNAPOSTO = '<div id="root"></div>';
