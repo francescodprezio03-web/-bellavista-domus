@@ -1,7 +1,7 @@
 /* Grafica comune di guide, pagine ospiti e privacy (dicembre 2026): colori,
    carattere e forme del logo, gli stessi della home (STYLES in App.jsx).
    Si carica DOPO lo <style> di ogni pagina e ne corregge l'aspetto: per
-   cambiare la grafica di tutte e 55 le pagine basta questo file. */
+   cambiare la grafica di tutte e 66 le pagine basta questo file. */
 /* Marcellus e' dichiarato anche qui: fonts.css resta 30 giorni nella memoria
    dei browser, e chi aveva gia' visitato il sito non lo vedrebbe. Se cambi
    fonts.css, alza il numero ?v= nell'@import di STYLES in App.jsx. */
