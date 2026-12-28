@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Versione ungherese della homepage (dicembre 2026). Serve la stessa
+         applicazione React di index.html: è l'attributo lang qui sopra a dire
+         ad App quale lingua mostrare (vedi src/main.jsx). Se si modifica un
+         tag SEO in una home, va aggiornato anche nelle altre sei. -->
+
+    <!-- Google Analytics (GA4) con Consent Mode v2, caricato SOLO dopo il
+         consenso: finché l'utente non preme "Accetta" nel banner cookie, il
+         sito non scarica gtag.js e non contatta Google. È public/js/consenso.js
+         ad aggiungere gtag.js alla pagina dopo il consenso: non rimettere qui
+         un <script src="https://www.googletagmanager.com/..."> fisso.
+         Sta in un file e non dentro la pagina perché la Content-Security-Policy
+         (netlify.toml) vieta gli script scritti direttamente nell'HTML. -->
+    <script src="/js/consenso.js"></script>
+
+    <!-- Titolo e descrizione: quelli che appaiono su Google -->
+    <title>Bellavista Domus – tengerparti nyaraló Torre a Maréban, Bari</title>
+    <meta
+      name="description"
+      content="Nyaraló 10 méterre a tengertől Torre a Maréban (Bari), Pugliában. 9 vendégig, 4 hálószoba, 2 fürdőszoba, kert és parkoló. Foglalj közvetlenül nálunk."
+    />
+    <link rel="canonical" href="https://bellavistadomus.netlify.app/hu/" />
+
+    <!-- hreflang: la stessa pagina in sei lingue (it, en, fr, de, es, pl). Le
+         stesse coppie sono in tutte e sei le home e in public/sitemap.xml:
+         se si aggiunge una lingua, va aggiunta ovunque. x-default indica la
+         versione per chi non rientra in nessuna delle lingue. -->
+    <link rel="alternate" hreflang="it" href="https://bellavistadomus.netlify.app/" />
+    <link rel="alternate" hreflang="en" href="https://bellavistadomus.netlify.app/en/" />
+    <link rel="alternate" hreflang="fr" href="https://bellavistadomus.netlify.app/fr/" />
+    <link rel="alternate" hreflang="de" href="https://bellavistadomus.netlify.app/de/" />
+    <link rel="alternate" hreflang="es" href="https://bellavistadomus.netlify.app/es/" />
+    <link rel="alternate" hreflang="pl" href="https://bellavistadomus.netlify.app/pl/" />
+    <link rel="alternate" hreflang="hu" href="https://bellavistadomus.netlify.app/hu/" />
+    <link rel="alternate" hreflang="x-default" href="https://bellavistadomus.netlify.app/" />
+
+    <!-- Anteprima quando il link viene condiviso su WhatsApp, Facebook, Instagram... -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bellavista Domus" />
+    <meta property="og:title" content="Bellavista Domus – tengerparti nyaraló Torre a Maréban, Bari" />
+    <meta
+      property="og:description"
+      content="Prémium nyaraló 10 méterre a tengertől Torre a Maréban (Bari), Pugliában. 9 vendégig, 4 hálószoba, 2 fürdőszoba. Foglalj közvetlenül nálunk, közvetítők nélkül."
+    />
+    <meta property="og:image" content="https://bellavistadomus.netlify.app/images/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://bellavistadomus.netlify.app/hu/" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bellavista Domus – tengerparti nyaraló Torre a Maréban, Bari" />
+    <meta
+      name="twitter:description"
+      content="Prémium nyaraló 10 méterre a tengertől Torre a Maréban (Bari). 9 vendégig, 4 hálószobával: foglalj közvetlenül nálunk."
+    />
+    <meta name="twitter:image" content="https://bellavistadomus.netlify.app/images/og/home.jpg" />
+
+    <!-- Dati strutturati: aiutano Google a capire che è una struttura ricettiva.
+         Tenere allineato a CONFIG.property in src/App.jsx se quei dati cambiano
+         (capienza, CIS/CIN, contatti, link di prenotazione). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": "Bellavista Domus",
+        "description": "Prémium nyaraló 10 méterre a tengertől Torre a Maréban (Bari), Pugliában. 9 vendégig, 4 hálószoba, 2 fürdőszoba.",
+        "url": "https://bellavistadomus.netlify.app/hu/",
+        "telephone": "+39 331 822 8563",
+        "email": "francescod.prezio03@icloud.com",
+        "address": {
+          "@type": "PostalAddress",
+          "postalCode": "70126",
+          "addressLocality": "Torre a Mare",
+          "addressRegion": "BA",
+          "addressCountry": "IT"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 41.0929646,
+          "longitude": 16.9849044
+        },
+        "hasMap": "https://maps.app.goo.gl/jLEXjAeG8ijbvvFf6",
+        "logo": "https://bellavistadomus.netlify.app/branding/logo-orizzontale.png",
+        "image": [
+          "https://bellavistadomus.netlify.app/images/hero.jpg",
+          "https://bellavistadomus.netlify.app/images/intro.jpg",
+          "https://bellavistadomus.netlify.app/images/casa-soggiorno.jpg"
+        ],
+        "sameAs": [
+          "https://www.booking.com/Share-UkSF6kA",
+          "https://www.airbnb.it/rooms/1741483445487016562"
+        ],
+        "petsAllowed": true,
+        "numberOfRooms": 4,
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Közel a tengerhez", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Saját parkoló", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Teljesen felszerelt konyha", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Erkélyek", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Légkondicionálás", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Fűtés", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Mosogatógép", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Mosógép", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Mosó-szárítógép", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Saját kert", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Grillező", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Televízió", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Ágynemű és törölköző az árban", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Családbarát", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Medence", "value": false }
+        ],
+        "checkinTime": "15:00",
+        "checkoutTime": "11:00",
+        "smokingAllowed": false,
+        "containsPlace": {
+          "@type": "Accommodation",
+          "name": "Bellavista Domus",
+          "numberOfBedrooms": 4,
+          "numberOfBathroomsTotal": 2,
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 9
+          }
+        }
+      }
+    </script>
+
+    <!-- La fotografia dell'hero è l'immagine che Google cronometra come LCP.
+         Senza questo preload il browser la scopre solo dopo aver scaricato ed
+         eseguito il bundle React: il preload la fa partire subito, in parallelo.
+
+         Deve elencare le stesse varianti WebP dell'elemento <picture> in
+         PhotoSlot, con lo stesso "sizes": se preloadassimo il JPEG, il
+         browser scaricherebbe quello E POI la variante WebP scelta, cioè
+         il doppio. Se cambia CONFIG.images.hero o l'elenco delle varianti
+         in src/App.jsx, va aggiornato anche qui. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/hero-luce.webp"
+      imagesrcset="/images/hero-luce-480.webp 480w, /images/hero-luce-900.webp 900w, /images/hero-luce-1400.webp 1400w, /images/hero-luce.webp 1900w"
+      imagesizes="(max-width: 760px) 200vw, 100vw"
+      fetchpriority="high"
+    />
+
+    <!-- I due font principali (testo e titoli) sono ospitati sul sito, in
+         public/fonts/. Il preload li fa partire subito invece che dopo la
+         lettura del CSS. Se cambiano i file dei font, va aggiornato anche qui. -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/marcellus-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/branding/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/branding/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/branding/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/branding/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0A2850" />
+    <link rel="apple-touch-icon" href="/branding/apple-touch-icon.png" />
+
+            <!-- FAQ: generato dal contenuto di translations.<lang>.faq in src/App.jsx -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Foglalhatok közvetlenül nálatok?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen: írj nekünk e-mailben, WhatsAppon vagy az oldalon található űrlapon. Mi magunk válaszolunk, közvetítők nélkül, a szabad helyekkel és az árral a kért időpontra."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hány vendég fér el a házban?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Legfeljebb 9 vendég 4 hálószobában: két szoba franciaággyal, a harmadik másfél személyes és emeletes ággyal, a negyedik, a földszinten, kétszemélyes kanapéággyal. Két fürdőszoba van, mindkettő zuhanyzóval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Valójában milyen messze van a tenger?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tíz méterre, és közvetlenül a ház előtt van egy homokos öböl. Átmész az úton, és már a szabadstrandon vagy, ahol homok és szikla váltakozik. A tenger a négy hálószoba közül kettőből látszik, este pedig nyitott ablaknál hallani is lehet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mennyi a minimális tartózkodás?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Szezonon kívül két éjszaka, főszezonban négy éjszaka."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mikor van a be- és kijelentkezés?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bejelentkezés 15:00-tól, kijelentkezés 11:00-ig. Ha nehéz időpontban jön vagy indul a géped vagy a vonatod, írj nekünk: ha a naptár engedi, igyekszünk alkalmazkodni."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Az ár tartalmazza a végtakarítást?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nem, a végtakarítás a szállásdíjon felül fizetendő, ára 149 €. Ez egyszeri összeg, amely nem függ a tartózkodás hosszától és a vendégek számától."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kell idegenforgalmi adót fizetni?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen, a helyszínen kell fizetni, és Bari önkormányzatát illeti, nem minket. Az önkormányzati rendelet mentességeket is tartalmaz – kiskorúaknak és bizonyos számú egymást követő éjszaka fölött –, ezért a pontos összeget foglaláskor erősítjük meg, attól függően, hányan és mennyi ideig maradtok."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Az ár tartalmazza az ágyneműt és a törölközőket?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen, az ágynemű és a törölköző az árban van, és érkezéskor készen vár. A házban szappant, hajszárítót, mosógépet, mosó-szárítógépet és ruhaszárító állványt is találsz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Van parkoló?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen, két ingyenes, saját parkolóhely a telken belül, robogóknak és kerékpároknak is van hely. A telken kívül szabadon és ingyen lehet parkolni."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hozhatok háziállatot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen, kis és közepes testű kutyát és macskát szívesen fogadunk, csekély takarítási felárral. Kérjük, foglaláskor jelezd."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Lehet dohányozni?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Csak a szabadban. A kert és a szabadtéri terek a rendelkezésedre állnak; a házon belül nem szabad dohányozni."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Van légkondicionálás?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen, mind a négy hálószobában és a nappaliban, hűtő és fűtő funkcióval. A ház így szezonon kívül is kényelmes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Milyen az internetkapcsolat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Optikai Wi-Fi az egész házban, legfeljebb 500 Mbps sebességgel. Annak is megfelel, akinek dolgoznia vagy videohívást bonyolítania kell a tartózkodás alatt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Van felszerelés kisgyerekeknek?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen: etetőszék, kiságy, ágyvédő korlát és pelenkázó, felár nélkül. Foglaláskor kell kérni, hogy mire megérkezel, minden készen várjon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Lehet bulit vagy rendezvényt tartani?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nem, bulik és rendezvények nem engedélyezettek. A ház olyan családoknak és csoportoknak való, akik nyugalmat keresnek, és fontos nekünk a jó viszony a szomszédokkal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Van medence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Még nincs: a medencét 2027 nyarára tervezzük. A ház ma másban erős: tíz méterre van a tenger, előtte homokos öböl, a saját kertben több mint 12 ülőhely és grillező. Ha 2027 nyarára tervezel, foglalás előtt írj nekünk: megmondjuk, hol tartanak a munkálatok, hogy ne egy várakozás alapján foglalj."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hogyan lehet eljutni Torre a Maréba?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Autóval a Torre a Mare centro kijáratnál kell lehajtani, onnan két perc a ház; a bari repülőtérről körülbelül 20 perc, nagy forgalomban 25. Tömegközlekedéssel a legegyszerűbb a 12-es (vagy 12/) busz Bari főpályaudvarától. Ha már itt vagy, a strandhoz és a faluhoz nem kell autó; bevásárláshoz és ügyintézéshez viszont igen, ezek körülbelül öt percre vannak."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Dichiarazione del modulo per Netlify Forms.
+         Netlify scopre i moduli leggendo l'HTML pubblicato, ma il modulo vero
+         lo disegna React nel browser, dove Netlify non arriva: questa copia
+         statica e nascosta serve solo a dichiararne nome e campi. Il nome e
+         l'elenco dei campi devono restare identici a quelli del componente
+         ContactForm in src/App.jsx, altrimenti gli invii vengono rifiutati.
+         Basta che esista in una pagina del sito: vale per tutte. -->
+    <form name="richiesta-disponibilita" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="nome" />
+      <input type="email" name="email" />
+      <input type="date" name="arrivo" />
+      <input type="date" name="partenza" />
+      <input type="text" name="ospiti" />
+      <textarea name="messaggio"></textarea>
+      <input type="text" name="privacy" />
+      <input type="text" name="bot-field" />
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
