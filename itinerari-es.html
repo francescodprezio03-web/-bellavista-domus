@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Pianificatore: il visitatore sceglie le mete e public/js/itinerari.js
+       compone le giornate nel browser. Nessun dato inviato. I testi del
+       piano sono nel blocco JSON in fondo, uno per lingua. -->
+  <title>Crea tu itinerario por Apulia, Bellavista Domus</title>
+  <meta name="description" content="Elige qué ver cerca de Bari y cuántos días tienes: el planificador de Bellavista Domus crea tu itinerario por Apulia, en autobús y tren o en coche." />
+  <link rel="canonical" href="https://bellavistadomus.netlify.app/itinerari-es.html" />
+  <link rel="alternate" hreflang="it" href="https://bellavistadomus.netlify.app/itinerari.html" />
+  <link rel="alternate" hreflang="en" href="https://bellavistadomus.netlify.app/itinerari-en.html" />
+  <link rel="alternate" hreflang="fr" href="https://bellavistadomus.netlify.app/itinerari-fr.html" />
+  <link rel="alternate" hreflang="de" href="https://bellavistadomus.netlify.app/itinerari-de.html" />
+  <link rel="alternate" hreflang="es" href="https://bellavistadomus.netlify.app/itinerari-es.html" />
+  <link rel="alternate" hreflang="pl" href="https://bellavistadomus.netlify.app/itinerari-pl.html" />
+  <link rel="alternate" hreflang="hu" href="https://bellavistadomus.netlify.app/itinerari-hu.html" />
+  <link rel="alternate" hreflang="x-default" href="https://bellavistadomus.netlify.app/itinerari.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bellavista Domus" />
+  <meta property="og:title" content="Crea tu itinerario por Apulia, Bellavista Domus" />
+  <meta property="og:description" content="Elige qué ver cerca de Bari y cuántos días tienes: el planificador de Bellavista Domus crea tu itinerario por Apulia, en autobús y tren o en coche." />
+  <meta property="og:image" content="https://bellavistadomus.netlify.app/images/og/polignano.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://bellavistadomus.netlify.app/itinerari-es.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="hu_HU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crea tu itinerario por Apulia, Bellavista Domus" />
+  <meta name="twitter:description" content="Elige qué ver cerca de Bari y cuántos días tienes: el planificador de Bellavista Domus crea tu itinerario por Apulia, en autobús y tren o en coche." />
+  <meta name="twitter:image" content="https://bellavistadomus.netlify.app/images/og/polignano.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crea tu itinerario por Apulia",
+  "description": "Elige qué ver cerca de Bari y cuántos días tienes: el planificador de Bellavista Domus crea tu itinerario por Apulia, en autobús y tren o en coche.",
+  "url": "https://bellavistadomus.netlify.app/itinerari-es.html",
+  "inLanguage": "es",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web",
+  "image": "https://bellavistadomus.netlify.app/images/og/polignano.jpg",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bellavista Domus",
+    "url": "https://bellavistadomus.netlify.app/"
+  }
+}
+  </script>
+  <link rel="icon" href="/branding/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/branding/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A2850" />
+  <style>
+    @import url('/fonts/fonts.css');
+
+    :root{
+      --ivory:#FAF7F1;
+      --ivory-2:#F1EBDF;
+      --sea-deep:#102838;
+      --sea:#38667C;
+      --sand:#CDB388;
+      --stone:#69624F;
+      --white:#FFFFFF;
+      --line: rgba(16,40,56,0.13);
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      background:var(--ivory);
+      color:var(--sea-deep);
+      font-family:'Inter',-apple-system,sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block;}
+    a{color:var(--sea);}
+
+    header{
+      padding:22px 32px;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;
+      max-width:1000px;margin:0 auto;
+    }
+    .logo{display:block;line-height:0;}
+    /* Stesso marchio della homepage: sopra un fondo chiaro serve
+       la versione a colori, non quella chiara. */
+    .logo img{height:38px;width:auto;}
+    @media (max-width:700px){.logo img{height:32px;}}
+    .back{font-size:13px;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:var(--sea-deep);border-bottom:1px solid currentColor;padding-bottom:2px;}
+
+    .hero{position:relative;height:46vh;min-height:320px;max-height:520px;overflow:hidden;background:var(--sea-deep);}
+    .hero img{width:100%;height:100%;object-fit:cover;}
+    .hero__scrim{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(16,40,56,0.12) 0%, rgba(16,40,56,0.10) 40%, rgba(16,40,56,0.72) 100%);
+    }
+    .hero__content{
+      position:absolute;left:0;right:0;bottom:0;padding:0 32px 40px;max-width:1000px;margin:0 auto;width:100%;
+    }
+    .eyebrow{
+      font-size:11.5px;letter-spacing:0.24em;text-transform:uppercase;color:rgba(255,255,255,0.86);
+      margin:0 0 12px;font-weight:500;
+    }
+    .hero h1{
+      font-family:'Fraunces',serif;font-weight:340;color:var(--white);
+      font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0;letter-spacing:-0.015em;
+      max-width:16ch;
+    }
+
+    main{max-width:720px;margin:0 auto;padding:64px 32px 40px;}
+    .lede{
+      font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+      font-size:clamp(19px,2.4vw,23px);line-height:1.5;color:var(--sea-deep);
+      margin:0 0 48px;
+    }
+    h2{
+      font-family:'Fraunces',serif;font-weight:500;font-size:24px;
+      margin:52px 0 16px;letter-spacing:-0.005em;
+    }
+    p, li{font-size:16.5px;line-height:1.8;color:var(--stone);font-weight:300;}
+    ul{padding-left:20px;margin:0;}
+    li{margin-bottom:8px;}
+    strong{color:var(--sea-deep);font-weight:500;}
+
+    .cta{
+      background:var(--sea-deep);border-radius:2px;padding:44px 40px;margin:64px 0 20px;text-align:center;
+    }
+    .cta p{color:rgba(255,255,255,0.82);margin:0 0 22px;}
+    .cta h3{font-family:'Fraunces',serif;font-weight:400;color:var(--white);font-size:24px;margin:0 0 10px;}
+    .cta a{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:15px 30px;background:var(--ivory);color:var(--sea-deep);
+      font-size:13px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;
+      border-radius:2px;text-decoration:none;
+    }
+
+    hr{border:none;border-top:1px solid var(--line);margin:56px 0 24px;}
+    footer{
+      max-width:720px;margin:0 auto;padding:0 32px 60px;
+      font-size:13px;color:var(--stone);
+    }
+
+    @media (max-width:700px){
+      main{padding:48px 22px 30px;}
+      header{padding:18px 22px;}
+      .hero__content{padding:0 22px 30px;}
+    }
+
+    /* --- collegamenti tra le guide ------------------------------------- */
+    .placelink{
+      color:var(--sea);font-weight:500;text-decoration:none;
+      border-bottom:1px solid rgba(56,102,124,0.35);
+      transition:border-color .15s;
+    }
+    .placelink:hover,.placelink:focus-visible{border-bottom-color:var(--sea);}
+    .maplink{
+      color:var(--sea);text-decoration:none;
+      border-bottom:1px solid rgba(56,102,124,0.35);
+      transition:border-color .15s;
+    }
+    .maplink:hover,.maplink:focus-visible{border-bottom-color:var(--sea);}
+
+    .morelinks{margin:64px 0 0;}
+    .morelinks h2{font-size:20px;margin:0 0 20px;}
+    .morelinks__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+    .morelinks__card{
+      display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;
+      border:1px solid var(--line);border-radius:2px;padding:10px;background:var(--white);
+      transition:border-color .15s;
+    }
+    .morelinks__card:hover,.morelinks__card:focus-visible{border-color:var(--sand);}
+    .morelinks__card img{width:76px;height:64px;object-fit:cover;border-radius:2px;flex:none;}
+    .morelinks__card b{
+      display:block;font-family:'Fraunces',serif;font-weight:500;font-size:16px;
+      color:var(--sea-deep);margin-bottom:3px;
+    }
+    .morelinks__card span{font-size:13.5px;line-height:1.45;color:var(--stone);font-weight:300;}
+    @media (max-width:560px){.morelinks__grid{grid-template-columns:1fr;}}
+
+    .morelinks--testo{margin-top:34px;}
+    .morelinks--testo ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;}
+    .morelinks--testo li{font-size:15px;line-height:1.55;color:var(--stone);font-weight:300;}
+    .morelinks--testo a{color:var(--sea-deep);font-weight:500;border-bottom:1px solid var(--line);}
+    .morelinks--testo a:hover{border-bottom-color:var(--sea);}
+
+    /* --- prenotazione diretta ----------------
+       Riquadri che invitano a prenotare direttamente, con gli stessi testi
+       in tutte le guide e nelle pagine ospiti. Da settembre a dicembre 2026
+       c'era anche lo sconto (striscia in cima, cifra nei riquadri, etichetta
+       sul pulsante WhatsApp): tolto a dicembre 2026. Se torna, deve essere
+       reale e uguale alla home. I link a WhatsApp ed email sono link
+       normali: nessuno script, niente da aggiungere alla CSP. */
+    .promo{
+      display:flex;gap:24px;align-items:flex-start;margin:0 0 48px;padding:26px 26px 24px;
+      background:var(--ivory-2);border:1px solid rgba(205,179,136,0.8);border-left:4px solid var(--sand);border-radius:2px;
+    }
+    .cta + .promo{margin:20px 0 0;}
+    .promo__titolo{margin:0 0 8px;font-family:'Fraunces',serif;font-weight:500;font-size:21px;line-height:1.3;color:var(--sea-deep);}
+    .promo p.promo__testo{margin:0 0 16px;font-size:15.5px;line-height:1.65;color:var(--sea-deep);}
+    .ospiti-piano{margin:0 0 14px;}
+    .promo__azioni{display:flex;flex-wrap:wrap;gap:10px;}
+    .promo__btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;
+      border:1px solid transparent;border-radius:2px;text-decoration:none;white-space:nowrap;
+      font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;
+    }
+    .promo__btn--wa{background:#25D366;color:var(--sea-deep);}
+    .promo__btn--email{background:var(--sea-deep);color:var(--ivory);}
+    .promo__btn--modulo{background:transparent;color:var(--sea-deep);border-color:var(--sea-deep);}
+    @media (max-width:560px){
+      .promo{flex-direction:column;gap:16px;padding:22px 20px;}
+      .promo__btn{flex:1 1 auto;}
+    }
+    /* Pulsante WhatsApp sempre a vista, come nella home. Il verde con
+       l'icona bianca è quello di WhatsApp. */
+    .wa-float{
+      position:fixed;right:20px;bottom:22px;z-index:50;width:54px;height:54px;border-radius:50%;
+      background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 8px 20px rgba(16,40,56,0.28);
+    }
+    .footer-codici{display:block;margin-top:6px;}
+    .footer-ospiti{display:inline-block;margin-top:8px;color:var(--sea-deep);font-weight:500;}
+    @media (max-width:700px){footer{padding-bottom:96px;}}
+
+    /* --- pagina ospiti --------------------------------------------------- */
+    .lingue{display:flex;gap:6px;font-size:12.5px;letter-spacing:0.05em;}
+    .lingue a{color:var(--stone);text-decoration:none;}
+    .lingue a[aria-current]{color:var(--sea-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+    .testata-destra{display:flex;align-items:center;gap:22px;}
+    .info{list-style:none;padding:0;margin:0;border-top:1px solid var(--line);}
+    .info li{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;}
+    .contatti{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+    .ospiti-guide{margin-top:56px;scroll-margin-top:60px;}
+    .ospiti-guide h2{font-size:24px;}
+    .ospiti-guide + .promo{margin-top:44px;}
+    @media (max-width:560px){.testata-destra{gap:14px;}}
+
+    /* Collegamento al sito principale: pulsante in testata e sezione
+       dedicata, perché chi arriva qui da un messaggio non è passato dalla
+       home e "Torna al sito" non basterebbe a fargliela scoprire. */
+    .sito-btn{
+      display:inline-flex;align-items:center;gap:6px;padding:9px 14px;white-space:nowrap;
+      border:1px solid var(--sea-deep);border-radius:2px;text-decoration:none;
+      font-size:12px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;color:var(--sea-deep);
+    }
+    .sito-btn:hover,.sito-btn:focus-visible{background:var(--sea-deep);color:var(--ivory);}
+    .promo__btn--scuro{background:var(--sea-deep);color:var(--ivory);}
+    .sito{margin-top:56px;}
+    .sito p{margin:0;}
+    .sito + .promo{margin-top:44px;}
+    main > .back{margin-top:4px;display:inline-block;}
+
+    /* Inviti a prenotare diretto: riquadro subito dopo il benvenuto,
+       fascia scura a metà, riquadro finale. Fino
+       a dicembre 2026 c'erano anche la barra in cima, l'invito sulla foto e
+       una scheda fra le guide, tutti con lo sconto: tolti. */
+    .lede + .promo{margin-top:-8px;}
+    .cta.cta--promo{margin:56px 0 0;padding:40px 36px;}
+    .cta a.promo__btn--wa{background:#25D366;color:var(--sea-deep);padding:14px 22px;font-size:12.5px;letter-spacing:0.06em;font-weight:600;}
+    @media (max-width:560px){
+      header{flex-wrap:wrap;gap:12px;padding:16px 18px;}
+      .logo img{height:28px;}
+      .testata-destra{gap:10px;}
+      .lingue{gap:4px;font-size:11.5px;}
+      .sito-btn{padding:8px 10px;font-size:11px;letter-spacing:0.04em;}
+      .cta.cta--promo{padding:34px 22px;}
+    }
+  </style>
+  <link rel="stylesheet" href="/css/tema.css" />
+  <link rel="stylesheet" href="/css/itinerari.css" />
+</head>
+<body>
+  <header>
+    <a href="/es/" class="logo">
+      <img src="/branding/logo-scuro.svg" alt="Bellavista Domus" width="524" height="132" />
+    </a>
+    <span class="testata-destra">
+      <nav class="lingue" aria-label="Idioma"><a href="/itinerari.html" hreflang="it">IT</a> <span aria-hidden="true">/</span> <a href="/itinerari-en.html" hreflang="en">EN</a> <span aria-hidden="true">/</span> <a href="/itinerari-fr.html" hreflang="fr">FR</a> <span aria-hidden="true">/</span> <a href="/itinerari-de.html" hreflang="de">DE</a> <span aria-hidden="true">/</span> <a href="/itinerari-es.html" hreflang="es" aria-current="page">ES</a> <span aria-hidden="true">/</span> <a href="/itinerari-pl.html" hreflang="pl">PL</a> <span aria-hidden="true">/</span> <a href="/itinerari-hu.html" hreflang="hu">HU</a></nav>
+      <a href="/es/" class="sito-btn">Ir a la web <span aria-hidden="true">→</span></a>
+    </span>
+  </header>
+
+  <div class="it-apri"><div>
+    <h1>Crea tu itinerario por Apulia</h1>
+    <p>Elige los lugares que quieres ver y cuántos días tienes. Nosotros ponemos en orden los días, los autobuses y los trenes.</p>
+  </div></div>
+
+  <main class="it">
+    <div class="it-mappa">
+      <div class="it-tela" id="it-tela"></div>
+      <p class="it-didascalia" id="it-didascalia" aria-live="polite"></p>
+    </div>
+    <div class="it-lato">
+      <section aria-labelledby="it-t1">
+        <h2 id="it-t1">¿Qué quieres ver?</h2>
+        <p class="it-aiuto">Toca todos los lugares que te gusten o parte de una idea:</p>
+        <div class="it-idee">
+          <button type="button" data-idea="bari torre polignano monopoli alberobello locorotondo matera">Primera vez en Apulia</button>
+          <button type="button" data-idea="polignano monopoli torre trani">Solo mar</button>
+          <button type="button" data-idea="alberobello locorotondo ostuni">Pueblos blancos</button>
+          <button type="button" id="it-svuota" hidden>Empezar de nuevo</button>
+        </div>
+        <div class="it-mete">
+          <button type="button" class="it-meta" data-meta="torre" aria-pressed="false"><b>Torre a Mare</b><span>Puerto y paseo marítimo</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="bari" aria-pressed="false"><b>Bari</b><span>Casco antiguo y paseo marítimo</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="polignano" aria-pressed="false"><b>Polignano a Mare</b><span>Acantilados sobre el mar</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="monopoli" aria-pressed="false"><b>Monopoli</b><span>Puerto antiguo y castillo</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="alberobello" aria-pressed="false"><b>Alberobello</b><span>Los trulli, patrimonio de la UNESCO</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="locorotondo" aria-pressed="false"><b>Locorotondo</b><span>El pueblo blanco y redondo</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="ostuni" aria-pressed="false"><b>Ostuni</b><span>La ciudad blanca</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="matera" aria-pressed="false"><b>Matera</b><span>Los Sassi, patrimonio de la UNESCO</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="altamura" aria-pressed="false"><b>Altamura</b><span>Pan DOP y catedral</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="trani" aria-pressed="false"><b>Trani</b><span>La catedral sobre el mar</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="lecce" aria-pressed="false"><b>Lecce</b><span>El barroco del Salento</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="castellana" aria-pressed="false"><b>Grutas de Castellana</b><span>Visita guiada bajo tierra</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+          <button type="button" class="it-meta" data-meta="fasano" aria-pressed="false"><b>Fasano y Egnazia</b><span>Ruinas junto al mar y Zoosafari</span><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="m8.5 14.5 4 4 7.5-8.5"/></svg></button>
+        </div>
+      </section>
+      <section aria-labelledby="it-t2">
+        <h2 id="it-t2">Cuándo y cómo</h2>
+        <div class="it-righe">
+          <div class="it-riga">
+            <span>¿Cuántos días tienes?</span>
+            <div class="it-passo"><button type="button" id="it-meno" aria-label="Un día menos">−</button><output id="it-giorni" aria-live="polite"></output><button type="button" id="it-piu" aria-label="Un día más">+</button></div>
+            <small id="it-servono"></small>
+          </div>
+          <fieldset class="it-riga">
+            <legend>¿Cómo te mueves?</legend>
+            <div class="it-modo"><label><input type="radio" name="it-modo" value="mezzi" checked><span>Autobús y tren</span></label><label><input type="radio" name="it-modo" value="auto"><span>En coche</span></label></div>
+          </fieldset>
+          <div class="it-riga">
+            <label for="it-data">¿Cuál es el primer día?</label>
+            <input type="date" id="it-data">
+            <small>Opcional. Sirve para los horarios del fin de semana, que son distintos.</small>
+          </div>
+        </div>
+        <button type="button" class="it-vai" id="it-vai">Crear mi itinerario</button>
+        <noscript><p>El planificador necesita JavaScript. Encontrarás todos los lugares en <a href="/ospiti-es.html#guide">nuestras guías</a>.</p></noscript>
+      </section>
+      <section class="it-piano" id="it-piano" aria-label="Tu itinerario"></section>
+    </div>
+  </main>
+  <p class="it-diritti">Textos, mapa y planificador © Bellavista Domus: prohibida la copia, incluso parcial.</p>
+
+  <footer>
+    © <span id="year"></span> Bellavista Domus.
+    <span class="footer-codici">CIN IT072006C200127710, CIS BA07200691000078417</span>
+    <a class="footer-ospiti" href="/ospiti-es.html">Guía para huéspedes</a>
+  </footer>
+  <a class="wa-float" href="https://wa.me/393318228563?text=%C2%A1Hola%21%20Me%20gustar%C3%ADa%20reservar%20Bellavista%20Domus%20directamente.%20Quisiera%20saber%20la%20disponibilidad%20y%20el%20precio%20para%20estas%20fechas%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp para reservar directamente">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
+  </a>
+  <script type="application/json" id="it-testi">{"lingua": "es", "bariC": "Bari Centrale", "e": " y ", "giorno": "día", "giorni": "días", "posto": "lugar", "posti": "lugares", "soloAuto": "Cómodo solo en coche", "mappaVuota": "Elige un lugar: se ilumina en el mapa.", "servono": "{posti}, {giorni}: unimos los que están cerca.", "servonoVuoto": "El número se ajusta solo según los lugares que elijas.", "titoloPiano": "Tu itinerario", "giornoN": "Día {n}", "libero": "Día libre junto al mar", "liberoTesto": "Sin programa: la playa delante de casa, barbacoa y el pueblo de Torre a Mare.", "fuori": "Con estos días quedan fuera: {mete}. Hemos mantenido los lugares que elegiste primero.", "aggiungi": "Añade {n} y ve todo", "senzaData": "Estos son los horarios de lunes a viernes. Indica la fecha del primer día para tener también los del fin de semana.", "oltre": "Los horarios de trenes posteriores al 12 de junio de 2027 aún no están definidos: usa estos solo como orientación.", "guida": "Lee nuestra guía", "whatsapp": "Enviar por WhatsApp", "copia": "Copiar el plan", "copiato": "Copiado", "orari": "Horarios comprobados el 28 de diciembre de 2026. Pueden cambiar por obras, huelgas y festivos: vuelve a comprobarlos el día antes en las webs de AMTAB, Trenitalia, FS Sud Est y FAL.", "orariBreve": "Vuelve a comprobar los horarios el día antes (AMTAB, Trenitalia, FS Sud Est, FAL).", "cambiaOra": "Cambiar hora", "alle": "a las", "spostate": "Hora cambiada. Para que cuadren las conexiones también hemos movido: {x}.", "fatto": "Hora cambiada: las demás etapas siguen valiendo.", "treno": "tren", "pullman": "autocar", "prima": "Mover antes", "dopo": "Mover después", "ripristina": "Recuperar los horarios recomendados", "togli": "Quitar {a}", "appunti": "Tus notas", "appuntiEs": "Restaurante, reserva, cosas que no perderse", "tappa": "Etapa {n}", "visita": "Visita: {a}", "sosta": "Tienes unas {t}, de {1} a {2}.", "ora": "hora", "ore": "horas", "minuto": "minuto", "minuti": "minutos", "lavori": "Del 9 al 22 de enero de 2027 algunos trenes de la costa tienen otros horarios: comprueba tu fecha en Trenitalia.", "p": {"bus12": "Autobús 12", "reg": "Tren regional", "rv": "Tren regional rápido", "fal": "Tren FAL", "busFal": "Autocar FAL", "stp": "Autobús urbano de Ostuni", "parte": "Salida:", "arriva": "Llegada prevista:", "direzione": "Dirección {a}.", "dura": "Duración: {t}.", "biglietto": "Billete: {e}.", "cambio": "Tiempo para este cambio: {t}.", "apriMappa": "Abrir la parada en Google Maps", "aPiedi": "Ruta a pie desde la parada en Google Maps", "autista": "Pide al conductor que te indique la parada para los trulli.", "fse": "Es un tren de Ferrovie del Sud Est: el andén aparece en el panel.", "cambioAltamura": "Cambio en Altamura: llegas a las {1} y sales a las {2}.", "centro": "centro", "stazione": "estación", "stpAndata": "Unos 15 minutos. Ya está incluido en el billete de tren.", "conBus": "El billete incluye también el autobús entre la estación y el centro.", "stpRitorno": "Tómalo antes de las {ora}. Está incluido en el billete de tren, donde verás la hora exacta.", "tabellone": "Busca el tren {n} en el panel: puede ir a una ciudad más lejana.", "stpOra": "Es el autobús que Trenitalia combina con este tren, ya incluido en el billete.", "circaDue": "La hora de llegada no está publicada: calcula unas 2 horas.", "compraBus": "Billetes del autobús 12", "compraFs": "Comprar el billete en Trenitalia", "compraFsData": "Comprar en Trenitalia y elegir la fecha", "compraFal": "Comprar el billete en la web de FAL", "circa": "Los horarios en esta parada son aproximados. ", "ultima": "El último autobús pasa a las {ultima}.", "auto": "En coche desde casa: {a}", "autoPoi": "Sigue hacia {a}", "autoCasa": "Vuelta a casa"}, "fermate": {"marina1": ["Strada Marina I", "La parada junto a la casa, en dirección a Bari."], "marina2": ["Strada Marina II", "La parada junto a la casa, enfrente de la de ida."], "bari2": ["Bari 2", "En via Bari, en el centro del pueblo, cerca de piazza della Torre."], "tripoli": ["Bari-Tripoli", "En via Bari, enfrente de la parada donde bajaste."], "eroi1": ["Crollalanza-Eroi", "En piazza Eroi del Mare, entre el paseo marítimo y el casco antiguo."], "eroi2": ["Crollalanza-Eroi", "En piazza Eroi del Mare, en dirección a Torre a Mare."], "bariA": ["Bari Centrale (A)", "En piazza Aldo Moro, delante de la estación."], "bariFS": ["Estación de Bari Centrale", ""], "bariFAL": ["Estación FAL de Bari", "En piazza Aldo Moro, junto a Bari Centrale."], "fspark": ["Terminal FS Park", "En via Capruzzi, detrás de la estación."], "polignano": ["Estación de Polignano a Mare", ""], "monopoli": ["Estación de Monopoli", ""], "trani": ["Estación de Trani", ""], "lecce": ["Estación de Lecce", ""], "ostuniFS": ["Estación de Ostuni", "El autobús para en la plaza, delante de la entrada."], "ostuniC": ["Via Tenente Specchia", "Junto al aparcamiento, cerca del casco antiguo de Ostuni."], "alberobello": ["Estación de Alberobello", ""], "locorotondo": ["Estación de Locorotondo", ""], "matera": ["Matera Centrale", "En piazza Matteotti."], "altamura": ["Estación FAL de Altamura", "En largo Epitaffio."], "castellana": ["Estación Grotte di Castellana", "A pocos minutos a pie de las grutas."]}, "cambi": {"bariA>bariFS": "La estación está enfrente de la parada: entra y busca el tren en el panel.", "bariA>bariFAL": "La estación FAL está en la misma plaza: los trenes a Matera salen de la primera planta.", "bariA>fspark": "Cruza la estación y sal por detrás, a via Capruzzi.", "bariFS>bariA": "El autobús 12 sale de la plaza delante de la estación.", "bariFAL>bariA": "El autobús 12 sale de la misma plaza.", "fspark>bariA": "Cruza la estación: el autobús 12 sale de la plaza del otro lado."}, "note": {"domMatera": "Los domingos los trenes FAL se sustituyen por autocares desde via Capruzzi: comprueba la parada exacta en el billete.", "domAltamura": "No tenemos horarios confirmados para Altamura los domingos: elige otro día o comprueba ida y vuelta en la web de FAL antes de salir.", "valle": "En esta línea hay obras y algunos viajes pueden cambiar o hacerse en autocar. El día antes comprueba ida y vuelta en Trenitalia.", "grotte": "Reserva primero la visita a las grutas y después elige aquí el tren: en invierno hay pocas entradas y cambian a menudo.", "ztl": "En Matera no se puede entrar en coche en los Sassi: aparca fuera de la zona de tráfico limitado.", "parcheggioBari": "Aparcar en el centro de Bari es difícil: el autobús 12 sale junto a la casa."}, "mete": {"torre": {"nome": "Torre a Mare", "breve": "Puerto y paseo marítimo", "vedi": "El puerto, piazza della Torre, un paseo junto al mar y una cena de pescado.", "auto": "2 minutos", "guida": "/torre-a-mare-es.html#da-ospiti"}, "bari": {"nome": "Bari", "breve": "Casco antiguo y paseo marítimo", "vedi": "San Nicola, la catedral, las orecchiette de Strada Arco Basso y el paseo marítimo.", "auto": "unos 15 minutos", "guida": "/bari-es.html#da-ospiti"}, "polignano": {"nome": "Polignano a Mare", "breve": "Acantilados sobre el mar", "vedi": "Lama Monachile, las terrazas sobre el mar y la estatua de Modugno.", "auto": "unos 20 minutos", "guida": "/polignano-a-mare-es.html#da-ospiti"}, "monopoli": {"nome": "Monopoli", "breve": "Puerto antiguo y castillo", "vedi": "La catedral, las callejuelas, el castillo de Carlos V y el puerto al atardecer.", "auto": "unos 35 minutos", "guida": "/monopoli-es.html#da-ospiti"}, "alberobello": {"nome": "Alberobello", "breve": "Los trulli, patrimonio de la UNESCO", "vedi": "Rione Monti, Aia Piccola y el Trullo Sovrano.", "auto": "unos 50 minutos", "guida": "/alberobello-es.html#da-ospiti"}, "locorotondo": {"nome": "Locorotondo", "breve": "El pueblo blanco y redondo", "vedi": "El centro en círculos concéntricos y las vistas a los viñedos.", "auto": "una hora aproximadamente", "guida": "/valle-d-itria-es.html#da-ospiti"}, "ostuni": {"nome": "Ostuni", "breve": "La ciudad blanca", "vedi": "La catedral, las callejuelas blancas y las murallas con vistas a los olivos y al mar.", "auto": "poco más de una hora", "guida": "/valle-d-itria-es.html#da-ospiti"}, "matera": {"nome": "Matera", "breve": "Los Sassi, patrimonio de la UNESCO", "vedi": "El mirador de piazzetta Pascoli, el Sasso Caveoso, una casa cueva y la catedral.", "auto": "poco más de una hora", "guida": "/matera-es.html#da-ospiti"}, "altamura": {"nome": "Altamura", "breve": "Pan DOP y catedral", "vedi": "La catedral de Federico II, los patios antiguos y el pan DOP.", "auto": "unos 50 minutos"}, "trani": {"nome": "Trani", "breve": "La catedral sobre el mar", "vedi": "La catedral junto al agua, el puerto y el castillo suabo.", "auto": "unos 50 minutos"}, "lecce": {"nome": "Lecce", "breve": "El barroco del Salento", "vedi": "Santa Croce, piazza del Duomo y el anfiteatro romano.", "auto": "aproximadamente 1 hora y 45"}, "castellana": {"nome": "Grutas de Castellana", "breve": "Visita guiada bajo tierra", "vedi": "La visita guiada entre estalactitas y alabastro. Lleva una sudadera.", "auto": "unos 40 minutos", "guida": "/grotte-di-castellana-es.html#da-ospiti"}, "fasano": {"nome": "Fasano y Egnazia", "breve": "Ruinas junto al mar y Zoosafari", "vedi": "Las ruinas de Egnazia junto al mar, mejor por la mañana. Con niños, el Zoosafari.", "auto": "unos 45 minutos"}}, "casa": "Bellavista"}</script>
+  <script src="/js/anno.js"></script>
+  <script src="/js/itinerari.js"></script>
+</body>
+</html>
