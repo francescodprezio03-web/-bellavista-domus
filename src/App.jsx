@@ -8,7 +8,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
    2) CONFIG.property      -> dati della struttura (nome, luogo, CIS/CIN, capienza)
    3) CONFIG.images        -> tutte le fotografie (oggi sono placeholder da Unsplash,
                                sostituiscile con gli URL delle tue foto reali)
-   4) translations          -> tutti i testi del sito (it, en, fr, de, es, pl)
+   4) translations          -> tutti i testi del sito (it, en, fr, de, es, pl, hu)
    Tutto il resto è impaginazione/stile e non richiede modifiche per aggiornare
    i contenuti.
 
@@ -316,6 +316,7 @@ const translations = {
       ],
       exploreEyebrow: "Nei dintorni",
       exploreTitle: "Scopri la Puglia",
+      itinerario: { text: "Scegli i posti che vuoi vedere e quanti giorni hai. A mettere in ordine giornate, bus e treni pensiamo noi.", cta: "Crea il tuo itinerario in Puglia", link: "/itinerari.html" },
       places: [
         { key: "torreamare", name: "Torre a Mare", desc: "Il borgo marinaro dove si trova Bellavista Domus.", link: "/torre-a-mare.html", linkLabel: "Cosa vedere a Torre a Mare" },
         { key: "bari", name: "Bari", desc: "Il capoluogo pugliese, tra centro storico e lungomare.", link: "/bari.html", linkLabel: "Cosa vedere a Bari" },
@@ -473,7 +474,7 @@ const translations = {
        1. Se in futuro torna uno sconto, deve essere reale: un vantaggio di
           prezzo annunciato e non vero è pubblicità ingannevole (Codice del
           Consumo, art. 21 c. 1 lett. d). Va scritto qui, nelle FAQ (anche
-          nel JSON-LD delle sei home), nelle meta description e nelle
+          nel JSON-LD delle sette home), nelle meta description e nelle
           guide, sempre uguale.
        2. Nessun testo invita a mandare dati di pagamento o documenti via
           email o WhatsApp. */
@@ -651,6 +652,7 @@ const translations = {
       ],
       exploreEyebrow: "Nearby",
       exploreTitle: "Explore Puglia",
+      itinerario: { text: "Choose the places you want to see and how many days you have. We put the days, buses and trains in order.", cta: "Plan your Puglia itinerary", link: "/itinerari-en.html" },
       places: [
         { key: "torreamare", name: "Torre a Mare", desc: "The seaside village where Bellavista Domus is located.", link: "/torre-a-mare-en.html", linkLabel: "What to see in Torre a Mare" },
         { key: "bari", name: "Bari", desc: "The capital of Puglia, historic centre and seafront.", link: "/bari-en.html", linkLabel: "What to see in Bari" },
@@ -948,6 +950,7 @@ const translations = {
       ],
       exploreEyebrow: "Aux alentours",
       exploreTitle: "Découvrir les Pouilles",
+      itinerario: { text: "Choisissez les lieux que vous voulez voir et le nombre de jours dont vous disposez. Nous organisons les journées, les bus et les trains.", cta: "Créez votre itinéraire dans les Pouilles", link: "/itinerari-fr.html" },
       places: [
         { key: "torreamare", name: "Torre a Mare", desc: "Le village de pêcheurs où se trouve Bellavista Domus.", link: "/torre-a-mare-fr.html", linkLabel: "Que voir à Torre a Mare" },
         { key: "bari", name: "Bari", desc: "La capitale des Pouilles, entre vieille ville et front de mer.", link: "/bari-fr.html", linkLabel: "Que voir à Bari" },
@@ -1241,6 +1244,7 @@ const translations = {
       ],
       exploreEyebrow: "In der Umgebung",
       exploreTitle: "Apulien entdecken",
+      itinerario: { text: "Wählen Sie die Orte, die Sie sehen möchten, und wie viele Tage Sie haben. Tage, Busse und Züge ordnen wir für Sie.", cta: "Ihre Reiseroute durch Apulien", link: "/itinerari-de.html" },
       places: [
         { key: "torreamare", name: "Torre a Mare", desc: "Das Fischerdorf, in dem Bellavista Domus liegt.", link: "/torre-a-mare-de.html", linkLabel: "Sehenswertes in Torre a Mare" },
         { key: "bari", name: "Bari", desc: "Die Hauptstadt Apuliens, zwischen Altstadt und Uferpromenade.", link: "/bari-de.html", linkLabel: "Sehenswertes in Bari" },
@@ -1541,6 +1545,7 @@ const translations = {
       ],
       exploreEyebrow: "En los alrededores",
       exploreTitle: "Descubre Apulia",
+      itinerario: { text: "Elige los lugares que quieres ver y cuántos días tienes. Nosotros ponemos en orden los días, los autobuses y los trenes.", cta: "Crea tu itinerario por Apulia", link: "/itinerari-es.html" },
       places: [
         { key: "torreamare", name: "Torre a Mare", desc: "El pueblo marinero donde se encuentra Bellavista Domus.", link: "/torre-a-mare-es.html", linkLabel: "Qué ver en Torre a Mare" },
         { key: "bari", name: "Bari", desc: "La capital de Apulia, entre casco antiguo y paseo marítimo.", link: "/bari-es.html", linkLabel: "Qué ver en Bari" },
@@ -1842,6 +1847,7 @@ const translations = {
       ],
       exploreEyebrow: "W okolicy",
       exploreTitle: "Odkryj Apulię",
+      itinerario: { text: "Wybierz miejsca, które chcesz zobaczyć, i liczbę dni. My ułożymy dni, autobusy i pociągi.", cta: "Zaplanuj podróż po Apulii", link: "/itinerari-pl.html" },
       places: [
         { key: "torreamare", name: "Torre a Mare", desc: "Rybackie miasteczko, w którym znajduje się Bellavista Domus.", link: "/torre-a-mare-pl.html", linkLabel: "Co zobaczyć w Torre a Mare" },
         { key: "bari", name: "Bari", desc: "Stolica Apulii: stare miasto i nadmorska promenada.", link: "/bari-pl.html", linkLabel: "Co zobaczyć w Bari" },
@@ -1991,6 +1997,304 @@ const translations = {
       linkLabel: "Więcej informacji",
       reject: "Odrzuć",
       accept: "Akceptuję",
+    },
+  },
+  /* Ungherese (dicembre 2026, per gli ospiti di Budapest e dintorni): si dà
+     del "te" come l'italiano dà del "tu". Testi tradotti dall'italiano,
+     trattino medio e virgolette ungheresi. Nelle date l'anno va per primo
+     ("2027. június 12."): lo dice annoPrima, nel calendario e in promo. */
+  hu: {
+    luogo: "Torre a Mare, Bari, Puglia",
+    nav: { home: "Kezdőlap", house: "A ház", gallery: "Galéria", location: "Fekvés", explore: "Környék", contact: "Kapcsolat", ospiti: "Vendégeknek", book: "Foglalás" },
+    topbar: { address: "A helyszín megnyitása a Google Térképen", phone: "A Bellavista Domus hívása", email: "E-mail a Bellavista Domusnak" },
+    hero: {
+      title: "Bellavista Domus",
+      subtitle: "Néhány lépésre a tengertől.",
+      info: `Legfeljebb ${CONFIG.property.guests} vendég, ${CONFIG.property.bedrooms} hálószoba, ${CONFIG.property.bathrooms} fürdőszoba`,
+      ctaPrimary: "Szabad időpontok",
+      ctaSecondary: "Nézd meg a házat",
+      scroll: "Görgess",
+    },
+    intro: {
+      eyebrow: "Üdvözlünk",
+      title: "Nyaralásod az Adrián",
+      text: "Ébredj a tengerre néző kilátással, lassíts, és fedezd fel Pugliát a magad módján. A Bellavista Domus önálló nyaralóház olyan családoknak és csoportoknak, akik tágas teret, kényelmet és karnyújtásnyira lévő tengert keresnek.",
+    },
+    features: [
+      { title: "10 m a tengertől", desc: "Szabadstrand két lépésre a bejárati ajtótól." },
+      { title: `Legfeljebb ${CONFIG.property.guests} vendég`, desc: "Tágas terek családoknak és nagyobb csoportoknak." },
+      { title: `${CONFIG.property.bedrooms} hálószoba`, desc: "Nyugalom és kényelem mindenkinek." },
+      { title: `${CONFIG.property.bathrooms} fürdőszoba`, desc: "Kényelmes és praktikus az egész csoportnak." },
+      { title: "Saját parkoló", desc: "Két fenntartott hely, gondok nélkül." },
+      { title: "Szabadtéri terek", desc: "Erkélyek és grillezőhely a szabadban." },
+    ],
+    house: {
+      eyebrow: "A szállás",
+      title: "A ház",
+      text: "A Bellavista Domus egy egész ház azoknak, akik a családjukkal vagy a barátaikkal töltenék az idejüket Pugliában, és nem mondanának le a térről és a nyugalomról.",
+      items: {
+        living: "Nappali",
+        bedroom: "Hálószobák",
+        kitchen: "Felszerelt konyha",
+        bathroom: "Fürdőszobák",
+        balcony: "Erkélyek",
+        outdoor: "Szabadtéri terek",
+        parking: "Saját parkoló",
+      },
+    },
+    gallery: { eyebrow: "Fotók", title: "Galéria" },
+    testimonial: {
+      title: "Mit mondanak a vendégek",
+      translationLabel: "Magyar fordítás megjelenítése",
+      note: "Itt megszállt vendégek valódi véleményei, teljes terjedelemben átvéve arról a platformról, ahol foglaltak. Mindegyik a ház Airbnb- vagy Booking.com-oldalára mutat, ahol az eredeti olvasható.",
+      reviews: [
+        { platform: "airbnb", author: "Rosa", when: "2026. október", iso: "2026-10", stars: 5, rating: "Értékelés: 5/5", title: null, lang: "fr",
+          quote: "Maison très agréable pour notre groupe de 6 personnes.\nAccueil très chaleureux de Francesco et très réactif pour répondre à nos demandes. Je recommande vivement.",
+          translation: "Nagyon kellemes ház 6 fős csoportunknak.\nFrancesco nagyon szívélyesen fogadott minket, és gyorsan válaszolt a kéréseinkre. Melegen ajánlom.",
+          source: "Megnyitás az Airbnb-n" },
+        { platform: "airbnb", author: "Joro", when: "2026. október", iso: "2026-10", stars: 5, rating: "Értékelés: 5/5", title: null, lang: "bg-Latn",
+          quote: "Mqstoto e tiho i spokoino. Lokaciq top. Goreshto preporachvam. Bez zabelejki.",
+          translation: "A hely csendes és nyugodt. Szuper a fekvése. Melegen ajánlom. Nincs semmi kifogásom.",
+          source: "Megnyitás az Airbnb-n" },
+        { platform: "airbnb", author: "Carlos Alberto", when: "2026. október", iso: "2026-10", stars: 5, rating: "Értékelés: 5/5", title: null, lang: "es",
+          quote: "Demoramos en buscar reserva en Bari y no encontrábamos sitio para 5 personas con dos baños y garaje cerca al centro histórico y por ello vimos el anuncio de Francesco que queda como a 8 km del centro de Bari, unos 10 minutos en carro. Estábamos con incertidumbre porque solo tenía 5 reseñas, pero finalmente ya en la propiedad despejamos nuestras dudas. Francesco y Simona estuvieron muy atentos a nuestra llegada y nuestra salida. Como la propiedad es grande pienso que por ello el Chek in se debe realizar personalmente por las indicaciones que da Francesco. Estuvimos 4 días y tomamos como base Torre a Mare para visitar Bari, Albarobello y otros pueblos alrededor y el sitio fue ideal para entrar y salir fácilmente. Si debes tener carro para llegar a la propiedad, aunque hay una ruta de buses que pasa cerca, pero la frecuencia es poca (no usamos transporte público). La casa de Francesco fue apta para el grupo familiar. Las habitaciones son el segundo piso y todas tienen salida al balcón.",
+          translation: "Későn kezdtünk szállást keresni Bariban, és nem találtunk helyet 5 főnek két fürdőszobával és garázzsal az óváros közelében. Így akadtunk rá Francesco hirdetésére: a ház Bari központjától körülbelül 8 km-re, autóval nagyjából 10 percre van. Bizonytalanok voltunk, mert csak 5 értékelése volt, de amikor megérkeztünk, eloszlottak a kétségeink. Francesco és Simona nagyon figyelmesek voltak az érkezésünkkor és a távozásunkkor is. Mivel a ház nagy, szerintem ezért kell személyesen bejelentkezni, Francesco útmutatásával. 4 napig maradtunk, Torre a Mare volt a bázisunk Bari, Alberobello és más környékbeli városkák felfedezéséhez, és a hely ideálisnak bizonyult ahhoz, hogy könnyen elinduljunk és visszatérjünk. Igen, autó kell ahhoz, hogy eljuss a házhoz; van egy buszjárat a közelben, de ritkán jár (mi nem használtunk tömegközlekedést). Francesco háza megfelelt a családi csoportunknak. A szobák az emeleten vannak, és mindegyikből ki lehet menni az erkélyre.",
+          source: "Megnyitás az Airbnb-n" },
+        { platform: "airbnb", author: "Neil", when: "2026. szeptember", iso: "2026-09", stars: 5, rating: "Értékelés: 5/5", title: null, lang: "en",
+          quote: "We stopped for five nights at Francesco's. He was a great host, contacted us with directions and recommendations before arrival and was there to great us upon arrival. The house is large and spacious with all you need, including a coffee machine. Francesco checked on us with regular messages and was a pleasure to speak to. All in all a great stay.",
+          translation: "Öt éjszakát töltöttünk Francescónál. Nagyszerű házigazda volt: érkezés előtt útbaigazítással és ajánlásokkal keresett meg minket, és ott várt, amikor megérkeztünk. A ház nagy és tágas, minden megvan benne, ami kell, még kávéfőző is. Francesco rendszeresen írt, hogy minden rendben van-e, és öröm volt beszélgetni vele. Mindent összevetve remek tartózkodás volt.",
+          source: "Megnyitás az Airbnb-n" },
+        { platform: "airbnb", author: "Renáta", when: "2026. szeptember", iso: "2026-09", stars: 5, rating: "Értékelés: 5/5", title: null, lang: "en",
+          quote: "A wonderful place to stay – everything was perfect! The rooms are huge and spacious, with a large communal area that creates a really warm and welcoming atmosphere. The house also has a beautiful garden and a large terrace, which was perfect for relaxing and enjoying the surroundings.\nThe kitchen is fully equipped, and the whole house is spotlessly clean and has such a lovely atmosphere. It is a charming seaside home.\nWe were also welcomed with a lovely welcome package upon arrival, which was such a thoughtful touch.\nFrancesco was incredibly kind, helpful, and attentive, and we could always count on him whenever we needed anything.\nWe had a fantastic stay and would wholeheartedly recommend this beautiful place! ❤️",
+          translation: "Csodálatos szállás – minden tökéletes volt! A szobák hatalmasak és tágasak, a nagy közösségi tér igazán meleg, barátságos hangulatot teremt. A háznak gyönyörű kertje és nagy terasza is van, ami tökéletes volt a pihenéshez és a környék élvezetéhez.\nA konyha teljesen felszerelt, az egész ház ragyogóan tiszta, és nagyon kellemes a hangulata. Elbűvölő tengerparti otthon.\nÉrkezéskor egy kedves üdvözlőcsomag is várt minket, ami igazán figyelmes gesztus volt.\nFrancesco hihetetlenül kedves, segítőkész és figyelmes volt, és mindig számíthattunk rá, ha szükségünk volt valamire.\nFantasztikusan éreztük magunkat, és teljes szívből ajánljuk ezt a gyönyörű helyet! ❤️",
+          source: "Megnyitás az Airbnb-n" },
+        { platform: "booking", author: "Angela", when: "2026. szeptember", iso: "2026-09", score: "9/10", rating: "Pontszám: 9/10", title: "Fantastic!", lang: "en",
+          quote: "The villa was a perfect location for my needs,, close to family and a few steps from the sea. The host Francesco was amazing, very attentive and prompt\nIt's a perfect villa for a family, beautiful garden and very comfortable interior with a full kitchen , with all the amenities needed I will definitely be back.",
+          translation: "Fantasztikus!\nA villa fekvése tökéletes volt számomra, közel a családomhoz és néhány lépésre a tengertől. A házigazda, Francesco csodálatos volt, nagyon figyelmes és gyors.\nTökéletes villa egy családnak, gyönyörű kerttel és nagyon kényelmes belső terekkel, teljes konyhával és minden szükséges felszereléssel. Biztosan visszatérek.",
+          source: "Megnyitás a Booking.comon" },
+        { platform: "airbnb", author: "Gaetana", when: "2026. augusztus", iso: "2026-08", stars: 5, rating: "Értékelés: 5/5", title: null, lang: "it",
+          quote: "Ci siamo trovati benissimo in 6, spazi ampi, casa completa di tutto e camere con aria condizionata, terrazzino esterno stupendo. Francesco è stato gentilissimo e disponibile per qualsiasi dubbio riguardo la casa e non solo. Ci è sembrato di essere a casa, con il vantaggio di essere a due passi dal mare. Consigliatissimo, spero di poterci tornare presto",
+          translation: "Hatan voltunk, és nagyszerűen éreztük magunkat: tágas terek, mindennel felszerelt ház, légkondicionált szobák, gyönyörű terasz. Francesco nagyon kedves volt, és bármilyen kérdésben segített, nem csak a házzal kapcsolatban. Úgy éreztük, mintha otthon lennénk, azzal az előnnyel, hogy a tenger két lépésre van. Melegen ajánlom, remélem, hamarosan visszatérhetek.",
+          source: "Megnyitás az Airbnb-n" },
+      ],
+    },
+    amenities: {
+      eyebrow: "Felszereltség",
+      title: "Mit találsz a házban",
+      text: "Minden, ami egy héthez kell a családdal vagy a barátokkal, anélkül hogy érkezéskor rögtön vásárolnod kellene.",
+      bedsTitle: "Fekvőhelyek",
+      beds: [
+        { room: "1. szoba", detail: "Franciaágy", places: "2 fő" },
+        { room: "2. szoba", detail: "Franciaágy", places: "2 fő" },
+        { room: "3. szoba", detail: "Másfél személyes ágy és emeletes ágy", places: "3 fő" },
+        { room: "4. szoba", detail: "Kétszemélyes kanapéágy", places: "2 fő" },
+      ],
+      groups: [
+        {
+          title: "Konyha",
+          items: ["Sütő", "Forrólevegős sütő", "Mosogatógép", "Hűtőszekrény fagyasztóval", "Kávéfőző", "Edények és serpenyők", "Tányérok, poharak, evőeszközök és csészék"],
+        },
+        {
+          title: "Klíma",
+          items: ["Hűtő-fűtő klíma mind a négy hálószobában", "Hűtő-fűtő klíma a nappaliban"],
+        },
+        {
+          title: "Fürdőszobák és textíliák",
+          items: ["Két fürdőszoba, mindkettő zuhanyzóval", "Ágynemű és törölköző az árban", "Mosógép", "Mosó-szárítógép", "Ruhaszárító állvány", "Hajszárító", "Szappan"],
+        },
+        {
+          title: "Internet és TV",
+          items: ["Optikai Wi-Fi legfeljebb 500 Mbps sebességgel", "TV a nappaliban Netflixszel és más streamingszolgáltatásokkal"],
+        },
+        {
+          title: "Szabadtéri terek",
+          items: ["Saját kert", "Faszenes grillező", "Több mint 12 ülőhely a szabadban, több asztalnál", "Nyugágyak"],
+        },
+        {
+          title: "Parkolás",
+          items: ["Két ingyenes, saját parkolóhely", "Hely robogóknak és kerékpároknak", "Ingyenes parkolás a telken kívül is"],
+        },
+      ],
+      familyTitle: "Családoknak",
+      familyText: "Etetőszék, kiságy, ágyvédő korlát és pelenkázó felár nélkül kérhető. Foglaláskor szólj, és mire megérkezel, minden készen vár.",
+      rulesTitle: "Gyakorlati tudnivalók",
+      rules: [
+        { label: "Minimális tartózkodás", value: "2 éjszaka szezonon kívül, 4 éjszaka főszezonban" },
+        { label: "Végtakarítás", value: "149 €, a szállásdíjon felül" },
+        { label: "Bejelentkezés", value: "15:00-tól" },
+        { label: "Kijelentkezés", value: "11:00-ig" },
+        { label: "Dohányzás", value: "csak a szabadban" },
+        { label: "Háziállat", value: "kis és közepes testű, csekély takarítási felárral" },
+        { label: "Bulik", value: "nem engedélyezettek" },
+      ],
+    },
+    location: {
+      eyebrow: "Hol vagyunk",
+      title: "A tenger a küszöbnél kezdődik",
+      text: "Néhány lépésre az Adriai-tengertől a Bellavista Domus valódi tengerparti nyaralást kínál Torre a Maréban, közel Barihoz és Puglia legszebb helyeihez.",
+      mapEyebrow: "A térképen",
+      mapTitle: "Itt találsz minket",
+      mapShow: "Térkép megjelenítése",
+      mapPrivacy: "A térkép betöltésekor a Google megkapja az IP-címedet.",
+      mapOpen: "Megnyitás a Google Térképen",
+      distances: [
+        { value: "10 m", label: "a strandtól" },
+        { value: "5 perc", label: "gyalog a kikötőig" },
+        { value: "15 perc", label: "autóval Bariig" },
+        { value: "25 perc", label: "a bari repülőtértől" },
+      ],
+      exploreEyebrow: "A környéken",
+      exploreTitle: "Fedezd fel Pugliát",
+      itinerario: { text: "Válaszd ki, mit szeretnél látni, és hány napod van. A napokat, buszokat és vonatokat mi rendezzük sorba.", cta: "Tervezd meg pugliai utadat", link: "/itinerari-hu.html" },
+      places: [
+        { key: "torreamare", name: "Torre a Mare", desc: "A halászfalu, ahol a Bellavista Domus áll.", link: "/torre-a-mare-hu.html", linkLabel: "Torre a Mare látnivalói" },
+        { key: "bari", name: "Bari", desc: "Puglia fővárosa, óvárossal és tengerparti sétánnyal.", link: "/bari-hu.html", linkLabel: "Bari látnivalói" },
+        { key: "polignano", name: "Polignano a Mare", desc: "Híres a tenger fölé magasodó sziklafalairól.", link: "/polignano-a-mare-hu.html", linkLabel: "Polignano a Mare látnivalói" },
+        { key: "monopoli", name: "Monopoli", desc: "Történelmi kikötő és az Adriára néző óváros.", link: "/monopoli-hu.html", linkLabel: "Monopoli látnivalói" },
+        { key: "alberobello", name: "Alberobello", desc: "UNESCO világörökség, a trullók városa.", link: "/alberobello-hu.html", linkLabel: "Alberobello látnivalói" },
+        { key: "castellana", name: "Castellana-barlang", desc: "Hatvan méterrel a föld alatt, cseppkövek és alabástrom között.", link: "/grotte-di-castellana-hu.html", linkLabel: "Hogyan látogasd meg" },
+        { key: "valleditria", name: "Itria-völgy", desc: "Locorotondo, Cisternino, Martina Franca és Ostuni.", link: "/valle-d-itria-hu.html", linkLabel: "Egynapos körút" },
+        { key: "matera", name: "Matera", desc: "A Sassi, UNESCO világörökség, valamivel több mint egy óra.", link: "/matera-hu.html", linkLabel: "Tervezd meg a kirándulást" },
+      ],
+    },
+    faq: {
+      eyebrow: "Gyakori kérdések",
+      title: "Válaszok a leggyakoribb kérdésekre",
+      text: "Ha nem találod, amit keresel, írj nekünk: általában néhány órán belül válaszolunk.",
+      items: [
+        { q: "Foglalhatok közvetlenül nálatok?",
+          a: "Igen: írj nekünk e-mailben, WhatsAppon vagy az oldalon található űrlapon. Mi magunk válaszolunk, közvetítők nélkül, a szabad helyekkel és az árral a kért időpontra." },
+        { q: "Hány vendég fér el a házban?",
+          a: "Legfeljebb 9 vendég 4 hálószobában: két szoba franciaággyal, a harmadik másfél személyes és emeletes ággyal, a negyedik, a földszinten, kétszemélyes kanapéággyal. Két fürdőszoba van, mindkettő zuhanyzóval." },
+        { q: "Valójában milyen messze van a tenger?",
+          a: "Tíz méterre, és közvetlenül a ház előtt van egy homokos öböl. Átmész az úton, és már a szabadstrandon vagy, ahol homok és szikla váltakozik. A tenger a négy hálószoba közül kettőből látszik, este pedig nyitott ablaknál hallani is lehet." },
+        { q: "Mennyi a minimális tartózkodás?",
+          a: "Szezonon kívül két éjszaka, főszezonban négy éjszaka." },
+        { q: "Mikor van a be- és kijelentkezés?",
+          a: "Bejelentkezés 15:00-tól, kijelentkezés 11:00-ig. Ha nehéz időpontban jön vagy indul a géped vagy a vonatod, írj nekünk: ha a naptár engedi, igyekszünk alkalmazkodni." },
+        { q: "Az ár tartalmazza a végtakarítást?",
+          a: "Nem, a végtakarítás a szállásdíjon felül fizetendő, ára 149 €. Ez egyszeri összeg, amely nem függ a tartózkodás hosszától és a vendégek számától." },
+        { q: "Kell idegenforgalmi adót fizetni?",
+          a: "Igen, a helyszínen kell fizetni, és Bari önkormányzatát illeti, nem minket. Az önkormányzati rendelet mentességeket is tartalmaz – kiskorúaknak és bizonyos számú egymást követő éjszaka fölött –, ezért a pontos összeget foglaláskor erősítjük meg, attól függően, hányan és mennyi ideig maradtok." },
+        { q: "Az ár tartalmazza az ágyneműt és a törölközőket?",
+          a: "Igen, az ágynemű és a törölköző az árban van, és érkezéskor készen vár. A házban szappant, hajszárítót, mosógépet, mosó-szárítógépet és ruhaszárító állványt is találsz." },
+        { q: "Van parkoló?",
+          a: "Igen, két ingyenes, saját parkolóhely a telken belül, robogóknak és kerékpároknak is van hely. A telken kívül szabadon és ingyen lehet parkolni." },
+        { q: "Hozhatok háziállatot?",
+          a: "Igen, kis és közepes testű kutyát és macskát szívesen fogadunk, csekély takarítási felárral. Kérjük, foglaláskor jelezd." },
+        { q: "Lehet dohányozni?",
+          a: "Csak a szabadban. A kert és a szabadtéri terek a rendelkezésedre állnak; a házon belül nem szabad dohányozni." },
+        { q: "Van légkondicionálás?",
+          a: "Igen, mind a négy hálószobában és a nappaliban, hűtő és fűtő funkcióval. A ház így szezonon kívül is kényelmes." },
+        { q: "Milyen az internetkapcsolat?",
+          a: "Optikai Wi-Fi az egész házban, legfeljebb 500 Mbps sebességgel. Annak is megfelel, akinek dolgoznia vagy videohívást bonyolítania kell a tartózkodás alatt." },
+        { q: "Van felszerelés kisgyerekeknek?",
+          a: "Igen: etetőszék, kiságy, ágyvédő korlát és pelenkázó, felár nélkül. Foglaláskor kell kérni, hogy mire megérkezel, minden készen várjon." },
+        { q: "Lehet bulit vagy rendezvényt tartani?",
+          a: "Nem, bulik és rendezvények nem engedélyezettek. A ház olyan családoknak és csoportoknak való, akik nyugalmat keresnek, és fontos nekünk a jó viszony a szomszédokkal." },
+        { q: "Van medence?",
+          a: "Még nincs: a medencét 2027 nyarára tervezzük. A ház ma másban erős: tíz méterre van a tenger, előtte homokos öböl, a saját kertben több mint 12 ülőhely és grillező. Ha 2027 nyarára tervezel, foglalás előtt írj nekünk: megmondjuk, hol tartanak a munkálatok, hogy ne egy várakozás alapján foglalj." },
+        { q: "Hogyan lehet eljutni Torre a Maréba?",
+          a: "Autóval a Torre a Mare centro kijáratnál kell lehajtani, onnan két perc a ház; a bari repülőtérről körülbelül 20 perc, nagy forgalomban 25. Tömegközlekedéssel a legegyszerűbb a 12-es (vagy 12/) busz Bari főpályaudvarától. Ha már itt vagy, a strandhoz és a faluhoz nem kell autó; bevásárláshoz és ügyintézéshez viszont igen, ezek körülbelül öt percre vannak.",
+          href: "/come-arrivare-hu.html", linkLabel: "Részletes útbaigazítás" },
+      ],
+    },
+    booking: {
+      eyebrow: "Foglalás",
+      title: "Készen állsz, hogy a tengerre nézve ébredj?",
+      text: "Foglalj közvetlenül nálunk e-mailben, WhatsAppon vagy az űrlapon: mi magunk válaszolunk, közvetítők nélkül, a szabad helyekkel és az árral a kért időpontra.",
+      direct: "Írj nekünk, és foglalj közvetlenül",
+      alt: "Vagy foglalj ott, ahol szeretnél",
+      booking: "Booking.com",
+      airbnb: "Airbnb",
+    },
+    form: {
+      eyebrow: "Ajánlatkérés",
+      title: "Nézd meg, szabad-e az időpontod",
+      text: "Írd meg, mikor jönnétek és hányan: válaszolunk a szabad helyekkel és az árral, általában néhány órán belül. Ha az időpont még nem biztos, hagyd üresen, és írd meg az üzenetben.",
+      name: "Név",
+      arrival: "Érkezés (nem kötelező)",
+      departure: "Távozás (nem kötelező)",
+      email: "E-mail",
+      guests: "Vendégek",
+      message: "Üzenet (nem kötelező)",
+      consent: "Elolvastam és elfogadom az ",
+      consentLink: "adatvédelmi tájékoztatót",
+      submit: "Kérés elküldése",
+      sending: "Küldés folyamatban…",
+      error: "A kérést nem sikerült elküldeni. Írj nekünk közvetlenül: " + CONFIG.property.email + ", vagy WhatsAppon: " + CONFIG.property.phone + ".",
+      doneTitle: "Megkaptuk a kérésedet",
+      doneText: "Köszönjük! Hamarosan válaszolunk a szabad helyekkel és a közvetlen árral. Ha még gyorsabb választ szeretnél, küldj egy WhatsApp-üzenetet is: a szöveg már készen áll.",
+      honeypot: "Ezt a mezőt ne töltsd ki",
+    },
+    ospitiSezione: {
+      title: "Már a vendégünk vagy?",
+      text: "A vendégoldalon megtalálod a tartózkodáshoz szükséges tudnivalókat, az elérhetőségeinket és az összes útikalauzunkat a környékhez.",
+      cta: "A vendégoldalra",
+    },
+    footer: {
+      tagline: "Tengerparti nyaraló",
+      contactTitle: "Kapcsolat",
+      infoTitle: "Információk",
+      cis: "CIS",
+      cin: "CIN",
+      rights: "Minden jog fenntartva.",
+      top: "Vissza a tetejére",
+      privacyUrl: "/privacy-hu.html",
+      ospiti: "Útmutató vendégeinknek",
+      ospitiUrl: "/ospiti-hu.html",
+    },
+    calendario: {
+      eyebrow: "Foglaltság",
+      title: "Szabad az időpontod?",
+      text: "A naptár a már lefoglalt éjszakákat mutatja. A foglalási oldalakról néhány óránként frissül, ezért tájékoztató jellegű: a végleges visszaigazolást tőlünk kapod.",
+      caricamento: "A naptár betöltése…",
+      errore: "A naptárat most nem sikerült betölteni. Írd meg nekünk az időpontot, és válaszolunk.",
+      libero: "Szabad",
+      occupato: "Foglalt",
+      precedente: "Előző hónap",
+      successivo: "Következő hónap",
+      mesi: ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"],
+      annoPrima: true,
+      giorni: ["H","K","Sz","Cs","P","Szo","V"],
+      giorniEstesi: ["hétfő","kedd","szerda","csütörtök","péntek","szombat","vasárnap"],
+      esempio: "Példaadatok – helyi futtatáskor a valódi naptár nem érhető el",
+      guidaArrivo: "Koppints az érkezés napjára, majd a távozáséra: a dátumok maguktól bekerülnek az űrlapba.",
+      guidaPartenza: "Érkezés: {data} Most koppints a távozás napjára.",
+      conflitto: "A két dátum között van egy már lefoglalt éjszaka: válassz másik távozási vagy érkezési napot.",
+      dal: "Időpont:", al: "–", notte: "éjszaka", notti: "éjszaka",
+      arrivoAria: "érkezés", partenzaAria: "távozás",
+      richiedi: "Ajánlatot kérek erre az időpontra",
+      annulla: "Dátumok törlése",
+    },
+    stickyCta: "Szabad időpontok",
+    whatsapp: {
+      aria: "Írj nekünk WhatsAppon a közvetlen foglaláshoz",
+      message: "Szia! Közvetlenül szeretnék foglalni a Bellavista Domusban. Megírnátok, van-e szabad hely és mennyi az ár erre az időpontra: ",
+    },
+    promo: {
+      fasciaAria: "Foglalj közvetlenül nálunk",
+      fasciaAlto: "Foglalj közvetlenül nálunk: mi magunk válaszolunk, közvetítők nélkül, a szabad helyekkel és az árral a kért időpontra.",
+      fasciaRecensioni: "Szeretnél te lenni a következő vendég? Írj nekünk: általában néhány órán belül válaszolunk.",
+      modulo: "Kérj árajánlatot",
+      moduloTesto: "Inkább rögtön írnál? Általában néhány órán belül válaszolunk.",
+      footer: "Foglalj közvetlenül nálunk, közvetítők nélkül.",
+      whatsapp: "WhatsApp",
+      email: "E-mail",
+      emailOggetto: "Közvetlen foglalás – Bellavista Domus",
+      emailTesto: "Szia, közvetlenül szeretnék foglalni a Bellavista Domusban.\n\nÉrkezés:\nTávozás:\nVendégek száma:\n",
+      dopoModulo: "Folytatás WhatsAppon",
+      dopoModuloMessaggio: "Szia, {nome} vagyok. Most küldtem egy kérést az oldalról{date} (vendégek: {ospiti}). Közvetlenül szeretnék foglalni: megerősítenétek a szabad helyet és az árat?",
+      dopoModuloDate: ", időpont: {arrivo} – {partenza}",
+      annoPrima: true,
+    },
+    photoPlaceholder: "Fotó hamarosan",
+    cookieBanner: {
+      ariaLabel: "Hozzájárulás a cookie-khoz",
+      text: "A Google Analyticset csak a hozzájárulásoddal használjuk, hogy lássuk, hogyan használják az oldalt. Profilalkotó cookie-kat nem használunk.",
+      linkLabel: "További információ",
+      reject: "Elutasítom",
+      accept: "Elfogadom",
     },
   },
 };
@@ -2258,7 +2562,7 @@ function MapCard({ t }) {
 /* Indirizzo della homepage per ciascuna lingua. Usato dal selettore in alto
    e dai ritorni al sito: è l'unico punto da toccare se un giorno si
    aggiunge un'altra lingua. */
-const HOME_LINGUE = { it: "/", en: "/en/", fr: "/fr/", de: "/de/", es: "/es/", pl: "/pl/" };
+const HOME_LINGUE = { it: "/", en: "/en/", fr: "/fr/", de: "/de/", es: "/es/", pl: "/pl/", hu: "/hu/" };
 
 /* Icone della barra contatti: piccole, disegnate a mano, ereditano il colore
    dal testo. Meglio di una libreria di icone per tre sole forme. */
@@ -2762,6 +3066,11 @@ function Location({ t }) {
             </Reveal>
           ))}
         </div>
+        {/* Pianificatore di itinerari: pagina statica itinerari*.html. */}
+        <div className="bd-explore__piano">
+          <p className="bd-body">{t.location.itinerario.text}</p>
+          <a className="bd-btn bd-ospiti__btn" href={t.location.itinerario.link} onClick={() => traccia("apre_itinerari")}>{t.location.itinerario.cta}</a>
+        </div>
       </div>
     </section>
   );
@@ -3033,8 +3342,11 @@ function Calendario({ t, go, onScegli }) {
   /* Data per esteso nella lingua della pagina. In tedesco il giorno porta
      il punto ("12. Juni 2027"); in spagnolo mese e anno sono preceduti da
      "de" ("12 de junio de 2027"); in polacco il mese va al genitivo e sta
-     in mesiData ("12 czerwca 2027"). Il mese qui va da 0 a 11. */
-  const dataEstesa = (g, m, a) => v.preposizioneData
+     in mesiData ("12 czerwca 2027"); in ungherese l'anno va per primo
+     ("2027. június 12.", chiave annoPrima). Il mese qui va da 0 a 11. */
+  const dataEstesa = (g, m, a) => v.annoPrima
+    ? `${a}. ${v.mesi[m]} ${g}.`
+    : v.preposizioneData
     ? `${g} ${v.preposizioneData} ${v.mesi[m]} ${v.preposizioneData} ${a}`
     : `${g}${v.puntoGiorno || ""} ${(v.mesiData || v.mesi)[m]} ${a}`;
   /* "1 notte, 5 notti". In polacco le forme sono tre: 1 noc, 2-4 noce (anche
@@ -3109,7 +3421,7 @@ function Calendario({ t, go, onScegli }) {
             <div className="bd-cal__mesi">
               {mesi.map(({ anno, mese }) => (
                 <div className="bd-cal__mese" key={`${anno}-${mese}`}>
-                  <p className="bd-cal__titolo">{v.mesi[mese]} {anno}</p>
+                  <p className="bd-cal__titolo">{v.annoPrima ? `${anno}. ${v.mesi[mese]}` : `${v.mesi[mese]} ${anno}`}</p>
                   <div className="bd-cal__intestazione" aria-hidden="true">
                     {v.giorni.map((g, i) => <span key={i}>{g}</span>)}
                   </div>
@@ -3231,7 +3543,7 @@ function ContactForm({ t, dateScelte }) {
        date appena inseriti. Le date arrivano come AAAA-MM-GG dal campo
        type="date": si girano in GG/MM/AAAA senza usare Date. */
     const p = t.promo;
-    const giraData = (d) => d.split("-").reverse().join(p.separatoreData || "/");
+    const giraData = (d) => p.annoPrima ? d.split("-").join(".") + "." : d.split("-").reverse().join(p.separatoreData || "/");
     const d = inviata || VUOTO;
     const date = d.arrivo && d.partenza
       ? p.dopoModuloDate.replace("{arrivo}", giraData(d.arrivo)).replace("{partenza}", giraData(d.partenza))
@@ -4436,6 +4748,8 @@ body{margin:0;background:var(--ivory);}
 }
 
 /* Sezione e voce di menu "Ospiti" */
+.bd-explore__piano{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:40px;}
+.bd-explore__piano .bd-body{margin:0;flex:1 1 380px;max-width:60ch;}
 .bd-ospiti{background:var(--ivory-2);border-top:1px solid var(--line);padding:72px 32px;}
 .bd-ospiti__inner{
   max-width:1100px;margin:0 auto;
@@ -4497,14 +4811,15 @@ body{margin:0;background:var(--ivory);}
   .bd-header .bd-logo__img,.bd-header--solid .bd-logo__img{height:36px;}
   .bd-header__inner{gap:10px;}
   .bd-header__right{gap:16px;}
-  .bd-langswitch{gap:9px;}
+  /* Sette lingue: spazi piu' stretti, o il pulsante del menu esce dallo schermo. */
+  .bd-langswitch{gap:clamp(3px,1.75vw,8px);}
   .bd-langswitch span{display:none;}
 }
-@media (max-width:380px){.bd-logo__img,.bd-header--solid .bd-logo__img{height:33px;}.bd-header__right{gap:12px;}}
+@media (max-width:380px){.bd-logo__img,.bd-header--solid .bd-logo__img{height:33px;}.bd-header .bd-logo__img,.bd-header--solid .bd-logo__img{height:29px;}.bd-header__right{gap:10px;}.bd-header .bd-header__inner{padding-left:16px;padding-right:16px;}}
 @media (max-width:350px){
   .bd-header .bd-logo__img,.bd-header--solid .bd-logo__img{height:27px;}
   .bd-header__inner,.bd-header--solid .bd-header__inner{padding-left:16px;padding-right:16px;}
-  .bd-langswitch{gap:7px;font-size:12.5px;}
+  .bd-langswitch{gap:4px;font-size:12px;}
 }
 @media (max-width:480px){.bd-btn{white-space:normal;text-align:center;}}
 
