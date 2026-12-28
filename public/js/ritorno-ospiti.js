@@ -17,7 +17,8 @@
     fr: ['/ospiti-fr.html#guide', '← Retour à la page voyageurs'],
     de: ['/ospiti-de.html#guide', '← Zurück zur Gästeseite'],
     es: ['/ospiti-es.html#guide', '← Volver a la página de huéspedes'],
-    pl: ['/ospiti-pl.html#guide', '← Wróć do strony dla gości']
+    pl: ['/ospiti-pl.html#guide', '← Wróć do strony dla gości'],
+    hu: ['/ospiti-hu.html#guide', '← Vissza a vendégoldalra']
   };
   var r = RITORNO[document.documentElement.lang] || RITORNO.it;
 
@@ -31,7 +32,7 @@
   var link = document.querySelectorAll('a[href^="/"]');
   for (var j = 0; j < link.length; j++) {
     var h = link[j].getAttribute('href');
-    if (/^\/[a-z0-9-]+\.html$/.test(h) && !/^\/(ospiti|privacy)/.test(h)) {
+    if (/^\/[a-z0-9-]+\.html$/.test(h) && !/^\/(ospiti|privacy|itinerari)/.test(h)) {
       link[j].setAttribute('href', h + '#da-ospiti');
     }
   }
